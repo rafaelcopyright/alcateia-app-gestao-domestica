@@ -125,7 +125,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T02 | M1 | Tokens e navegação acessível | P1 | draft | T06 |
 | T03 | M2 | Ambiente Supabase dedicado | P0 | done | T01 |
 | T04 | M2 | Identidade familiar e autorização | P0 | done | T03 |
-| T05 | M2 | Convites e invariantes administrativas | P0 | draft | T04 |
+| T05 | M2 | Convites e invariantes administrativas | P0 | done | T04 |
 | T06 | M2 | Cliente e autenticação | P0 | draft | T01,T04 |
 | T07 | M2 | Onboarding familiar | P1 | draft | T02,T05,T06 |
 | T08 | M2 | Administração familiar | P1 | draft | T07 |
@@ -281,18 +281,18 @@ task_id: T05
 title: Convites e invariantes administrativas
 module: M2
 priority: P0
-status: draft
+status: done
 owner_role: planner
 dependencies: T04
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: nenhum
+RESUME_FROM: convites e papéis validados incluindo concorrência; seguir T06
 scope_in: supabase/migrations/, supabase/tests/convites*
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Criar/entrar/convites/papéis com locks, rate limit, idempotência e proteção do último admin
 verification_strategy: integração de corrida quinta vaga, convites e dois rebaixamentos
-commands_run: []
-test_artifacts: []
+commands_run: convites.sql, identidade.sql, corridas em transações separadas, cleanup, advisors, typecheck/lint/build
+test_artifacts: docs/verificacoes/T05.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync

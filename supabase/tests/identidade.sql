@@ -40,7 +40,7 @@ reset role;
 do $$ begin
   if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace
     where n.nspname='public' and c.relkind='r' and not c.relrowsecurity) then raise exception 'FALHA RLS'; end if;
-  if (select count(*) from pg_policies where schemaname='public')<>12 then raise exception 'FALHA policies'; end if;
+  if (select count(*) from pg_policies where schemaname='public' and tablename in ('perfis','alcateias','membros_alcateia'))<>12 then raise exception 'FALHA policies'; end if;
 end $$;
 select 'T04: isolamento A/B, perfil, anon, DML direto e 12 policies aprovados' as resultado;
 rollback;
