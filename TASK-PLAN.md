@@ -134,7 +134,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T10 | M3 | Sincronização e reconexão | P0 | done | T06,T09 |
 | T11 | M3 | Listas e entrada rápida | P1 | done | T07,T09,T10 |
 | T12 | M3 | Modo Compras e limpeza | P1 | done | T11 |
-| T13 | M4 | Regras de agenda | P1 | draft | T12 |
+| T13 | M4 | Regras de agenda | P1 | done | T12 |
 | T14 | M4 | Persistência de agenda | P0 | draft | T13 |
 | T15 | M4 | Agenda e avisos visuais | P1 | draft | T14,T10 |
 | T16 | M4 | Exportação de calendário | P2 | draft | T15 |
@@ -549,18 +549,18 @@ task_id: T13
 title: Regras de agenda
 module: M4
 priority: P1
-status: draft
+status: done
 owner_role: planner
 dependencies: T12
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: []
+RESUME_FROM: Domínio puro validado; seguir T14 para persistência e invariantes SQL equivalentes.
 scope_in: src/features/agenda/domain/, src/features/agenda/domain/*.test.ts
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Recorrência ancorada, mês curto/bissexto, encerramento, fuso e agrupamentos definidos
 verification_strategy: testes puros de calendário + typecheck/lint/build
-commands_run: []
-test_artifacts: []
+commands_run: typecheck; lint; build; unit 54/54 (31 agenda)
+test_artifacts: docs/verificacoes/T13.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
