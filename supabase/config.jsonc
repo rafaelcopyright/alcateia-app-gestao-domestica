@@ -449,6 +449,12 @@
     }
   },
 
+  "functions": {
+    "excluir-dados": {
+      // A função valida JWT assinado, usuário e sessão antes de qualquer operação.
+      "verify_jwt": false
+    }
+  },
   "edge_runtime": {
     "enabled": true,
     // Supported request policies: `oneshot`, `per_worker`.

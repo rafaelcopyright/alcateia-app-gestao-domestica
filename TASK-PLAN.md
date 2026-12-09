@@ -146,7 +146,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T20 | M6 | PWA e cache privado | P0 | done | T15,T19 |
 | T21 | M6 | Exportação e exclusão | P0 | in_progress | T08,T19,T20 |
 | T21A | M6 | Exportação autorizada | P0 | done | T08,T19,T20 |
-| T21B | M6 | Exclusão e purga protegidas | P0 | draft | T21A |
+| T21B | M6 | Exclusão e purga protegidas | P0 | done | T21A |
 | T21C | M6 | Interface de privacidade e exclusão | P0 | draft | T21B |
 | T22 | M6 | Operação e piloto | P0 | draft | T20,T21,T06E |
 | T23 | M7 | QA funcional e regressão | P0 | draft | T22 |
@@ -864,20 +864,20 @@ task_id: T21B
 title: Exclusão e purga protegidas
 module: M6
 priority: P0
-status: draft
-owner_role: planner
+status: done
+owner_role: implementer
 dependencies: T21A
-blocked_by: dependência anterior e revisão do desenho
-RESUME_FROM: revisar desenho transacional Auth, último admin, retries e purga antes de implementar
+blocked_by: nenhum
+RESUME_FROM: concluída; conectar UI em T21C
 scope_in: supabase/functions/, supabase/migrations/, supabase/tests/
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Reautenticação no servidor, exclusão atômica ou retomável, proteção do último admin e ausência de segredo cliente
 verification_strategy: SQL invariantes e Edge Auth real com falhas/retries
-commands_run: []
-test_artifacts: []
-review_artifacts: []
-code_artifacts: []
+commands_run: migration/SQL rollback; Edge deploy; HTTP real 2/2; Deno check/lint; typecheck; lint; build; unitários 115/115
+test_artifacts: docs/verificacoes/T21B.md; supabase/tests/exclusao.sql; tests/e2e/exclusao-http.spec.ts
+review_artifacts: docs/exclusao.md
+code_artifacts: supabase/functions/excluir-dados/; supabase/migrations/20261209063334_proteger_exclusao_privacidade.sql
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
 agent_contracts: contratos compartilhados acima e docs/qualidade.md
 required_approvals: G0 e G1; QA do fluxo quando aplicável

@@ -627,6 +627,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      autorizar_tentativa_exclusao: {
+        Args: { identidade: string; sessao: string }
+        Returns: boolean
+      }
       concluir_ocorrencia: {
         Args: {
           data_informada: string
@@ -662,6 +666,15 @@ export type Database = {
           versao_esperada: number
         }
         Returns: undefined
+      }
+      consultar_exclusao: {
+        Args: {
+          chave_operacao: string
+          familia: string
+          identidade: string
+          tipo_informado: string
+        }
+        Returns: string
       }
       criar_alcateia: {
         Args: {
@@ -991,6 +1004,17 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      processar_exclusao: {
+        Args: {
+          chave_operacao: string
+          confirmacao: string
+          familia: string
+          identidade: string
+          sessao: string
+          tipo_informado: string
+        }
+        Returns: string
       }
       reabrir_ocorrencia: {
         Args: {

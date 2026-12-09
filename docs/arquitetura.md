@@ -43,7 +43,7 @@ Campos comuns de negócio: `id uuid`, `alcateia_id uuid NOT NULL`, `created_at t
 | `conclusoes_lembrete` | `lembrete_id`, `data_ocorrencia`, `versao_lembrete_id`, `snapshot`, `concluido_por`, `concluido_em` | UNIQUE `(lembrete_id,data_ocorrencia)`; snapshot mínimo do título/horário/responsável para preservar histórico. |
 | `transacoes` | `tipo`, `valor_centavos`, `descricao`, `categoria`, `data`, `status`, `autor_id` | Valor inteiro entre 1 e 99999999999 centavos; categoria/tipo/status enumerados; UUID idempotente. |
 | `orcamentos_mensais` | `mes` (primeiro dia), `limite_centavos` | UNIQUE `(alcateia_id,mes)`; limite positivo; admin altera. |
-| `pedidos_exclusao` (private) | `usuario_id`, `alcateia_id` opcional, `tipo`, `status`, `tentativas`, `created_at` | Job idempotente para coordenar banco e Auth; sem conteúdo doméstico. |
+| `pedidos_exclusao` (private) | `usuario_id`, `chave`, `alcateia_id` opcional, `tipo`, `status`, `created_at`, `concluido_em` | Diário idempotente; sem conteúdo doméstico. |
 | `operacoes_onboarding` (private) | `usuario_id`, `operacao`, `chave uuid`, `payload_hash`, `alcateia_id`, `vinculo_id`, `created_at` | UNIQUE `(usuario_id,operacao,chave)`; gravação atômica junto ao efeito; resultado mínimo sem segredo. Retenção durante a existência da conta para recuperação segura. |
 
 Índices começando por `alcateia_id` para listas, agenda, finanças e membros ativos; índices data/mes e lista_id conforme filtros. FKs compostas onde houver relação entre registros familiares. Nenhum `alcateia_id` pode ser transferido por UPDATE; autoria imutável. Lista principal e contagem de admins precisam de transação/lock, não só validação da UI.
@@ -90,7 +90,7 @@ Helpers privados evitam recursão ao verificar associação. Funções `SECURITY
 - Corte de série: edição passa a valer a partir de uma data escolhida igual ou posterior ao dia atual no fuso da família. Ocorrências anteriores, inclusive pendentes/atrasadas, permanecem calculadas pela versão histórica e podem ser concluídas depois. Encerramento impede novas ocorrências após a data final, sem limpar atrasadas. Mudança de fuso/horário vale só na nova vigência. Exportação .ics do MVP exporta a ocorrência selecionada (inclusive snapshot histórico), com UID estável série+data; não exporta RRULE que ignore vigências.
 - Se já houver versões futuras a partir do novo corte, marcar essas versões como substituídas e encerrar a versão que atravessa o corte, antes de inserir a nova vigência. A operação redefine o planejamento dali em diante sem excluir snapshots/conclusões. Datas civis do cliente têm ano de quatro dígitos, de 1900 a 9999. A geração recebe janela explícita; a interface deve informar o horizonte e permitir ampliar a visualização, sem ocultar atrasados ou eventos únicos futuros.
 - `limpar_comprados`: recebe itens/versões observados; marca exclusão somente se ainda comprados e sem alteração concorrente. Responde quantos foram removidos e quantos mudaram; confirmação UI e opção de desfazer antes de purga.
-- `excluir_alcateia`: reautenticação e confirmação textual, bloqueia família, revoga convites/vínculos e agenda purga idempotente. Nenhum token cliente obtém service_role. Exclusão de família não apaga contas individuais.
+- Exclusão familiar via Edge: reautenticação e confirmação textual, bloqueia família e remove domínio/convites/vínculos em uma transação. Nenhum token cliente obtém service_role. Exclusão de família não apaga contas individuais.
 
 ## Realtime e concorrência
 
@@ -139,3 +139,5 @@ Exportar dados próprios e compartilhados autorizados, sem tokens/convites/e-mai
 Referências técnicas e legais: [fontes verificadas](referencias.md).
 
 Exportação implementada (T21A): RPC STABLE invoker monta snapshot autorizado sem limite REST de 1000 linhas; exclui segredos, hashes internos e identidade Auth de outros membros. Cliente adiciona apenas seu próprio e-mail verificado e cancela a operação na troca de sessão. Download JSON também disponível sem família.
+
+Exclusão implementada (T21B): Edge autentica JWT, usuário e sessão; revalida senha com quota de tentativas. Trigger BEFORE DELETE de Auth torna limpeza/autoria e identidade atômicas; último admin bloqueado. Família é removida em transação sem apagar contas. RPCs de coordenação só service_role. Purga horária e retenção do histórico detalhadas em docs/exclusao.md.
