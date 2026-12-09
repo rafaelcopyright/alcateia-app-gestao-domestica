@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { obterSupabase } from './supabase'
 import { assinarAlcateia } from './realtime'
 import { queryClient } from './query-client'
+import { revalidarDadosFamilia } from './revalidar-dados'
 import type { ContextoAlcateia } from '../../features/alcateia/alcateia-repository'
 
 export function useSincronizacao(usuarioId: string, familiaId: string) {
@@ -25,7 +26,7 @@ export function useSincronizacao(usuarioId: string, familiaId: string) {
           queryClient.removeQueries({ queryKey: ['dados', usuarioId, familiaId] })
           return
         }
-        await queryClient.invalidateQueries({ queryKey: ['dados', usuarioId, familiaId] }, { throwOnError: true })
+        await revalidarDadosFamilia(usuarioId, familiaId)
         if (ativo) { definirErro(false); definirBloqueado(false) }
       } catch {
         if (ativo) definirErro(true)
