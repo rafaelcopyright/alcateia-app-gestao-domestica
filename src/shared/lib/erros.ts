@@ -11,6 +11,7 @@ const mensagens: Record<string, string> = {
   vinculo_encerrado: 'Seu vínculo com esta Alcateia foi encerrado.',
   apelido_invalido: 'Use um apelido entre 2 e 60 caracteres.',
   nome_invalido: 'Use um nome entre 2 e 80 caracteres.',
+  entrada_invalida: 'Confira os campos informados. O nome precisa ter de 2 a 80 caracteres e o fuso deve ser válido.',
   offline: 'Você está sem conexão. Conecte-se para salvar alterações.',
 }
 

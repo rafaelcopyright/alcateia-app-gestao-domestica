@@ -129,7 +129,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T06 | M2 | Cliente e sessão autenticada | P0 | done | T01,T04 |
 | T06E | M2 | Entrega de e-mail e redirects Auth | P0 | blocked | T06,EXT-02 |
 | T07 | M2 | Onboarding familiar | P1 | done | T02,T05,T06 |
-| T08 | M2 | Administração familiar | P1 | draft | T07 |
+| T08 | M2 | Administração familiar | P1 | done | T07 |
 | T09 | M3 | Persistência de compras | P0 | draft | T05 |
 | T10 | M3 | Sincronização e reconexão | P0 | draft | T06,T09 |
 | T11 | M3 | Listas e entrada rápida | P1 | draft | T07,T09,T10 |
@@ -394,18 +394,18 @@ task_id: T08
 title: Administração familiar
 module: M2
 priority: P1
-status: draft
+status: done
 owner_role: planner
 dependencies: T07
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: []
+RESUME_FROM: Implementação e revisão própria concluídas; entregar fatia M2 ao QA antes de T09.
 scope_in: src/features/alcateia/, supabase/tests/admin*
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Configurar, convidar, promover, rebaixar, remover e sair com permissões reais
 verification_strategy: typecheck, lint, build; E2E admin/membro/último admin
-commands_run: []
-test_artifacts: []
+commands_run: typecheck; lint; build; E2E 3/3 e administração/conflito 2/2; inspeção visual
+test_artifacts: docs/verificacoes/T08.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync

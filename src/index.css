@@ -28,6 +28,19 @@
 }
 
 @layer components {
+  .settings-stack { display: grid; gap: 1.5rem; }
+  .settings-form { display: grid; gap: 1rem; max-width: 560px; }
+  .settings-details { display: grid; gap: 1rem; }
+  .settings-details dt { color: var(--color-muted); font-size: .8rem; }
+  .settings-details dd { overflow-wrap: anywhere; }
+  .member-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .member-actions { display: flex; gap: .5rem 1rem; flex-wrap: wrap; }
+  .danger-text { color: var(--color-danger); }
+  .confirmation-dialog { border: 1px solid var(--color-line); border-radius: 1.25rem; padding: 1.5rem; width: min(520px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; margin: auto; color: var(--color-ink); }
+  .confirmation-dialog::backdrop { background: rgb(25 42 33 / 45%); }
+  .confirmation-dialog h2 { font-size: 1.25rem; font-weight: 650; overflow-wrap: anywhere; }
+  .dialog-content { display: grid; gap: 1rem; margin-top: 1rem; line-height: 1.6; }
+  @media (max-width: 600px) { .member-list li { flex-wrap: wrap; } .member-actions { flex-basis: 100%; padding-left: 3.65rem; } }
   .onboarding-layout { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
   .onboarding-layout>header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .onboarding-content { max-width: 640px; margin: 3rem auto; }
