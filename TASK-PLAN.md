@@ -131,7 +131,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T07 | M2 | Onboarding familiar | P1 | done | T02,T05,T06 |
 | T08 | M2 | Administração familiar | P1 | done | T07 |
 | T09 | M3 | Persistência de compras | P0 | done | T05 |
-| T10 | M3 | Sincronização e reconexão | P0 | draft | T06,T09 |
+| T10 | M3 | Sincronização e reconexão | P0 | done | T06,T09 |
 | T11 | M3 | Listas e entrada rápida | P1 | draft | T07,T09,T10 |
 | T12 | M3 | Modo Compras e limpeza | P1 | draft | T11 |
 | T13 | M4 | Regras de agenda | P1 | draft | T12 |
@@ -456,18 +456,18 @@ task_id: T10
 title: Sincronização e reconexão
 module: M3
 priority: P0
-status: draft
+status: done
 owner_role: planner
 dependencies: T06,T09
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: []
+RESUME_FROM: Sincronização validada no desenvolvimento; seguir T11. Medição p95 renderização fica no fluxo de compras T12/QA.
 scope_in: src/shared/lib/, src/features/alcateia/hooks/, supabase/migrations/
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Publicação só INSERT/UPDATE no projeto dedicado, filtros, cleanup, Query keys por sessão, revogação/reconexão
 verification_strategy: integração dois clientes, hostil A/B, StrictMode e retorno à aba
-commands_run: []
-test_artifacts: []
+commands_run: migration; catálogo publicação; typecheck; lint; build; E2E 5/5; Realtime 2/2; teste purga real
+test_artifacts: docs/verificacoes/T10.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync

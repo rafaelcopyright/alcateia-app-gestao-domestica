@@ -20,6 +20,7 @@ export function useAlcateia() {
   const familiaId = consulta.data?.alcateia.id
   useEffect(() => {
     if (anterior.current && anterior.current !== familiaId) {
+      void queryClient.cancelQueries({ queryKey: ['dados', usuarioId, anterior.current] })
       queryClient.removeQueries({ queryKey: ['dados', usuarioId, anterior.current] })
     }
     anterior.current = familiaId

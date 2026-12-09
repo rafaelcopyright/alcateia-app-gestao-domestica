@@ -1,20 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 import { House, LogOut, Users, WifiOff } from 'lucide-react'
 import { sair } from '../../features/auth/auth-service'
 import { mensagemDeErro } from '../lib/erros'
 import type { ContextoAlcateia } from '../../features/alcateia/alcateia-repository'
+import { useSincronizacao } from '../lib/use-sincronizacao'
 
 export function AppShell({ contexto, titulo, descricao, children }: { contexto: ContextoAlcateia; titulo: string; descricao: string; children: ReactNode }) {
   const [erro, definirErro] = useState('')
-  const [online, definirOnline] = useState(navigator.onLine)
+  const sincronizacao = useSincronizacao(contexto.vinculo.usuario_id ?? '', contexto.alcateia.id)
   const [saindo, definirSaindo] = useState(false)
-  useEffect(() => {
-    const atualizar = () => definirOnline(navigator.onLine)
-    window.addEventListener('online', atualizar); window.addEventListener('offline', atualizar)
-    return () => { window.removeEventListener('online', atualizar); window.removeEventListener('offline', atualizar) }
-  }, [])
   async function encerrarSessao() {
     definirSaindo(true)
     try { await sair() } catch (falha) { definirErro(mensagemDeErro(falha)); definirSaindo(false) }
@@ -31,9 +27,10 @@ export function AppShell({ contexto, titulo, descricao, children }: { contexto: 
     </aside>
     <main id="conteudo" className="app-main" tabIndex={-1}>
       <header className="page-header"><div><span className="eyebrow">{contexto.alcateia.nome}</span><h1>{titulo}</h1><p className="muted">{descricao}</p></div><span className="member-count"><Users size={16} aria-hidden="true" />{contexto.membros.filter((membro) => !membro.removido_at).length} em casa</span></header>
-      {!online && <p role="status" className="offline-banner"><WifiOff size={18} aria-hidden="true" />Sem conexão. Os dados podem estar desatualizados. Conecte-se para salvar.</p>}
+      {!sincronizacao.online && <p role="status" className="offline-banner"><WifiOff size={18} aria-hidden="true" />Sem conexão. Os dados podem estar desatualizados. Conecte-se para salvar.</p>}
+      {sincronizacao.online && (sincronizacao.erro || sincronizacao.bloqueado || !sincronizacao.conectado) && <div role="status" className="sync-banner"><span>{sincronizacao.erro ? 'Não foi possível atualizar os dados.' : sincronizacao.bloqueado ? 'Atualizando os dados da casa…' : 'Conectando atualizações em tempo real…'}</span>{sincronizacao.erro && <button className="text-button" onClick={sincronizacao.revalidar}>Tentar novamente</button>}</div>}
       {erro && <p role="alert" className="error-message">{erro}</p>}
-      {children}
+      <div inert={sincronizacao.online && sincronizacao.bloqueado}>{children}</div>
     </main>
   </div>
 }

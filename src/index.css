@@ -29,6 +29,7 @@
 
 @layer components {
   .settings-stack { display: grid; gap: 1.5rem; }
+  .sync-banner { background: #edf3e9; color: var(--color-brand); padding: .75rem 1rem; margin-bottom: 1rem; border-radius: .75rem; font-size: .85rem; display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
   .settings-form { display: grid; gap: 1rem; max-width: 560px; }
   .settings-details { display: grid; gap: 1rem; }
   .settings-details dt { color: var(--color-muted); font-size: .8rem; }
