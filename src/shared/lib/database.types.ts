@@ -48,10 +48,96 @@ export type Database = {
         }
         Relationships: []
       }
+      itens_compra: {
+        Row: {
+          alcateia_id: string
+          categoria: string
+          comprado: boolean
+          comprado_em: string | null
+          comprado_por: string | null
+          created_at: string
+          criacao_hash: string
+          criado_por: string | null
+          deleted_at: string | null
+          id: string
+          lista_id: string
+          nome: string
+          quantidade: number | null
+          updated_at: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          alcateia_id: string
+          categoria: string
+          comprado?: boolean
+          comprado_em?: string | null
+          comprado_por?: string | null
+          created_at?: string
+          criacao_hash: string
+          criado_por?: string | null
+          deleted_at?: string | null
+          id: string
+          lista_id: string
+          nome: string
+          quantidade?: number | null
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          alcateia_id?: string
+          categoria?: string
+          comprado?: boolean
+          comprado_em?: string | null
+          comprado_por?: string | null
+          created_at?: string
+          criacao_hash?: string
+          criado_por?: string | null
+          deleted_at?: string | null
+          id?: string
+          lista_id?: string
+          nome?: string
+          quantidade?: number | null
+          updated_at?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "itens_compra_alcateia_id_fkey"
+            columns: ["alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "alcateias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "itens_compra_comprado_por_alcateia_id_fkey"
+            columns: ["comprado_por", "alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "membros_alcateia"
+            referencedColumns: ["id", "alcateia_id"]
+          },
+          {
+            foreignKeyName: "itens_compra_criado_por_alcateia_id_fkey"
+            columns: ["criado_por", "alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "membros_alcateia"
+            referencedColumns: ["id", "alcateia_id"]
+          },
+          {
+            foreignKeyName: "itens_compra_lista_id_alcateia_id_fkey"
+            columns: ["lista_id", "alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "listas_compras"
+            referencedColumns: ["id", "alcateia_id"]
+          },
+        ]
+      }
       listas_compras: {
         Row: {
           alcateia_id: string
           created_at: string
+          criacao_hash: string | null
+          criado_por: string | null
           deleted_at: string | null
           id: string
           nome: string
@@ -64,6 +150,8 @@ export type Database = {
         Insert: {
           alcateia_id: string
           created_at?: string
+          criacao_hash?: string | null
+          criado_por?: string | null
           deleted_at?: string | null
           id?: string
           nome: string
@@ -75,6 +163,8 @@ export type Database = {
         Update: {
           alcateia_id?: string
           created_at?: string
+          criacao_hash?: string | null
+          criado_por?: string | null
           deleted_at?: string | null
           id?: string
           nome?: string
@@ -84,6 +174,13 @@ export type Database = {
           version?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "listas_autor_familia"
+            columns: ["criado_por", "alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "membros_alcateia"
+            referencedColumns: ["id", "alcateia_id"]
+          },
           {
             foreignKeyName: "listas_compras_alcateia_id_fkey"
             columns: ["alcateia_id"]
@@ -168,6 +265,39 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      adicionar_item: {
+        Args: {
+          categoria_informada: string
+          familia: string
+          item: string
+          lista: string
+          nome_informado: string
+          quantidade_informada: number
+        }
+        Returns: {
+          alcateia_id: string
+          categoria: string
+          comprado: boolean
+          comprado_em: string | null
+          comprado_por: string | null
+          created_at: string
+          criacao_hash: string
+          criado_por: string | null
+          deleted_at: string | null
+          id: string
+          lista_id: string
+          nome: string
+          quantidade: number | null
+          updated_at: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "itens_compra"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       alterar_papel: {
         Args: {
           familia: string
@@ -194,6 +324,62 @@ export type Database = {
         }
         Returns: Json
       }
+      criar_lista: {
+        Args: { familia: string; lista: string; nome_informado: string }
+        Returns: {
+          alcateia_id: string
+          created_at: string
+          criacao_hash: string | null
+          criado_por: string | null
+          deleted_at: string | null
+          id: string
+          nome: string
+          nome_normalizado: string | null
+          principal: boolean
+          updated_at: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "listas_compras"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      editar_item: {
+        Args: {
+          categoria_informada: string
+          familia: string
+          item: string
+          lista: string
+          nome_informado: string
+          quantidade_informada: number
+          versao_esperada: number
+        }
+        Returns: {
+          alcateia_id: string
+          categoria: string
+          comprado: boolean
+          comprado_em: string | null
+          comprado_por: string | null
+          created_at: string
+          criacao_hash: string
+          criado_por: string | null
+          deleted_at: string | null
+          id: string
+          lista_id: string
+          nome: string
+          quantidade: number | null
+          updated_at: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "itens_compra"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       entrar_com_convite: {
         Args: {
           apelido_informado: string
@@ -202,13 +388,97 @@ export type Database = {
         }
         Returns: Json
       }
+      excluir_item: {
+        Args: {
+          familia: string
+          item: string
+          lista: string
+          versao_esperada: number
+        }
+        Returns: undefined
+      }
+      excluir_lista: {
+        Args: { familia: string; lista: string; versao_esperada: number }
+        Returns: undefined
+      }
+      fixar_lista: {
+        Args: { familia: string; lista: string; versao_esperada: number }
+        Returns: undefined
+      }
       gerar_convite: {
         Args: { convite_anterior?: string; familia: string }
         Returns: Json
       }
+      limpar_comprados: {
+        Args: { familia: string; lista: string; observados: Json }
+        Returns: Json
+      }
+      marcar_item: {
+        Args: {
+          comprado_informado: boolean
+          familia: string
+          item: string
+          lista: string
+          versao_esperada: number
+        }
+        Returns: {
+          alcateia_id: string
+          categoria: string
+          comprado: boolean
+          comprado_em: string | null
+          comprado_por: string | null
+          created_at: string
+          criacao_hash: string
+          criado_por: string | null
+          deleted_at: string | null
+          id: string
+          lista_id: string
+          nome: string
+          quantidade: number | null
+          updated_at: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "itens_compra"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       remover_membro: {
         Args: { familia: string; membro_id: string; versao_esperada: number }
         Returns: undefined
+      }
+      renomear_lista: {
+        Args: {
+          familia: string
+          lista: string
+          nome_informado: string
+          versao_esperada: number
+        }
+        Returns: {
+          alcateia_id: string
+          created_at: string
+          criacao_hash: string | null
+          criado_por: string | null
+          deleted_at: string | null
+          id: string
+          nome: string
+          nome_normalizado: string | null
+          principal: boolean
+          updated_at: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "listas_compras"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      restaurar_comprados: {
+        Args: { familia: string; lista: string; observados: Json }
+        Returns: Json
       }
       revogar_convite: {
         Args: { convite_id: string; familia: string }
