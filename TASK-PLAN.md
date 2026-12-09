@@ -48,6 +48,8 @@ rollback_policy: revert do commit frontend; banco forward-fix/restore ensaiado, 
 max_review_loops: 3
 escalation_rule: após três ciclos, principal replaneja e explica causa/depêndencia; não aprova com testes vermelhos.
 
+Correções derivadas de verificações: histórico de migrations alinhado ao ledger remoto (`docs/verificacoes/historico-migrations.md`); corrida de primeira leitura corrigida com teste reproduzível (`docs/verificacoes/revalidacao-inicial.md`); validação de fusos incompatíveis reforçada no frontend e banco (`docs/verificacoes/fusos-compativeis.md`). Cada correção tem commit próprio. Essas correções não encerram pendências de QA/compatibilidade.
+
 ## Dependências externas
 
 - EXT-01: resolvida em 09/12/2026; projeto Alcateia dedicado criado e validado, ver docs/ambiente.md.

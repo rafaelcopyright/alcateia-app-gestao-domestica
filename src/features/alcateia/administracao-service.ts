@@ -1,5 +1,6 @@
 import { obterSupabase } from '../../shared/lib/supabase'
 import { exigirConexao } from '../../shared/lib/erros'
+import { normalizarFuso } from '../../shared/lib/fusos'
 import { interpretarConvite, validarResposta } from './alcateia-service'
 import type { Alcateia, Membro } from './alcateia-repository'
 
@@ -18,7 +19,7 @@ export async function revogarConvite(familia: string, conviteId: string) {
 
 export async function configurarAlcateia(alcateia: Alcateia, nome: string, fuso: string) {
   exigirConexao()
-  const { error } = await obterSupabase().rpc('configurar_alcateia', { familia: alcateia.id, nome_informado: nome.trim(), fuso_informado: fuso.trim(), versao_esperada: alcateia.version })
+  const { error } = await obterSupabase().rpc('configurar_alcateia', { familia: alcateia.id, nome_informado: nome.trim(), fuso_informado: normalizarFuso(fuso), versao_esperada: alcateia.version })
   if (error) throw error
 }
 

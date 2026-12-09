@@ -10,9 +10,11 @@ test('administrador configura casa, protege último admin e revoga convite', asy
   await page.getByRole('button', { name: 'Cancelar', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Sair da Alcateia', exact: true })).toBeFocused()
   await page.getByRole('button', { name: 'Editar configurações' }).click()
-  await page.getByLabel('Fuso horário').fill('Fuso/Invalido')
-  await page.getByRole('button', { name: 'Salvar configurações' }).click()
-  await expect(page.getByRole('alert')).toContainText('fuso deve ser válido')
+  for (const fuso of ['Fuso/Invalido', 'Factory', 'posix/America/Sao_Paulo']) {
+    await page.getByLabel('Fuso horário').fill(fuso)
+    await page.getByRole('button', { name: 'Salvar configurações' }).click()
+    await expect(page.getByRole('alert')).toContainText('fuso deve ser válido')
+  }
   await page.getByLabel('Fuso horário').fill('America/Sao_Paulo')
   await page.getByRole('button', { name: 'Salvar configurações' }).click()
   await expect(page.getByRole('button', { name: 'Editar configurações' })).toBeVisible()
