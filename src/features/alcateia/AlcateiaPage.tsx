@@ -6,6 +6,7 @@ import { mensagemDeErro } from '../../shared/lib/erros'
 import { GestaoMembros } from './GestaoMembros'
 import { GestaoConvites } from './GestaoConvites'
 import { ConfiguracoesAlcateia } from './ConfiguracoesAlcateia'
+import { ExportarDados } from '../privacidade/ExportarDados'
 
 export function AlcateiaPage() {
   const consulta = useAlcateia()
@@ -17,6 +18,7 @@ export function AlcateiaPage() {
     <div className="settings-stack"><GestaoMembros contexto={contexto} />
       {contexto.vinculo.papel === 'admin' && <GestaoConvites familia={contexto.alcateia.id} lotada={contexto.membros.filter((membro) => !membro.removido_at).length >= 5} />}
       <ConfiguracoesAlcateia alcateia={contexto.alcateia} admin={contexto.vinculo.papel === 'admin'} />
+      <ExportarDados usuarioId={contexto.vinculo.usuario_id ?? ''} />
     </div>
   </AppShell>
 }

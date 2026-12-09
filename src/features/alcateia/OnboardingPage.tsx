@@ -12,6 +12,7 @@ import { ConviteCard } from './ConviteCard'
 import { EstadoPagina } from '../../shared/ui/EstadoPagina'
 import { mensagemDeErro } from '../../shared/lib/erros'
 import { queryClient } from '../../shared/lib/query-client'
+import { ExportarDados } from '../privacidade/ExportarDados'
 
 export function OnboardingPage({ conviteInicial = false }: { conviteInicial?: boolean }) {
   const { sessao } = useAutenticacao()
@@ -58,6 +59,7 @@ export function OnboardingPage({ conviteInicial = false }: { conviteInicial?: bo
           <p className="form-note">Até cinco pessoas. Compras, agenda e finanças visíveis para todos os membros.</p>
         </form>
       </>}
+      {sessao && <div className="account-export"><ExportarDados usuarioId={sessao.user.id} /></div>}
     </div>
   </main>
 }

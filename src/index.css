@@ -28,6 +28,7 @@
 }
 
 @layer components {
+  .account-export { margin-top: 2rem; }
   .pwa-notice { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding: .75rem 1.25rem; background: #edf4e8; border-bottom: 1px solid var(--color-line); font-size: .85rem; }
   .pwa-notice p { margin-top: .3rem; }
   .pwa-actions { display: flex; align-items: center; gap: 1rem; }

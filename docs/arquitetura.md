@@ -137,3 +137,5 @@ Antes do piloto: identificar controlador e canal de contato, mapear finalidade/b
 Exportar dados próprios e compartilhados autorizados, sem tokens/convites/e-mails privados de outros. Exclusão pessoal exige reautenticação; último admin transfere administração ou exclui família. Rotina de exclusão controla falhas parciais de banco/Auth, registra somente status e pode retomar sem duplicar. Backup/restauração ensaiados com dados sintéticos antes do piloto. Segredos somente em ambiente servidor; frontend usa URL e publishable key. CI sem segredos de produção em PRs não confiáveis.
 
 Referências técnicas e legais: [fontes verificadas](referencias.md).
+
+Exportação implementada (T21A): RPC STABLE invoker monta snapshot autorizado sem limite REST de 1000 linhas; exclui segredos, hashes internos e identidade Auth de outros membros. Cliente adiciona apenas seu próprio e-mail verificado e cancela a operação na troca de sessão. Download JSON também disponível sem família.

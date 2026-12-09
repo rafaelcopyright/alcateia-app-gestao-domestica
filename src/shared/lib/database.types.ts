@@ -917,6 +917,7 @@ export type Database = {
         Args: { familia: string; transacao: string; versao_esperada: number }
         Returns: undefined
       }
+      exportar_dados: { Args: Record<PropertyKey, never>; Returns: Json }
       fixar_lista: {
         Args: { familia: string; lista: string; versao_esperada: number }
         Returns: undefined

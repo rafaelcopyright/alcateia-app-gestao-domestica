@@ -144,7 +144,10 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T18 | M5 | Persistência financeira | P0 | done | T17 |
 | T19 | M5 | Fluxos financeiros | P1 | done | T18,T10 |
 | T20 | M6 | PWA e cache privado | P0 | done | T15,T19 |
-| T21 | M6 | Exportação e exclusão | P0 | draft | T08,T16,T19 |
+| T21 | M6 | Exportação e exclusão | P0 | in_progress | T08,T19,T20 |
+| T21A | M6 | Exportação autorizada | P0 | done | T08,T19,T20 |
+| T21B | M6 | Exclusão e purga protegidas | P0 | draft | T21A |
+| T21C | M6 | Interface de privacidade e exclusão | P0 | draft | T21B |
 | T22 | M6 | Operação e piloto | P0 | draft | T20,T21,T06E |
 | T23 | M7 | QA funcional e regressão | P0 | draft | T22 |
 | T24 | M7 | CAOS e triagem QA | P0 | draft | T23 |
@@ -799,11 +802,11 @@ task_id: T21
 title: Exportação e exclusão
 module: M6
 priority: P0
-status: draft
+status: in_progress
 owner_role: planner
-dependencies: T08,T16,T19
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+dependencies: T08,T19,T20
+blocked_by: nenhum para recursos técnicos; aviso final e piloto dependem de EXT-03
+RESUME_FROM: executar T21A, T21B e T21C com commits próprios; importação manual de calendário T16 não é dependência técnica da privacidade
 scope_in: src/features/privacidade/, supabase/functions/, supabase/migrations/
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
@@ -821,6 +824,99 @@ escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
 exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
 rollback_plan: reverter commit da etapa e validar regressão
 commit_planned: feat(privacidade): implementar exportação e exclusão de dados
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T21A
+
+task_id: T21A
+title: Exportação autorizada
+module: M6
+priority: P0
+status: done
+owner_role: implementer
+dependencies: T08,T19,T20
+blocked_by: nenhum
+RESUME_FROM: concluída; seguir T21B
+scope_in: src/features/privacidade/, supabase/migrations/, supabase/tests/exportacao.sql
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Snapshot consistente da conta e família corrente; sem segredos e sem truncamento REST
+verification_strategy: SQL isolamento/anon/1001 itens; E2E download/offline; typecheck/lint/build
+commands_run: migration e SQL rollback; E2E 2/2; typecheck; lint; build; unitários 115/115; MCP chrome-devtools
+test_artifacts: docs/verificacoes/T21A.md; supabase/tests/exportacao.sql; tests/e2e/exportacao.spec.ts
+review_artifacts: []
+code_artifacts: src/features/privacidade/; supabase/migrations/20261209062250_exportar_dados_autorizados.sql
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(privacidade): exportar dados autorizados da família
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T21B
+
+task_id: T21B
+title: Exclusão e purga protegidas
+module: M6
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T21A
+blocked_by: dependência anterior e revisão do desenho
+RESUME_FROM: revisar desenho transacional Auth, último admin, retries e purga antes de implementar
+scope_in: supabase/functions/, supabase/migrations/, supabase/tests/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Reautenticação no servidor, exclusão atômica ou retomável, proteção do último admin e ausência de segredo cliente
+verification_strategy: SQL invariantes e Edge Auth real com falhas/retries
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(privacidade): proteger exclusão de conta e família
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T21C
+
+task_id: T21C
+title: Interface de privacidade e exclusão
+module: M6
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T21B
+blocked_by: dependência anterior e revisão do desenho
+RESUME_FROM: conectar contratos validados aos fluxos; não inventar identidade legal
+scope_in: src/features/privacidade/, src/features/alcateia/, src/app/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Exportação e exclusão acessíveis, confirmações e estados claros; aviso factual; pendências legais explícitas antes do piloto
+verification_strategy: E2E reautenticação/negação/exclusão/mobile, typecheck/lint/build
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(privacidade): adicionar controles de conta e dados
 active_alarm_ids: []
 external_dependencies: herdadas das dependências
 
