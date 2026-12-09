@@ -1,4 +1,7 @@
 const mensagens: Record<string, string> = {
+  senha_incorreta: 'A senha não confere. Verifique sua senha atual.',
+  confirmacao_invalida: 'A confirmação não confere com os dados atuais. Feche e abra novamente para conferir.',
+  falha_exclusao: 'Não foi possível confirmar a exclusão. Tente novamente; a mesma solicitação não será duplicada.',
   valor_invalido: 'Informe um valor de R$ 0,01 a R$ 999.999.999,99, usando vírgula e até duas casas decimais.',
   descricao_invalida: 'Use uma descrição entre 1 e 200 caracteres.',
   mes_invalido: 'Escolha um mês válido entre 1900 e 9999.',

@@ -1,4 +1,4 @@
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useAlcateia } from './use-alcateia'
 import { AppShell } from '../../shared/ui/AppShell'
 import { EstadoPagina } from '../../shared/ui/EstadoPagina'
@@ -19,6 +19,7 @@ export function AlcateiaPage() {
       {contexto.vinculo.papel === 'admin' && <GestaoConvites familia={contexto.alcateia.id} lotada={contexto.membros.filter((membro) => !membro.removido_at).length >= 5} />}
       <ConfiguracoesAlcateia alcateia={contexto.alcateia} admin={contexto.vinculo.papel === 'admin'} />
       <ExportarDados usuarioId={contexto.vinculo.usuario_id ?? ''} />
+      <Link className="button secondary" to="/privacidade">Privacidade e exclusão</Link>
     </div>
   </AppShell>
 }

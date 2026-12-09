@@ -141,3 +141,5 @@ Referências técnicas e legais: [fontes verificadas](referencias.md).
 Exportação implementada (T21A): RPC STABLE invoker monta snapshot autorizado sem limite REST de 1000 linhas; exclui segredos, hashes internos e identidade Auth de outros membros. Cliente adiciona apenas seu próprio e-mail verificado e cancela a operação na troca de sessão. Download JSON também disponível sem família.
 
 Exclusão implementada (T21B): Edge autentica JWT, usuário e sessão; revalida senha com quota de tentativas. Trigger BEFORE DELETE de Auth torna limpeza/autoria e identidade atômicas; último admin bloqueado. Família é removida em transação sem apagar contas. RPCs de coordenação só service_role. Purga horária e retenção do histórico detalhadas em docs/exclusao.md.
+
+Interface de privacidade implementada (T21C): rota pública /privacidade, controles autenticados, confirmação textual/senha e idempotência por diálogo. Respostas tardias verificam a identidade corrente antes de limpar sessão/cache. Informações legais ausentes permanecem explícitas e bloqueiam piloto.

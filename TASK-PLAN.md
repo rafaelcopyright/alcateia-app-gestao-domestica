@@ -144,10 +144,10 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T18 | M5 | Persistência financeira | P0 | done | T17 |
 | T19 | M5 | Fluxos financeiros | P1 | done | T18,T10 |
 | T20 | M6 | PWA e cache privado | P0 | done | T15,T19 |
-| T21 | M6 | Exportação e exclusão | P0 | in_progress | T08,T19,T20 |
+| T21 | M6 | Exportação e exclusão | P0 | done | T08,T19,T20 |
 | T21A | M6 | Exportação autorizada | P0 | done | T08,T19,T20 |
 | T21B | M6 | Exclusão e purga protegidas | P0 | done | T21A |
-| T21C | M6 | Interface de privacidade e exclusão | P0 | draft | T21B |
+| T21C | M6 | Interface de privacidade e exclusão | P0 | done | T21B |
 | T22 | M6 | Operação e piloto | P0 | draft | T20,T21,T06E |
 | T23 | M7 | QA funcional e regressão | P0 | draft | T22 |
 | T24 | M7 | CAOS e triagem QA | P0 | draft | T23 |
@@ -802,18 +802,18 @@ task_id: T21
 title: Exportação e exclusão
 module: M6
 priority: P0
-status: in_progress
+status: done
 owner_role: planner
 dependencies: T08,T19,T20
 blocked_by: nenhum para recursos técnicos; aviso final e piloto dependem de EXT-03
-RESUME_FROM: executar T21A, T21B e T21C com commits próprios; importação manual de calendário T16 não é dependência técnica da privacidade
+RESUME_FROM: T21A–C concluídas; seguir operação, sem liberação automática de piloto
 scope_in: src/features/privacidade/, supabase/functions/, supabase/migrations/
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Exportação autorizada e exclusão idempotente com reautenticação e purga; sem segredo no cliente
 verification_strategy: integração falha parcial/último admin/RLS + E2E
-commands_run: []
-test_artifacts: []
+commands_run: typecheck/lint/build; unitários 115/115; E2E regressão 6/6; MCP chrome-devtools
+test_artifacts: docs/verificacoes/T21A.md; docs/verificacoes/T21B.md; docs/verificacoes/T21C.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
@@ -895,18 +895,18 @@ task_id: T21C
 title: Interface de privacidade e exclusão
 module: M6
 priority: P0
-status: draft
-owner_role: planner
+status: done
+owner_role: implementer
 dependencies: T21B
-blocked_by: dependência anterior e revisão do desenho
-RESUME_FROM: conectar contratos validados aos fluxos; não inventar identidade legal
+blocked_by: nenhum para UI; aviso jurídico final depende de EXT-03
+RESUME_FROM: recursos técnicos concluídos; piloto e aviso jurídico final dependem de T22
 scope_in: src/features/privacidade/, src/features/alcateia/, src/app/
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Exportação e exclusão acessíveis, confirmações e estados claros; aviso factual; pendências legais explícitas antes do piloto
 verification_strategy: E2E reautenticação/negação/exclusão/mobile, typecheck/lint/build
-commands_run: []
-test_artifacts: []
+commands_run: typecheck/lint/build; unitários 115/115; E2E regressão 6/6; MCP chrome-devtools
+test_artifacts: docs/verificacoes/T21A.md; docs/verificacoes/T21B.md; docs/verificacoes/T21C.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync

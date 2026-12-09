@@ -7,9 +7,10 @@ interface Propriedades {
   cancelar: () => void
   pendente: boolean
   rotulo?: string
+  destrutiva?: boolean
 }
 
-export function Confirmacao({ titulo, children, confirmar, cancelar, pendente, rotulo = 'Confirmar' }: Propriedades) {
+export function Confirmacao({ titulo, children, confirmar, cancelar, pendente, rotulo = 'Confirmar', destrutiva = false }: Propriedades) {
   const dialogo = useRef<HTMLDialogElement>(null)
   const botaoCancelar = useRef<HTMLButtonElement>(null)
   const tituloId = useId()
@@ -22,6 +23,6 @@ export function Confirmacao({ titulo, children, confirmar, cancelar, pendente, r
   }, [])
   return <dialog className="confirmation-dialog" ref={dialogo} aria-labelledby={tituloId} onCancel={(evento) => { evento.preventDefault(); if (!pendente) cancelar() }}>
     <h2 id={tituloId}>{titulo}</h2><div className="dialog-content">{children}</div>
-    <div className="actions-row"><button ref={botaoCancelar} className="button secondary" disabled={pendente} onClick={cancelar}>Cancelar</button><button className="button primary" disabled={pendente} onClick={confirmar}>{pendente ? 'Salvando…' : rotulo}</button></div>
+    <div className="actions-row"><button ref={botaoCancelar} className="button secondary" disabled={pendente} onClick={cancelar}>Cancelar</button><button className={`button ${destrutiva ? 'destructive' : 'primary'}`} disabled={pendente} onClick={confirmar}>{pendente ? 'Aguarde…' : rotulo}</button></div>
   </dialog>
 }

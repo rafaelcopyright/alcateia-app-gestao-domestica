@@ -14,6 +14,7 @@ const AuthPage = lazy(() => import('../features/auth/AuthPage').then((modulo) =>
 const ComprasPage = lazy(() => import('../features/compras/ComprasPage').then((modulo) => ({ default: modulo.ComprasPage })))
 const AgendaPage = lazy(() => import('../features/agenda/AgendaPage').then((modulo) => ({ default: modulo.AgendaPage })))
 const FinancasPage = lazy(() => import('../features/financas/FinancasPage').then((modulo) => ({ default: modulo.FinancasPage })))
+const PrivacidadePage = lazy(() => import('../features/privacidade/PrivacidadePage').then((modulo) => ({ default: modulo.PrivacidadePage })))
 
 function RotasAutenticacao() {
   const { sessao, carregando, recuperacao, erro } = useAutenticacao()
@@ -21,6 +22,7 @@ function RotasAutenticacao() {
   if (erro) return <main className="simple-state" role="alert">{erro}<button className="button secondary" onClick={() => location.reload()}>Tentar novamente</button></main>
   if (recuperacao) return <AuthPage key="redefinir" modo="redefinir" />
   return <Routes>
+    <Route path="/privacidade" element={<PrivacidadePage />} />
     <Route path="/entrar" element={sessao ? <Navigate to="/comecar" replace /> : <AuthPage key="entrar" modo="entrar" />} />
     <Route path="/cadastro" element={sessao ? <Navigate to="/comecar" replace /> : <AuthPage key="cadastro" modo="cadastro" />} />
     <Route path="/recuperar" element={<AuthPage key="recuperar" modo="recuperar" />} />

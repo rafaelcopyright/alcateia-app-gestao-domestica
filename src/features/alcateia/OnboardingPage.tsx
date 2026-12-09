@@ -60,6 +60,7 @@ export function OnboardingPage({ conviteInicial = false }: { conviteInicial?: bo
         </form>
       </>}
       {sessao && <div className="account-export"><ExportarDados usuarioId={sessao.user.id} /></div>}
+      <Link className="text-button" to="/privacidade">Privacidade e exclusão</Link>
     </div>
   </main>
 }

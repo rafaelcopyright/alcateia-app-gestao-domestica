@@ -10,7 +10,7 @@ import { ExportarOcorrencia } from './ExportarOcorrencia'
 
 export function OcorrenciaLinha({ ocorrencia, lembrete, contexto, editar }: { ocorrencia: OcorrenciaAgenda; lembrete: Lembrete; contexto: ContextoAlcateia; editar: () => void }) {
   const acao = useAcaoAgenda(contexto.vinculo.usuario_id ?? '', contexto.alcateia.id, () => concluirOcorrencia(lembrete, ocorrencia.data))
-  const responsavel = contexto.membros.find((membro) => membro.id === ocorrencia.responsavelId)?.apelido ?? 'Todos'
+  const responsavel = contexto.membros.find((membro) => membro.id === ocorrencia.responsavelId && !membro.removido_at)?.apelido ?? 'Todos'
   return <li className="agenda-item" data-ocorrencia={ocorrencia.chave}>
     <div className="agenda-item-row">
       <button className="purchase-check" role="checkbox" aria-checked={acao.pendente} aria-disabled={acao.pendente} aria-label={`Concluir ${ocorrencia.titulo} em ${formatarData(ocorrencia.data)}`} onClick={() => acao.executar(undefined)}>{acao.pendente ? <Check size={24} aria-hidden="true" /> : <Circle size={24} aria-hidden="true" />}</button>

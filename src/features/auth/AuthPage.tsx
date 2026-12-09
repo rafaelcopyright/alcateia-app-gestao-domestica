@@ -60,6 +60,7 @@ export function AuthPage({ modo, conviteInicial = false }: { modo: Modo; convite
           <button className="button primary" disabled={enviando} type="submit">{enviando ? 'Aguarde…' : modo === 'entrar' ? 'Entrar na minha Alcateia' : modo === 'cadastro' ? 'Criar minha conta' : modo === 'recuperar' ? 'Enviar link de recuperação' : 'Salvar nova senha'}<ArrowRight aria-hidden="true" size={18} /></button>
         </form>
         <p className="auth-switch">{modo === 'entrar' ? <>Ainda não tem uma conta? <Link to={comConvite ? '/cadastro?convite=1' : '/cadastro'}>Comece aqui</Link></> : <Link to={comConvite ? '/convite' : '/entrar'}>Voltar para entrar</Link>}</p>
+        <Link className="text-button" to="/privacidade">Privacidade e dados</Link>
       </div>
     </section>
   </main>
