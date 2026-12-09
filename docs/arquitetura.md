@@ -50,6 +50,8 @@ Campos comuns de negócio: `id uuid`, `alcateia_id uuid NOT NULL`, `created_at t
 
 Finanças: cada valor limitado cabe em number inteiro seguro para o contrato JSON/PostgREST. Cálculos agregados e formatação usam BigInt no domínio, evitando perda de centavos em somas grandes; BigInt não é enviado como JSON nem persistido no cache remoto. Resumo sempre recebe o mês completo; filtro de status só participa do agrupamento visual. Percentuais são arredondados a uma casa decimal com aritmética inteira.
 
+Orçamento removido mantém a linha e a versão, com limite null (sem orçamento), permitindo CAS também na reativação. RPC recebe versão 0 quando ainda não existe linha; retry com mesmo limite desejado e versão imediatamente seguinte retorna o resultado existente. Duas gravações de limites diferentes baseadas na mesma versão não sobrescrevem uma à outra. Valores de RPC usam numeric para rejeitar centavos fracionários antes de converter para bigint; autoria de transações é definida no servidor e não muda na edição.
+
 IDs de autores/marcadores removidos preservam referência ao vínculo inativo enquanto a conta existir; UI mostra “Ex-membro”. Exclusão de conta remove identificação e desvincula autoria, mantendo apenas registros compartilhados necessários conforme política informada. Responsável de lembrete removido passa a Todos na mesma transação. Não tratar remoção da família como exclusão da conta Auth.
 
 ## Matriz de acesso e RLS
@@ -93,6 +95,8 @@ Helpers privados evitam recursão ao verificar associação. Funções `SECURITY
 ## Realtime e concorrência
 
 Um singleton Supabase, compartilhando conexão. Hook por escopo ativo, registrado só com sessão/vínculo válido. Toda inscrição Postgres Changes contém filtro de servidor `alcateia_id=eq.<id>` (na própria alcateias, filtro `id=eq.<id>`). Usar canais para INSERT/UPDATE; cleanup obrigatório `removeChannel`. Evitar assinatura duplicada em StrictMode.
+
+Canal configurado com postgres_changes_options.wait=true: SUBSCRIBED só é tratado como pronto após confirmação da assinatura do banco. A simples conexão WebSocket não basta. Ao receber essa confirmação, revalidar o snapshot para cobrir mudanças anteriores ao início da assinatura; cancelar leituras iniciais obsoletas antes da nova busca.
 
 Migrações adicionam explicitamente tabelas de domínio à publicação `supabase_realtime`. Projeto dedicado: configurar a publicação para INSERT/UPDATE, sem DELETE físico. Isso evita que um cliente hostil assine exclusões de outras famílias, pois a documentação informa que RLS não se aplica a DELETE. Caso o projeto não seja dedicado, essa configuração precisa ser reavaliada para não afetar outros apps. Nenhuma mudança remota está autorizada em projetos existentes não escolhidos.
 

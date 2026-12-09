@@ -352,6 +352,65 @@ export type Database = {
           },
         ]
       }
+      orcamentos_mensais: {
+        Row: {
+          alcateia_id: string
+          alterado_por: string | null
+          created_at: string
+          criado_por: string | null
+          id: string
+          limite_centavos: number | null
+          mes: string
+          updated_at: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          alcateia_id: string
+          alterado_por?: string | null
+          created_at?: string
+          criado_por?: string | null
+          id?: string
+          limite_centavos?: number | null
+          mes: string
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          alcateia_id?: string
+          alterado_por?: string | null
+          created_at?: string
+          criado_por?: string | null
+          id?: string
+          limite_centavos?: number | null
+          mes?: string
+          updated_at?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orcamentos_mensais_alcateia_id_fkey"
+            columns: ["alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "alcateias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orcamentos_mensais_alterado_por_alcateia_id_fkey"
+            columns: ["alterado_por", "alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "membros_alcateia"
+            referencedColumns: ["id", "alcateia_id"]
+          },
+          {
+            foreignKeyName: "orcamentos_mensais_criado_por_alcateia_id_fkey"
+            columns: ["criado_por", "alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "membros_alcateia"
+            referencedColumns: ["id", "alcateia_id"]
+          },
+        ]
+      }
       perfis: {
         Row: {
           apelido: string
@@ -376,6 +435,73 @@ export type Database = {
           version?: number
         }
         Relationships: []
+      }
+      transacoes: {
+        Row: {
+          alcateia_id: string
+          autor_id: string | null
+          categoria: string
+          created_at: string
+          criacao_hash: string
+          data: string
+          deleted_at: string | null
+          descricao: string
+          id: string
+          status: string
+          tipo: string
+          updated_at: string
+          valor_centavos: number
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          alcateia_id: string
+          autor_id?: string | null
+          categoria: string
+          created_at?: string
+          criacao_hash: string
+          data: string
+          deleted_at?: string | null
+          descricao: string
+          id: string
+          status: string
+          tipo: string
+          updated_at?: string
+          valor_centavos: number
+          version?: number
+        }
+        Update: {
+          alcateia_id?: string
+          autor_id?: string | null
+          categoria?: string
+          created_at?: string
+          criacao_hash?: string
+          data?: string
+          deleted_at?: string | null
+          descricao?: string
+          id?: string
+          status?: string
+          tipo?: string
+          updated_at?: string
+          valor_centavos?: number
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transacoes_alcateia_id_fkey"
+            columns: ["alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "alcateias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transacoes_autor_id_alcateia_id_fkey"
+            columns: ["autor_id", "alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "membros_alcateia"
+            referencedColumns: ["id", "alcateia_id"]
+          },
+        ]
       }
       versoes_lembrete: {
         Row: {
@@ -595,6 +721,65 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      criar_transacao: {
+        Args: {
+          categoria_informada: string
+          data_informada: string
+          descricao_informada: string
+          familia: string
+          status_informado: string
+          tipo_informado: string
+          transacao: string
+          valor_informado: number
+        }
+        Returns: {
+          alcateia_id: string
+          autor_id: string | null
+          categoria: string
+          created_at: string
+          criacao_hash: string
+          data: string
+          deleted_at: string | null
+          descricao: string
+          id: string
+          status: string
+          tipo: string
+          updated_at: string
+          valor_centavos: number
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "transacoes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      definir_orcamento: {
+        Args: {
+          familia: string
+          limite_informado?: number
+          mes_informado: string
+          versao_esperada?: number
+        }
+        Returns: {
+          alcateia_id: string
+          alterado_por: string | null
+          created_at: string
+          criado_por: string | null
+          id: string
+          limite_centavos: number | null
+          mes: string
+          updated_at: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "orcamentos_mensais"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       editar_item: {
         Args: {
           categoria_informada?: string
@@ -659,6 +844,41 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      editar_transacao: {
+        Args: {
+          categoria_informada: string
+          data_informada: string
+          descricao_informada: string
+          familia: string
+          status_informado: string
+          tipo_informado: string
+          transacao: string
+          valor_informado: number
+          versao_esperada: number
+        }
+        Returns: {
+          alcateia_id: string
+          autor_id: string | null
+          categoria: string
+          created_at: string
+          criacao_hash: string
+          data: string
+          deleted_at: string | null
+          descricao: string
+          id: string
+          status: string
+          tipo: string
+          updated_at: string
+          valor_centavos: number
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "transacoes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       encerrar_lembrete: {
         Args: {
           data_final: string
@@ -691,6 +911,10 @@ export type Database = {
       }
       excluir_lista: {
         Args: { familia: string; lista: string; versao_esperada: number }
+        Returns: undefined
+      }
+      excluir_transacao: {
+        Args: { familia: string; transacao: string; versao_esperada: number }
         Returns: undefined
       }
       fixar_lista: {
@@ -733,6 +957,36 @@ export type Database = {
         SetofOptions: {
           from: "*"
           to: "itens_compra"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      marcar_transacao: {
+        Args: {
+          familia: string
+          status_informado: string
+          transacao: string
+          versao_esperada: number
+        }
+        Returns: {
+          alcateia_id: string
+          autor_id: string | null
+          categoria: string
+          created_at: string
+          criacao_hash: string
+          data: string
+          deleted_at: string | null
+          descricao: string
+          id: string
+          status: string
+          tipo: string
+          updated_at: string
+          valor_centavos: number
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "transacoes"
           isOneToOne: true
           isSetofReturn: false
         }

@@ -141,7 +141,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T15 | M4 | Agenda e avisos visuais | P1 | done | T14,T10 |
 | T16 | M4 | Exportação de calendário | P2 | blocked | T15 |
 | T17 | M5 | Regras financeiras | P0 | done | T12 |
-| T18 | M5 | Persistência financeira | P0 | draft | T17 |
+| T18 | M5 | Persistência financeira | P0 | done | T17 |
 | T19 | M5 | Fluxos financeiros | P1 | draft | T18,T10 |
 | T20 | M6 | PWA e cache privado | P0 | draft | T15,T19 |
 | T21 | M6 | Exportação e exclusão | P0 | draft | T08,T16,T19 |
@@ -706,18 +706,18 @@ task_id: T18
 title: Persistência financeira
 module: M5
 priority: P0
-status: draft
+status: done
 owner_role: planner
 dependencies: T17
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: nenhum da implementação; revisão HTTP de invariantes anteriores registrada para próxima correção de qualidade
+RESUME_FROM: persistência financeira validada; completar revisão de concorrência HTTP e seguir T19
 scope_in: supabase/migrations/, supabase/tests/financas*
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Transações/orçamentos com RLS, autoria imutável, limites e CAS
 verification_strategy: SQL, REST negativo e concorrência
-commands_run: []
-test_artifacts: []
+commands_run: SQL financeiro; REST negativo e Promise.all; typecheck; lint; 108 unitários; build; 12 E2E
+test_artifacts: docs/verificacoes/T18.md; realtime-pronto.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
