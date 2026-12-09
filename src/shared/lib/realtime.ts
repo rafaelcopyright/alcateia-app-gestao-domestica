@@ -4,7 +4,7 @@ import type { Database } from './database.types'
 export type EstadoCanal = 'SUBSCRIBED' | 'TIMED_OUT' | 'CLOSED' | 'CHANNEL_ERROR'
 
 export function assinarAlcateia(cliente: SupabaseClient<Database>, usuarioId: string, familiaId: string, aoAlterar: () => void, aoMudarEstado: (estado: EstadoCanal) => void) {
-  const canal = cliente.channel(`alcateia:${usuarioId}:${familiaId}:${crypto.randomUUID()}`)
+  const canal = cliente.channel(`alcateia:${usuarioId}:${familiaId}:${crypto.randomUUID()}`, { config: { postgres_changes_options: { wait: true } } })
   const tabelas = ['alcateias', 'membros_alcateia', 'listas_compras', 'itens_compra', 'lembretes', 'versoes_lembrete', 'conclusoes_lembrete'] as const
   for (const tabela of tabelas) {
     const filtro = `${tabela === 'alcateias' ? 'id' : 'alcateia_id'}=eq.${familiaId}`
