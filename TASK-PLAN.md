@@ -50,7 +50,7 @@ escalation_rule: após três ciclos, principal replaneja e explica causa/depênd
 
 ## Dependências externas
 
-- EXT-01: projeto Supabase dedicado ainda não escolhido/criado; organização solicitada ao usuário; bloqueia T03 e dependentes de backend. Não há substituto simulado.
+- EXT-01: resolvida em 09/12/2026; projeto Alcateia dedicado criado e validado, ver docs/ambiente.md.
 - EXT-02: hospedagem HTTPS e SMTP ainda não definidos; bloqueia T22/piloto, não regras puras.
 - EXT-03: identidade do controlador, contato e retenção real dos backups pendentes; bloqueia piloto externo e aviso final.
 - EXT-04: disponibilidade Safari/iOS físico ainda não verificada; bloqueia alegação de compatibilidade correspondente, registrar Manual pendente.
@@ -123,7 +123,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | --- | --- | --- | --- | --- | --- |
 | T01 | M1 | Base React e validação | P0 | done | G0 |
 | T02 | M1 | Tokens e navegação acessível | P1 | draft | T06 |
-| T03 | M2 | Ambiente Supabase dedicado | P0 | draft | T01 |
+| T03 | M2 | Ambiente Supabase dedicado | P0 | done | T01 |
 | T04 | M2 | Identidade familiar e autorização | P0 | draft | T03 |
 | T05 | M2 | Convites e invariantes administrativas | P0 | draft | T04 |
 | T06 | M2 | Cliente e autenticação | P0 | draft | T01,T04 |
@@ -219,18 +219,18 @@ task_id: T03
 title: Ambiente Supabase dedicado
 module: M2
 priority: P0
-status: draft
+status: done
 owner_role: planner
 dependencies: T01
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
-scope_in: supabase/config.toml, .env.example, docs/ambiente.md
+blocked_by: nenhum
+RESUME_FROM: projeto dedicado saudável e configuração verificada
+scope_in: supabase/config.jsonc, .env.example, docs/ambiente.md
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Projeto escolhido, custos resolvidos, conexão de teste real e CLI fixada; nenhuma credencial privada versionada
 verification_strategy: conectividade e leitura de metadados do projeto correto
-commands_run: []
-test_artifacts: []
+commands_run: MCP criação, get_project, list_tables, SELECT; CLI init/config validate; typecheck, lint, build
+test_artifacts: docs/verificacoes/T03.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
