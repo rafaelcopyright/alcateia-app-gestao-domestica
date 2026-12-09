@@ -9,6 +9,7 @@ import { AlcateiaPage } from '../features/alcateia/AlcateiaPage'
 import { OnboardingPage } from '../features/alcateia/OnboardingPage'
 
 const AuthPage = lazy(() => import('../features/auth/AuthPage').then((modulo) => ({ default: modulo.AuthPage })))
+const ComprasPage = lazy(() => import('../features/compras/ComprasPage').then((modulo) => ({ default: modulo.ComprasPage })))
 
 function RotasAutenticacao() {
   const { sessao, carregando, recuperacao, erro } = useAutenticacao()
@@ -23,6 +24,7 @@ function RotasAutenticacao() {
     <Route path="/comecar" element={sessao ? <OnboardingPage /> : <Navigate to="/entrar" replace />} />
     <Route path="/convite" element={sessao ? <OnboardingPage conviteInicial /> : <AuthPage key="entrar-convite" modo="entrar" conviteInicial />} />
     <Route path="/alcateia" element={sessao ? <AlcateiaPage /> : <Navigate to="/entrar" replace />} />
+    <Route path="/compras" element={sessao ? <ComprasPage /> : <Navigate to="/entrar" replace />} />
     <Route path="*" element={<Navigate to={sessao ? '/comecar' : '/entrar'} replace />} />
   </Routes>
 }

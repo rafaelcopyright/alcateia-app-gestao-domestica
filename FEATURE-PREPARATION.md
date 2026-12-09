@@ -49,7 +49,7 @@ Todos os membros veem e editam dados domésticos da família. Somente admins ger
 
 ### Pendências delimitadas
 
-1. Organização/projeto Supabase dedicado e eventual custo: escolher com o usuário, sem reaproveitar projetos de terceiros. Bloqueia integração real, não pesquisa ou documentos.
+1. Resolvido em 09/12/2026: projeto Alcateia dedicado criado com autorização expressa do usuário, na organização Rafa Copyright; detalhes em docs/ambiente.md.
 2. Hospedagem HTTPS/domínio, SMTP transacional e responsáveis legais/contato: definir antes do piloto externo. Não publicar aviso com identidade fictícia.
 3. Piloto com contas adultas: validar antes de abertura ao público; fluxo infantil não será implementado implicitamente.
 

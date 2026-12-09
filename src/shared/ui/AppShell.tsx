@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
-import { House, LogOut, Users, WifiOff } from 'lucide-react'
+import { House, LogOut, Users, WifiOff, ShoppingBasket } from 'lucide-react'
 import { sair } from '../../features/auth/auth-service'
 import { mensagemDeErro } from '../lib/erros'
 import type { ContextoAlcateia } from '../../features/alcateia/alcateia-repository'
@@ -21,6 +21,7 @@ export function AppShell({ contexto, titulo, descricao, children }: { contexto: 
       <NavLink className="brand" to="/alcateia"><House aria-hidden="true" size={24} />alcateia.</NavLink>
       <div className="family-badge"><span className="avatar">{contexto.alcateia.nome.slice(0, 1).toUpperCase()}</span><div><strong>{contexto.alcateia.nome}</strong><small>Seu lugar de cuidar</small></div></div>
       <nav aria-label="Navegação principal">
+        <NavLink to="/compras" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}><ShoppingBasket size={20} aria-hidden="true" /><span>Compras</span></NavLink>
         <NavLink to="/alcateia" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}><Users size={20} aria-hidden="true" /><span>Alcateia</span></NavLink>
       </nav>
       <div className="sidebar-foot"><span className="avatar small">{contexto.vinculo.apelido.slice(0, 1)}</span><div><strong>{contexto.vinculo.apelido}</strong><small>{contexto.vinculo.papel === 'admin' ? 'Administrador' : 'Membro'}</small></div><button aria-label="Sair da conta" className="icon-button" disabled={saindo} onClick={() => { void encerrarSessao() }}><LogOut aria-hidden="true" size={19} /></button></div>

@@ -13,6 +13,13 @@ const mensagens: Record<string, string> = {
   nome_invalido: 'Use um nome entre 2 e 80 caracteres.',
   entrada_invalida: 'Confira os campos informados. O nome precisa ter de 2 a 80 caracteres e o fuso deve ser válido.',
   offline: 'Você está sem conexão. Conecte-se para salvar alterações.',
+  nome_lista_invalido: 'Use um nome de lista entre 1 e 80 caracteres.',
+  nome_lista_duplicado: 'Já existe uma lista com esse nome. Escolha outro nome.',
+  lista_indisponivel: 'Esta lista não está mais disponível. Atualize suas listas.',
+  ultima_lista: 'Mantenha pelo menos uma lista. Crie outra antes de excluir esta.',
+  nome_item_invalido: 'Use um nome de item entre 1 e 120 caracteres.',
+  quantidade_invalida: 'Informe uma quantidade maior que zero, até 9.999,999, com no máximo três casas decimais.',
+  categoria_invalida: 'Escolha uma das categorias disponíveis.',
 }
 
 export function mensagemDeErro(erro: unknown): string {

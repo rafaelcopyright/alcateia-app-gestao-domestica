@@ -1,6 +1,6 @@
 # Arquitetura e contratos do Alcateia
 
-Status: desenho pré-código. Stack obrigatória preservada; não há implementação ou migração aplicada nesta revisão.
+Status: desenho aprovado e implementação incremental em andamento. Migrações e evidências executadas estão em supabase/migrations/ e docs/verificacoes/; módulos futuros abaixo permanecem contratos planejados.
 
 ## Fronteiras modulares
 

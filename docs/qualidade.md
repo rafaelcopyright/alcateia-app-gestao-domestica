@@ -1,6 +1,6 @@
 # Qualidade, aceitação e contratos de agentes
 
-Status: Planned. Não há aplicativo disponível nesta etapa documental. Nenhum teste abaixo foi executado ou aprovado implicitamente.
+Status: estratégia aprovada, implementação e testes de desenvolvimento em andamento. Resultados executados estão em docs/verificacoes/. A matriz abaixo é critério de aceite; não implica aprovação QA, CAOS ou piloto.
 
 ## Gates e política de verificação
 

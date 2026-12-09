@@ -267,12 +267,12 @@ export type Database = {
     Functions: {
       adicionar_item: {
         Args: {
-          categoria_informada: string
+          categoria_informada?: string
           familia: string
           item: string
           lista: string
           nome_informado: string
-          quantidade_informada: number
+          quantidade_informada?: number
         }
         Returns: {
           alcateia_id: string
@@ -348,13 +348,13 @@ export type Database = {
       }
       editar_item: {
         Args: {
-          categoria_informada: string
+          categoria_informada?: string
           familia: string
           item: string
           lista: string
           nome_informado: string
-          quantidade_informada: number
-          versao_esperada: number
+          quantidade_informada?: number
+          versao_esperada?: number
         }
         Returns: {
           alcateia_id: string

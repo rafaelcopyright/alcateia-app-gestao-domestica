@@ -4,10 +4,10 @@ project: Alcateia
 plan_id: ALC-MVP
 plan_version: 2
 canonical_source: TASK-PLAN.md
-status: draft
+status: in_progress
 owner_role: planner
 created_at: 2026-12-08 America/Sao_Paulo
-updated_at: 2026-12-08 America/Sao_Paulo
+updated_at: 2026-12-09 America/Sao_Paulo
 
 ## Feature Layer
 
@@ -22,7 +22,7 @@ constraints: stack obrigatória; strict; RLS; commits atômicos; QA antes de CAO
 non_functional_requirements: docs/qualidade.md AC-09, AC-18 a AC-26
 risks: FEATURE-PREPARATION.md seção 3
 assumptions: regras propostas documentadas, sem backend falso
-open_questions: ambiente Supabase; hospedagem/SMTP; informações legais antes do piloto
+open_questions: hospedagem/SMTP/política Auth; informações legais e backup antes do piloto; retomada do QA independente
 milestones: M0 planejamento; M1 base; M2 identidade; M3 compras; M4 agenda; M5 finanças; M6 operação; M7 qualidade
 timebox: sem prazo fechado; medir primeira fatia antes de estimar calendário
 
@@ -132,7 +132,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T08 | M2 | Administração familiar | P1 | done | T07 |
 | T09 | M3 | Persistência de compras | P0 | done | T05 |
 | T10 | M3 | Sincronização e reconexão | P0 | done | T06,T09 |
-| T11 | M3 | Listas e entrada rápida | P1 | draft | T07,T09,T10 |
+| T11 | M3 | Listas e entrada rápida | P1 | done | T07,T09,T10 |
 | T12 | M3 | Modo Compras e limpeza | P1 | draft | T11 |
 | T13 | M4 | Regras de agenda | P1 | draft | T12 |
 | T14 | M4 | Persistência de agenda | P0 | draft | T13 |
@@ -346,7 +346,7 @@ status: blocked
 owner_role: planner
 dependencies: T06, EXT-02
 blocked_by: SMTP e URLs de retorno ainda não configurados
-RESUME_FROM: configurar por meio autorizado; não desabilitar confirmação
+RESUME_FROM: configurar por meio autorizado; não desabilitar confirmação; resolver alerta de proteção de senhas vazadas desativada encontrado em T09
 scope_in: configuração Auth/SMTP, confirmação/recuperação, política de senha
 acceptance_criteria: confirmação pelo link real; recuperação redefine senha; redirects permitidos
 verification_strategy: E2E com caixa de e-mail controlada; não inferir entrega de HTTP 200
@@ -487,18 +487,18 @@ task_id: T11
 title: Listas e entrada rápida
 module: M3
 priority: P1
-status: draft
+status: done
 owner_role: planner
 dependencies: T07,T09,T10
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: []
+RESUME_FROM: UI e contratos validados no desenvolvimento; seguir T12 para marcação/progresso/limpeza.
 scope_in: src/features/compras/
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Criar/fixar listas, adicionar/editar itens/quantidade/categoria, erro e envio idempotente
 verification_strategy: typecheck, lint, build; unit validação e QA navegação
-commands_run: []
-test_artifacts: []
+commands_run: migration default quantidade; gerar tipos; compras.sql; typecheck; lint; build; unit 18/18; E2E compras; inspeção visual
+test_artifacts: docs/verificacoes/T11.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
