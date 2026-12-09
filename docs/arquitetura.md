@@ -118,6 +118,8 @@ No logout/perda de acesso: cancelar requisições, remover canais, limpar Query 
 
 ## UX e estados
 
+Finanças implementadas: consulta mensal paginada, resumo de todos os status, agrupamento por categoria, filtro somente na lista, formulário com versão capturada e alerta de alteração remota. Orçamento usa a versão da abertura do diálogo; retirada mantém linha/version no banco. Dados financeiros permanecem no cache Query em memória por UID/família/mês. Autor de vínculo inativo é exibido como Ex-membro.
+
 Agenda implementada: Pendentes, Histórico e Lembretes separam execução diária da gestão de séries. Recorrências aparecem em janela inicial de 12 meses, expansível; atrasados desde a âncora e eventos únicos futuros não são descartados pelo horizonte. Cada grupo renderiza 20 registros por vez com expansão explícita. Aviso no topo da aplicação conta pendências do dia no fuso de cada vigência, reavaliado a cada minuto e na volta à aba. Conclusões guardam título original; desfazer só aparece quando a ocorrência ainda existe no planejamento. Edição exige corte a partir de hoje; exclusão remove pendências e mantém conclusões no histórico.
 
 Navegação inferior: Compras, Agenda, Finanças, Alcateia; desktop reaproveita organização com navegação lateral. Ações frequentes acessíveis ao polegar; alvos de 44×44 CSS px como meta. Lista de compras como entrada após onboarding. Fundo neutro, superfície clara, texto escuro, verde como ação, vermelho exclusivo de erro/destruição, cores semânticas e espaçamentos constantes. Sem depender apenas de cor.

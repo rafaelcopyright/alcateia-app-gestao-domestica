@@ -142,7 +142,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T16 | M4 | Exportação de calendário | P2 | blocked | T15 |
 | T17 | M5 | Regras financeiras | P0 | done | T12 |
 | T18 | M5 | Persistência financeira | P0 | done | T17 |
-| T19 | M5 | Fluxos financeiros | P1 | draft | T18,T10 |
+| T19 | M5 | Fluxos financeiros | P1 | done | T18,T10 |
 | T20 | M6 | PWA e cache privado | P0 | draft | T15,T19 |
 | T21 | M6 | Exportação e exclusão | P0 | draft | T08,T16,T19 |
 | T22 | M6 | Operação e piloto | P0 | draft | T20,T21,T06E |
@@ -737,18 +737,18 @@ task_id: T19
 title: Fluxos financeiros
 module: M5
 priority: P1
-status: draft
+status: done
 owner_role: planner
 dependencies: T18,T10
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: nenhum para implementação; validação independente integra T23
+RESUME_FROM: interface mensal implementada e verificada; seguir T20 PWA
 scope_in: src/features/financas/
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Mês, lançamento, edição, exclusão lógica, pago/pendente, categorias e cards corretos
 verification_strategy: typecheck, lint, build; unit e E2E dois clientes
-commands_run: []
-test_artifacts: []
+commands_run: npm run typecheck; npm run lint; npm run build; npm test; Playwright financas.spec.ts; smoke e cobertura de estados; MCP Chrome navegação
+test_artifacts: docs/verificacoes/T19.md, financas-desktop.png, financas-mobile.png
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync

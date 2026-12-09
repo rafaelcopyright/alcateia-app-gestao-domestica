@@ -27,7 +27,7 @@ export function validarTransacao(entrada: { tipo: string; valor: string; descric
   if (!descricao || descricao.length > MAXIMO_DESCRICAO_FINANCEIRA) throw new Error('descricao_invalida')
   return { tipo: entrada.tipo, valorCentavos: interpretarBRL(entrada.valor), descricao, categoria, data: dataCivil(entrada.data), status: entrada.status }
 }
-export function transacoesDoMes(transacoes: TransacaoFinanceira[], mes: string): TransacaoFinanceira[] {
+export function transacoesDoMes<Transacao extends TransacaoFinanceira>(transacoes: Transacao[], mes: string): Transacao[] {
   validarMes(mes)
   return transacoes.filter((transacao) => transacao.data.slice(0, 7) === mes)
 }
@@ -41,7 +41,7 @@ export function resumirMes(transacoes: TransacaoFinanceira[], mes: string): Resu
   }
   return { receitas, despesas, saldo: receitas - despesas }
 }
-export function agruparTransacoes(transacoes: TransacaoFinanceira[], mes: string, filtro: FiltroFinanceiro) {
+export function agruparTransacoes<Transacao extends TransacaoFinanceira>(transacoes: Transacao[], mes: string, filtro: FiltroFinanceiro) {
   const visiveis = transacoesDoMes(transacoes, mes).filter((transacao) => filtro === 'todos' || transacao.status === filtro)
   return CATEGORIAS_FINANCEIRAS.map((categoria) => ({
     ...categoria,

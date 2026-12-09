@@ -1,0 +1,55 @@
+{
+  "root": "C:\\Users\\rafae\\Documents\\App Gestão Doméstica\\src\\features\\financas",
+  "files_scanned": 10,
+  "passed": false,
+  "states": {
+    "loading": {
+      "present": true,
+      "matched_terms": [
+        "/pending/i"
+      ]
+    },
+    "empty": {
+      "present": true,
+      "matched_terms": [
+        "/empty/i"
+      ]
+    },
+    "error": {
+      "present": true,
+      "matched_terms": [
+        "/error/i"
+      ]
+    },
+    "disabled": {
+      "present": true,
+      "matched_terms": [
+        "/disabled/i"
+      ]
+    },
+    "focus": {
+      "present": false,
+      "matched_terms": []
+    },
+    "selected": {
+      "present": false,
+      "matched_terms": []
+    },
+    "submitting": {
+      "present": false,
+      "matched_terms": []
+    },
+    "success": {
+      "present": true,
+      "matched_terms": [
+        "/success/i"
+      ]
+    }
+  },
+  "missing": [
+    "focus",
+    "selected",
+    "submitting"
+  ],
+  "note": "Missing markers require manual review; absence of a term is not proof the state is absent."
+}

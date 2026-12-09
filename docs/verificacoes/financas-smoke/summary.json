@@ -1,0 +1,12 @@
+{
+  "url": "http://127.0.0.1:4173/financas",
+  "started_at": "2026-12-09T05:57:23.455Z",
+  "checks": {
+    "fetch_reachable": true,
+    "html_non_empty": true,
+    "screenshots": "skipped-no-browser-driver"
+  },
+  "errors": [],
+  "status": 200,
+  "html_length": 634
+}
