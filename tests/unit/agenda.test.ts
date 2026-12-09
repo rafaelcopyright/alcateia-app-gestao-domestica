@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adicionarDias, dataCivil, diferencaDias, hojeNoFuso, horarioOpcional, mesAncorado } from '../../src/features/agenda/datas'
+import { adicionarDias, dataCivil, diferencaDias, hojeNoFuso, horarioOpcional, mesAncorado } from '../../src/shared/lib/datas'
 import { gerarOcorrencias } from '../../src/features/agenda/recorrencia'
 import { agruparOcorrencias } from '../../src/features/agenda/agrupamento'
 import type { VersaoAgenda } from '../../src/features/agenda/agenda-types'

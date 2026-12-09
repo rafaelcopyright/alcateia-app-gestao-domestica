@@ -1,4 +1,4 @@
-import { adicionarDias, dataCivil, diferencaDias, diferencaMeses, mesAncorado } from './datas'
+import { adicionarDias, dataCivil, diferencaDias, diferencaMeses, mesAncorado } from '../../shared/lib/datas'
 import type { IntervaloAgenda, OcorrenciaAgenda, SerieAgenda, VersaoAgenda } from './agenda-types'
 
 function datasRecorrentes(versao: VersaoAgenda, de: string, ate: string): string[] {

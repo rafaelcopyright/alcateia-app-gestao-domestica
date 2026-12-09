@@ -4,7 +4,7 @@ import { Confirmacao } from '../../shared/ui/Confirmacao'
 import { mensagemDeErro } from '../../shared/lib/erros'
 import type { Lembrete, VersaoLembrete } from './agenda-repository'
 import { criarLembrete, editarLembrete } from './agenda-service'
-import { hojeNoFuso, MENOR_DATA, MAIOR_DATA } from './datas'
+import { hojeNoFuso, MENOR_DATA, MAIOR_DATA } from '../../shared/lib/datas'
 import { useAcaoAgenda } from './use-agenda'
 import type { EntradaLembrete } from './agenda-model'
 

@@ -48,6 +48,8 @@ Campos comuns de negócio: `id uuid`, `alcateia_id uuid NOT NULL`, `created_at t
 
 Índices começando por `alcateia_id` para listas, agenda, finanças e membros ativos; índices data/mes e lista_id conforme filtros. FKs compostas onde houver relação entre registros familiares. Nenhum `alcateia_id` pode ser transferido por UPDATE; autoria imutável. Lista principal e contagem de admins precisam de transação/lock, não só validação da UI.
 
+Finanças: cada valor limitado cabe em number inteiro seguro para o contrato JSON/PostgREST. Cálculos agregados e formatação usam BigInt no domínio, evitando perda de centavos em somas grandes; BigInt não é enviado como JSON nem persistido no cache remoto. Resumo sempre recebe o mês completo; filtro de status só participa do agrupamento visual. Percentuais são arredondados a uma casa decimal com aritmética inteira.
+
 IDs de autores/marcadores removidos preservam referência ao vínculo inativo enquanto a conta existir; UI mostra “Ex-membro”. Exclusão de conta remove identificação e desvincula autoria, mantendo apenas registros compartilhados necessários conforme política informada. Responsável de lembrete removido passa a Todos na mesma transação. Não tratar remoção da família como exclusão da conta Auth.
 
 ## Matriz de acesso e RLS

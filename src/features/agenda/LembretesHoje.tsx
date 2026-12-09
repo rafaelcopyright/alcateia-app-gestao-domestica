@@ -4,7 +4,7 @@ import type { ContextoAlcateia } from '../alcateia/alcateia-repository'
 import { useAgenda, useInstanteAgenda } from './use-agenda'
 import { agruparOcorrencias } from './agrupamento'
 import { ocorrenciasPendentes } from './agenda-model'
-import { hojeNoFuso, adicionarDias } from './datas'
+import { hojeNoFuso, adicionarDias } from '../../shared/lib/datas'
 
 export function LembretesHoje({ contexto }: { contexto: ContextoAlcateia }) {
   const consulta = useAgenda(contexto.vinculo.usuario_id ?? '', contexto.alcateia.id)

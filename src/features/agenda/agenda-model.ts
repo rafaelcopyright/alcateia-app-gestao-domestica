@@ -1,4 +1,4 @@
-import { dataCivil, horarioOpcional, MAIOR_DATA, MENOR_DATA } from './datas'
+import { dataCivil, horarioOpcional, MAIOR_DATA, MENOR_DATA } from '../../shared/lib/datas'
 import { gerarOcorrencias } from './recorrencia'
 import type { DadosAgenda, Lembrete, VersaoLembrete, ConclusaoLembrete } from './agenda-repository'
 import type { Recorrencia, VersaoAgenda, OcorrenciaAgenda } from './agenda-types'

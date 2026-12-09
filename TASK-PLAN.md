@@ -140,7 +140,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T14 | M4 | Persistência de agenda | P0 | done | T13 |
 | T15 | M4 | Agenda e avisos visuais | P1 | done | T14,T10 |
 | T16 | M4 | Exportação de calendário | P2 | blocked | T15 |
-| T17 | M5 | Regras financeiras | P0 | draft | T12 |
+| T17 | M5 | Regras financeiras | P0 | done | T12 |
 | T18 | M5 | Persistência financeira | P0 | draft | T17 |
 | T19 | M5 | Fluxos financeiros | P1 | draft | T18,T10 |
 | T20 | M6 | PWA e cache privado | P0 | draft | T15,T19 |
@@ -649,7 +649,7 @@ owner_role: planner
 dependencies: T15
 blocked_by: EXT-04; importação manual em calendário externo ainda não executada
 RESUME_FROM: código entregue e download/parser validados; executar checklist manual em docs/verificacoes/T16.md
-scope_in: src/features/agenda/domain/exportar-calendario.ts, src/features/agenda/components/
+scope_in: src/features/agenda/exportar-calendario.ts, horario-fuso.ts, ExportarOcorrencia.tsx, testes
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: .ics com UID, escapes e fuso válido; importação verificada sem prometer sincronização
@@ -675,18 +675,18 @@ task_id: T17
 title: Regras financeiras
 module: M5
 priority: P0
-status: draft
+status: done
 owner_role: planner
 dependencies: T12
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
-scope_in: src/features/financas/domain/
+blocked_by: nenhum
+RESUME_FROM: regras exatas validadas; seguir T18 persistência financeira
+scope_in: src/features/financas/, src/shared/lib/datas.ts, testes unitários
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Centavos exatos, parse pt-BR, totais independentes do filtro, orçamento sem divisão por zero
 verification_strategy: unit limites/0,10+0,20/mês/status + typecheck/lint/build
-commands_run: []
-test_artifacts: []
+commands_run: typecheck; lint; 108 testes unitários; build
+test_artifacts: docs/verificacoes/T17.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync

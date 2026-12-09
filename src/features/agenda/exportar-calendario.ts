@@ -1,5 +1,5 @@
 import type { OcorrenciaAgenda } from './agenda-types'
-import { dataCivil } from './datas'
+import { dataCivil } from '../../shared/lib/datas'
 import { instanteNoFuso } from './horario-fuso'
 
 const LIMITE_OCTETOS_LINHA = 75

@@ -1,4 +1,4 @@
-import { diferencaDias, hojeNoFuso } from './datas'
+import { diferencaDias, hojeNoFuso } from '../../shared/lib/datas'
 import type { GrupoAgenda, OcorrenciaAgenda } from './agenda-types'
 
 export function agruparOcorrencias(ocorrencias: OcorrenciaAgenda[], instante = new Date()): Record<GrupoAgenda, OcorrenciaAgenda[]> {

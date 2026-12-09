@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import ICAL from 'ical.js'
 import { clienteReal } from './cliente-real'
 import { entrarComo } from './fixtures'
-import { hojeNoFuso, adicionarDias } from '../../src/features/agenda/datas'
+import { hojeNoFuso, adicionarDias } from '../../src/shared/lib/datas'
 import { formatarData } from '../../src/features/agenda/agenda-model'
 
 test('agenda compartilha conclusão, preserva atraso e histórico, informa conflito e funciona no mobile', async ({ page, browser }, informacoes) => {

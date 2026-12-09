@@ -1,4 +1,4 @@
-import { dataCivil, horarioOpcional } from './datas'
+import { dataCivil, horarioOpcional } from '../../shared/lib/datas'
 
 const MILISSEGUNDOS_HORA = 3_600_000
 function horarioCivil(formatador: Intl.DateTimeFormat, instante: number): string {
