@@ -2,7 +2,7 @@
 
 PWA de gestão doméstica para casais e famílias: compras, lembretes, eventos e planejamento financeiro com sincronização em tempo real.
 
-Status: desenvolvimento em andamento. Supabase dedicado, autenticação, criação/convites, administração e compras compartilhadas implementados. Agenda, finanças, PWA e privacidade continuam nas próximas etapas. QA independente e liberação para piloto pendentes.
+Status: desenvolvimento em andamento. Supabase dedicado, autenticação, criação/convites, administração, compras e agenda compartilhadas implementados. Exportação .ics, finanças, PWA e privacidade continuam nas próximas etapas. QA independente e liberação para piloto pendentes.
 
 ## Planejamento
 
@@ -39,4 +39,4 @@ npm run build
 
 O servidor de desenvolvimento usa apenas localhost. Migrações versionadas em supabase/migrations/; configuração em [ambiente](docs/ambiente.md). E2E exige contas sintéticas reais em .qa/credentials.json (ignorado) e preview em 127.0.0.1:4173. Não executar scripts de reset de fixtures em produção.
 
-Resultados por micro-etapa em docs/verificacoes/. Antes de repetir a suíte E2E, aplicar supabase/tests/reiniciar-onboarding-qa.sql somente no projeto dedicado. Confirmação/recuperação por e-mail, SMTP, HTTPS, informações legais e backup bloqueiam piloto externo. [QA interrompido](docs/verificacoes/qa-interrompido.md): não há liberação de CAOS.
+Resultados por micro-etapa em docs/verificacoes/. Antes de repetir a suíte E2E, aplicar supabase/tests/reiniciar-compartilhamento-qa.sql e supabase/tests/reiniciar-onboarding-qa.sql somente no projeto dedicado. Confirmação/recuperação por e-mail, SMTP, HTTPS, informações legais e backup bloqueiam piloto externo. [QA interrompido](docs/verificacoes/qa-interrompido.md): não há liberação de CAOS.

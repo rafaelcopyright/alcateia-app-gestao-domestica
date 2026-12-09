@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
-import { House, LogOut, Users, WifiOff, ShoppingBasket } from 'lucide-react'
+import { House, LogOut, Users, WifiOff, ShoppingBasket, CalendarDays } from 'lucide-react'
+import { LembretesHoje } from '../../features/agenda/LembretesHoje'
 import { sair } from '../../features/auth/auth-service'
 import { mensagemDeErro } from '../lib/erros'
 import type { ContextoAlcateia } from '../../features/alcateia/alcateia-repository'
@@ -22,6 +23,7 @@ export function AppShell({ contexto, titulo, descricao, children }: { contexto: 
       <div className="family-badge"><span className="avatar">{contexto.alcateia.nome.slice(0, 1).toUpperCase()}</span><div><strong>{contexto.alcateia.nome}</strong><small>Seu lugar de cuidar</small></div></div>
       <nav aria-label="Navegação principal">
         <NavLink to="/compras" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}><ShoppingBasket size={20} aria-hidden="true" /><span>Compras</span></NavLink>
+        <NavLink to="/agenda" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}><CalendarDays size={20} aria-hidden="true" /><span>Agenda</span></NavLink>
         <NavLink to="/alcateia" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}><Users size={20} aria-hidden="true" /><span>Alcateia</span></NavLink>
       </nav>
       <div className="sidebar-foot"><span className="avatar small">{contexto.vinculo.apelido.slice(0, 1)}</span><div><strong>{contexto.vinculo.apelido}</strong><small>{contexto.vinculo.papel === 'admin' ? 'Administrador' : 'Membro'}</small></div><button aria-label="Sair da conta" className="icon-button" disabled={saindo} onClick={() => { void encerrarSessao() }}><LogOut aria-hidden="true" size={19} /></button></div>
@@ -31,6 +33,7 @@ export function AppShell({ contexto, titulo, descricao, children }: { contexto: 
       {!sincronizacao.online && <p role="status" className="offline-banner"><WifiOff size={18} aria-hidden="true" />Sem conexão. Os dados podem estar desatualizados. Conecte-se para salvar.</p>}
       {sincronizacao.online && (sincronizacao.erro || sincronizacao.bloqueado || !sincronizacao.conectado) && <div role="status" className="sync-banner"><span>{sincronizacao.erro ? 'Não foi possível atualizar os dados.' : sincronizacao.bloqueado ? 'Atualizando os dados da casa…' : 'Conectando atualizações em tempo real…'}</span>{sincronizacao.erro && <button className="text-button" onClick={sincronizacao.revalidar}>Tentar novamente</button>}</div>}
       {erro && <p role="alert" className="error-message">{erro}</p>}
+      <LembretesHoje contexto={contexto} />
       <div inert={sincronizacao.online && sincronizacao.bloqueado}>{children}</div>
     </main>
   </div>

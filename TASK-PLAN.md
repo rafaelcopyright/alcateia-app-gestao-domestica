@@ -136,7 +136,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T12 | M3 | Modo Compras e limpeza | P1 | done | T11 |
 | T13 | M4 | Regras de agenda | P1 | done | T12 |
 | T14 | M4 | Persistência de agenda | P0 | done | T13 |
-| T15 | M4 | Agenda e avisos visuais | P1 | draft | T14,T10 |
+| T15 | M4 | Agenda e avisos visuais | P1 | done | T14,T10 |
 | T16 | M4 | Exportação de calendário | P2 | draft | T15 |
 | T17 | M5 | Regras financeiras | P0 | draft | T12 |
 | T18 | M5 | Persistência financeira | P0 | draft | T17 |
@@ -611,18 +611,18 @@ task_id: T15
 title: Agenda e avisos visuais
 module: M4
 priority: P1
-status: draft
+status: done
 owner_role: planner
 dependencies: T14,T10
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: nenhum da implementação; QA independente permanece pendente em T23
+RESUME_FROM: agenda validada pelo desenvolvimento; seguir T16 exportação .ics
 scope_in: src/features/agenda/
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Criar/editar/concluir/desfazer/encerrar série; agrupamentos e histórico recente
 verification_strategy: typecheck, lint, build; unit e E2E agenda
-commands_run: []
-test_artifacts: []
+commands_run: typecheck; lint; build; 59 testes unitários; 11 E2E; inspeção 320/375px
+test_artifacts: docs/verificacoes/T15.md; agenda-mobile.png; revalidacao-inicial.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
