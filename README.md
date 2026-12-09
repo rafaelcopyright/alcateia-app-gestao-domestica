@@ -2,7 +2,7 @@
 
 PWA de gestão doméstica para casais e famílias: compras, lembretes, eventos e planejamento financeiro com sincronização em tempo real.
 
-Status: desenvolvimento em andamento. Supabase dedicado, autenticação, criação/convites, administração, compras e agenda compartilhadas implementados. Exportação .ics, finanças, PWA e privacidade continuam nas próximas etapas. QA independente e liberação para piloto pendentes.
+Status: desenvolvimento em andamento. Supabase dedicado, autenticação, criação/convites, administração, compras, agenda compartilhada e exportação .ics implementados. Finanças, PWA e privacidade continuam nas próximas etapas. Importação manual do .ics em calendários externos, QA independente e liberação para piloto pendentes.
 
 ## Planejamento
 

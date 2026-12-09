@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import ICAL from 'ical.js'
 import { clienteReal } from './cliente-real'
 import { entrarComo } from './fixtures'
 import { hojeNoFuso, adicionarDias } from '../../src/features/agenda/datas'
@@ -51,6 +53,22 @@ test('agenda compartilha conclusão, preserva atraso e histórico, informa confl
     serieId = chave?.split(':')[0]
     if (!serieId) throw new Error('Série não persistida.')
     await expect(linhaOutra).toBeVisible()
+    await linhaHoje.getByRole('button', { name: /^Exportar / }).click()
+    await expect(page.getByRole('dialog')).toContainText('não sincronizam automaticamente')
+    const recebimento = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Baixar arquivo .ics', exact: true }).click()
+    const download = await recebimento
+    expect(download.suggestedFilename()).toBe(`alcateia-${hoje}.ics`)
+    const caminho = await download.path()
+    if (!caminho) throw new Error('Download não recebido.')
+    const calendario = new ICAL.Component(ICAL.parse(readFileSync(caminho, 'utf8')))
+    const componente = calendario.getFirstSubcomponent('vevent')
+    if (!componente) throw new Error('VEVENT ausente no download.')
+    const eventoImportado = new ICAL.Event(componente)
+    expect(eventoImportado.summary).toBe(nome)
+    expect(eventoImportado.uid).toBe(`${serieId}-${hoje}@alcateia`)
+    expect(eventoImportado.startDate.toString()).toBe(`${hoje}T03:00:00Z`)
+    expect(eventoImportado.isRecurring()).toBe(false)
     await expect(page.locator('.today-reminder')).toContainText('lembrete para hoje')
     await linhaOutra.getByRole('checkbox').click()
     await expect(linhaHoje).toBeHidden()

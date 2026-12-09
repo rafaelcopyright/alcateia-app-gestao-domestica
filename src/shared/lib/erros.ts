@@ -1,4 +1,6 @@
 const mensagens: Record<string, string> = {
+  horario_inexistente: 'Esse horário não existe nessa data e fuso por uma mudança de relógio. Edite o horário antes de exportar.',
+  data_exportacao_invalida: 'Essa data fica fora do intervalo aceito pelo calendário após a conversão de fuso.',
   titulo_invalido: 'Use um título entre 1 e 120 caracteres.',
   data_invalida: 'Informe uma data válida entre 1900 e 9999.',
   horario_invalido: 'Informe uma hora válida no formato hora e minuto.',
