@@ -44,11 +44,11 @@ export function OnboardingPage({ conviteInicial = false }: { conviteInicial?: bo
   }
   if (consulta.isPending) return <EstadoPagina titulo="Conferindo sua Alcateia…" />
   if (consulta.isError) return <EstadoPagina titulo="Não foi possível conferir seu acesso" mensagem={mensagemDeErro(consulta.error)} tentarNovamente={() => { void consulta.refetch() }} />
-  if (consulta.data && !convite) return <Navigate to="/alcateia" replace />
+  if (consulta.data && !convite) return <Navigate to="/compras" replace />
   return <main className="onboarding-layout"><header><Link className="brand" to="/comecar"><House size={24} aria-hidden="true" />alcateia.</Link><button className="text-button" onClick={() => { void sair().catch((erro: unknown) => definirErroSaida(mensagemDeErro(erro))) }}>Sair da conta</button></header>
     <div className="onboarding-content"><span className="eyebrow">COMEÇA COM VOCÊS</span><h1>{convite ? 'Sua Alcateia está pronta.' : 'Vamos organizar sua casa?'}</h1><p className="muted">{convite ? 'Convide quem divide o dia a dia com você.' : 'Crie um espaço para sua família ou entre com um convite.'}</p>
       {erroSaida && <p className="error-message" role="alert">{erroSaida}</p>}
-      {convite ? <><ConviteCard convite={convite} /><Link className="button primary" to="/alcateia">Ir para minha Alcateia<ArrowRight size={18} aria-hidden="true" /></Link></> : <>
+      {convite ? <><ConviteCard convite={convite} /><Link className="button primary" to="/compras">Ir para as compras<ArrowRight size={18} aria-hidden="true" /></Link></> : <>
         <div className="choice-grid"><button aria-pressed={modo === 'criar'} disabled={mutacao.isPending} className={`choice ${modo === 'criar' ? 'selected' : ''}`} onClick={() => { definirModo('criar'); mutacao.reset() }}><House aria-hidden="true" /><strong>Criar minha Alcateia</strong><span>Um novo começo para a casa.</span></button><button aria-pressed={modo === 'entrar'} disabled={mutacao.isPending} className={`choice ${modo === 'entrar' ? 'selected' : ''}`} onClick={() => { definirModo('entrar'); mutacao.reset() }}><KeyRound aria-hidden="true" /><strong>Tenho um convite</strong><span>Minha família já está por aqui.</span></button></div>
         <form className="onboarding-form" onSubmit={enviar}>
           <label>Seu nome ou apelido<input required minLength={2} maxLength={60} autoComplete="nickname" value={apelido} disabled={mutacao.isPending} onChange={(evento) => definirApelido(evento.target.value)} /></label>

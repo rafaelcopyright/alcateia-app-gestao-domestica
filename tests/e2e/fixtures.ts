@@ -9,10 +9,12 @@ export function credencialDeTeste(indice: number): { email: string; password: st
   return { email: conta.email, password: conta.password }
 }
 
-export async function entrarComo(page: Page, indice: number, caminho = '/entrar') {
+export async function entrarComo(page: Page, indice: number, caminho = '/entrar', destino: string | null = '/alcateia') {
   const conta = credencialDeTeste(indice)
   await page.goto(caminho)
   await page.getByLabel('E-mail', { exact: true }).fill(conta.email)
   await page.getByLabel('Senha', { exact: true }).fill(conta.password)
   await page.getByRole('button', { name: 'Entrar na minha Alcateia' }).click()
+  await page.getByRole('heading', { name: /^(Compras|Vamos organizar sua casa\?)$/ }).waitFor({ state: 'visible' })
+  if (destino && !caminho.endsWith('/convite')) await page.goto(new URL(destino, page.url()).href)
 }

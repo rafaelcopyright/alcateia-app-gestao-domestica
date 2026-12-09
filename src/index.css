@@ -29,6 +29,22 @@
 
 @layer components {
   .purchases-stack { display: grid; gap: 1.5rem; }
+  .shopping-mode-control { display: flex; justify-content: flex-end; margin-bottom: 1.5rem; }
+  .shopping-progress { display: block; width: 100%; height: 6px; border: 0; border-radius: 20px; overflow: hidden; margin-bottom: .75rem; accent-color: var(--color-brand); }
+  .shopping-progress::-webkit-progress-bar { background: #edf1e9; }
+  .shopping-progress::-webkit-progress-value { background: var(--color-brand); transition: width .2s; }
+  .shopping-list>li.shopping-item { display: block; padding: 0; }
+  .shopping-item-row { display: flex; align-items: center; gap: .5rem; padding: .7rem 0; min-height: 72px; }
+  .purchase-check { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; border-radius: .75rem; }
+  .purchase-check>span { display: flex; align-items: center; justify-content: center; width: 25px; height: 25px; border: 1.5px solid #819087; border-radius: 8px; }
+  .purchase-check[aria-checked=true]>span { background: var(--color-brand); color: white; border-color: var(--color-brand); }
+  .purchase-check[aria-disabled=true] { opacity: .6; cursor: wait; }
+  .purchased .shopping-item-copy strong { text-decoration: line-through; color: var(--color-muted); animation: item-riscado .2s ease; }
+  .cart-heading { font-size: .8rem; color: var(--color-muted); font-weight: 600; padding: 1.25rem 0 .25rem; }
+  .shopping-mode .shopping-item-row { min-height: 88px; }
+  .shopping-mode .purchase-check { min-width: 54px; min-height: 54px; }
+  .purchase-complete { color: var(--color-brand); background: #edf4e8; border-radius: .75rem; padding: .75rem; font-size: .85rem; margin: 1rem 0; }
+  @keyframes item-riscado { from { opacity: .4; } to { opacity: 1; } }
   .list-selector-main { display: flex; align-items: end; gap: 1rem; }
   .list-selector-main label { flex: 1; min-width: 0; }
   .list-options { display: flex; gap: .25rem 1.25rem; align-items: center; flex-wrap: wrap; }
@@ -161,5 +177,5 @@
     .brand-story { display: block; }
     .brand-foot { display: block; font-size: .85rem; }
   }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } .shopping-progress::-webkit-progress-value { transition: none; } }
 }

@@ -1,6 +1,12 @@
 import { test, expect } from '@playwright/test'
 import { entrarComo } from './fixtures'
 
+test('login abre compras como entrada da casa', async ({ page }) => {
+  await entrarComo(page, 0, '/entrar', null)
+  await expect(page.getByRole('heading', { name: 'Compras', exact: true })).toBeVisible()
+  await expect(page).toHaveURL(/\/compras$/)
+})
+
 test('sessão real e estrutura responsiva da família', async ({ page }) => {
   await entrarComo(page, 0)
   await expect(page.getByRole('heading', { name: 'Nossa Alcateia' })).toBeVisible()

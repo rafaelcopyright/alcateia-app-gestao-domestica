@@ -10,7 +10,7 @@ import { ConfiguracoesAlcateia } from './ConfiguracoesAlcateia'
 export function AlcateiaPage() {
   const consulta = useAlcateia()
   if (consulta.isPending) return <EstadoPagina titulo="Carregando sua Alcateia…" />
-  if (consulta.isError) return <EstadoPagina titulo="Não foi possível carregar" mensagem={mensagemDeErro(consulta.error)} tentarNovamente={() => { void consulta.refetch() }} />
+  if (consulta.isError && !consulta.data) return <EstadoPagina titulo="Não foi possível carregar" mensagem={mensagemDeErro(consulta.error)} tentarNovamente={() => { void consulta.refetch() }} />
   if (!consulta.data) return <Navigate to="/comecar" replace />
   const contexto = consulta.data
   return <AppShell contexto={contexto} titulo="Nossa Alcateia" descricao="Quem divide a casa, divide o cuidado.">

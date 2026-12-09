@@ -1,10 +1,8 @@
 # Alcateia
 
-Hello World
-
 PWA de gestão doméstica para casais e famílias: compras, lembretes, eventos e planejamento financeiro com sincronização em tempo real.
 
-Status: planejamento e revisão pré-código aprovados; base React/TypeScript/Vite validada. Funcionalidades e backend ainda não implementados.
+Status: desenvolvimento em andamento. Supabase dedicado, autenticação, criação/convites, administração e compras compartilhadas implementados. Agenda, finanças, PWA e privacidade continuam nas próximas etapas. QA independente e liberação para piloto pendentes.
 
 ## Planejamento
 
@@ -25,18 +23,20 @@ Uma Alcateia por conta, até cinco membros, convites somente por admins e dados 
 
 React 19, TypeScript strict, Vite, Tailwind CSS, TanStack Query, vite-plugin-pwa/Workbox, Supabase Auth/PostgreSQL/Realtime com RLS.
 
-## Executar a base
+## Executar o aplicativo local
 
 Requer Node.js 22.12 ou superior (validado com Node 24.13.1 e npm 11.8.0).
 
 ```sh
 npm ci
+# Configure .env.local conforme .env.example com o projeto de desenvolvimento.
 npm run dev
 npm run typecheck
 npm run lint
+npm test
 npm run build
 ```
 
-O servidor de desenvolvimento usa apenas localhost. A base exibe a identificação da aplicação; login, compras, agenda, finanças, banco e instalação PWA ainda serão implementados. Não há URL pública de aplicação nem aprovação funcional QA.
+O servidor de desenvolvimento usa apenas localhost. Migrações versionadas em supabase/migrations/; configuração em [ambiente](docs/ambiente.md). E2E exige contas sintéticas reais em .qa/credentials.json (ignorado) e preview em 127.0.0.1:4173. Não executar scripts de reset de fixtures em produção.
 
-[Verificações da base](docs/verificacoes/T01.md). Próxima etapa: projeto Supabase dedicado, aguardando escolha de organização.
+Resultados por micro-etapa em docs/verificacoes/. Antes de repetir a suíte E2E, aplicar supabase/tests/reiniciar-onboarding-qa.sql somente no projeto dedicado. Confirmação/recuperação por e-mail, SMTP, HTTPS, informações legais e backup bloqueiam piloto externo. [QA interrompido](docs/verificacoes/qa-interrompido.md): não há liberação de CAOS.

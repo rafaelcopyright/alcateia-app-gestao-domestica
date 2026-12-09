@@ -24,3 +24,12 @@ export function validarEntradaItem(nome: string, quantidade: string, categoria: 
   if (!nome.trim() || nome.trim().length > 120) throw new Error('nome_item_invalido')
   return { nome: nome.trim(), quantidade: interpretarQuantidade(quantidade), categoria: categoriaDeCompra(categoria) }
 }
+
+export function ordenarItens<T extends { id: string; created_at: string; comprado: boolean }>(itens: T[]): T[] {
+  return [...itens].sort((primeiro, segundo) => Number(primeiro.comprado) - Number(segundo.comprado) || primeiro.created_at.localeCompare(segundo.created_at) || primeiro.id.localeCompare(segundo.id))
+}
+
+export function resumirCompra(itens: { comprado: boolean }[]) {
+  const comprados = itens.filter((item) => item.comprado).length
+  return { total: itens.length, comprados, percentual: itens.length ? Math.round(comprados / itens.length * 100) : 0 }
+}

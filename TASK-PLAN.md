@@ -133,7 +133,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T09 | M3 | Persistência de compras | P0 | done | T05 |
 | T10 | M3 | Sincronização e reconexão | P0 | done | T06,T09 |
 | T11 | M3 | Listas e entrada rápida | P1 | done | T07,T09,T10 |
-| T12 | M3 | Modo Compras e limpeza | P1 | draft | T11 |
+| T12 | M3 | Modo Compras e limpeza | P1 | done | T11 |
 | T13 | M4 | Regras de agenda | P1 | draft | T12 |
 | T14 | M4 | Persistência de agenda | P0 | draft | T13 |
 | T15 | M4 | Agenda e avisos visuais | P1 | draft | T14,T10 |
@@ -518,18 +518,18 @@ task_id: T12
 title: Modo Compras e limpeza
 module: M3
 priority: P1
-status: draft
+status: done
 owner_role: planner
 dependencies: T11
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: []
+RESUME_FROM: Compras validadas nos testes de desenvolvimento; seguir T13. Revisão QA independente continua pendente.
 scope_in: src/features/compras/
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Marcar com autor, progresso, animação reduzível, ordenação estável e limpar sem apagar edição concorrente
 verification_strategy: typecheck, lint, build; dois clientes, conflitos e foco
-commands_run: []
-test_artifacts: []
+commands_run: typecheck; lint; build; unit 23/23; E2E completo 10/10; regressão modo após ajuste; amostras 2 e 5 usuários
+test_artifacts: docs/verificacoes/T12.md; latencia-compras.json; latencia-cinco-usuarios.json; modo-compras-mobile.png
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
