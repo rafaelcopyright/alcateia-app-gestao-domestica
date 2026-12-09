@@ -4,7 +4,7 @@ Hello World
 
 PWA de gestão doméstica para casais e famílias: compras, lembretes, eventos e planejamento financeiro com sincronização em tempo real.
 
-Status: planejamento e revisão pré-código aprovados; implementação ainda não iniciada nesta versão documental.
+Status: planejamento e revisão pré-código aprovados; base React/TypeScript/Vite validada. Funcionalidades e backend ainda não implementados.
 
 ## Planejamento
 
@@ -25,4 +25,18 @@ Uma Alcateia por conta, até cinco membros, convites somente por admins e dados 
 
 React 19, TypeScript strict, Vite, Tailwind CSS, TanStack Query, vite-plugin-pwa/Workbox, Supabase Auth/PostgreSQL/Realtime com RLS.
 
-Os comandos de instalação e execução serão adicionados quando a base existir e tiver sido validada. Não há URL de aplicação ou testes funcionais aprovados nesta etapa.
+## Executar a base
+
+Requer Node.js 22.12 ou superior (validado com Node 24.13.1 e npm 11.8.0).
+
+```sh
+npm ci
+npm run dev
+npm run typecheck
+npm run lint
+npm run build
+```
+
+O servidor de desenvolvimento usa apenas localhost. A base exibe a identificação da aplicação; login, compras, agenda, finanças, banco e instalação PWA ainda serão implementados. Não há URL pública de aplicação nem aprovação funcional QA.
+
+[Verificações da base](docs/verificacoes/T01.md). Próxima etapa: projeto Supabase dedicado, aguardando escolha de organização.

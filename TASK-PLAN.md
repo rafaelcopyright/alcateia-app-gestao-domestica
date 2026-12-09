@@ -111,7 +111,7 @@ test_data_origin: contas/famílias sintéticas; nenhuma base de produção
 negative_tests: RLS A/B, convites, concorrência, offline, sessão removida, precisão monetária
 stop_on_failure: true
 commands_planned: definidos por tarefa; scripts concretos serão criados no bootstrap
-commands_run: nenhum comando de teste do app executado até esta revisão
+commands_run: ver docs/verificacoes/T01.md; somente checks e smoke da base executados
 wiki_pages_to_read_before: produto.md, FEATURE-PREPARATION.md, docs/arquitetura.md, docs/qualidade.md
 wiki_pages_to_update_after: TASK-PLAN.md, docs/arquitetura.md, docs/qa/tasks.md e README.md
 wiki_facts_to_capture: decisões, contratos, evidências reais, limitações, próximo owner
@@ -121,13 +121,13 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 
 | ID | Módulo | Micro-etapa | Prioridade | Estado | Dependências |
 | --- | --- | --- | --- | --- | --- |
-| T01 | M1 | Base React e validação | P0 | draft | G0 |
-| T02 | M1 | Tokens e navegação acessível | P1 | draft | T01 |
+| T01 | M1 | Base React e validação | P0 | done | G0 |
+| T02 | M1 | Tokens e navegação acessível | P1 | draft | T06 |
 | T03 | M2 | Ambiente Supabase dedicado | P0 | draft | T01 |
 | T04 | M2 | Identidade familiar e autorização | P0 | draft | T03 |
 | T05 | M2 | Convites e invariantes administrativas | P0 | draft | T04 |
-| T06 | M2 | Cliente e autenticação | P0 | draft | T02,T04 |
-| T07 | M2 | Onboarding familiar | P1 | draft | T05,T06 |
+| T06 | M2 | Cliente e autenticação | P0 | draft | T01,T04 |
+| T07 | M2 | Onboarding familiar | P1 | draft | T02,T05,T06 |
 | T08 | M2 | Administração familiar | P1 | draft | T07 |
 | T09 | M3 | Persistência de compras | P0 | draft | T05 |
 | T10 | M3 | Sincronização e reconexão | P0 | draft | T06,T09 |
@@ -157,20 +157,20 @@ task_id: T01
 title: Base React e validação
 module: M1
 priority: P0
-status: draft
-owner_role: planner
+status: done
+owner_role: implementer
 dependencies: G0
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: nenhum; G0 aprovado pelo QA
+RESUME_FROM: commit 1adece3, G0 aprovado; criar somente base React/Vite/TypeScript/ESLint; pronto com typecheck, lint e build; sem backend simulado
 scope_in: package.json, package-lock.json, tsconfig*, vite.config.ts, eslint.config.js, src/main.tsx
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: React 19 com strict, lint e build reproduzíveis; nenhum teste de negócio artificial
 verification_strategy: typecheck, lint, build
-commands_run: []
-test_artifacts: []
-review_artifacts: []
-code_artifacts: []
+commands_run: npm run typecheck; npm run lint; npm run build; git diff --check; MCP chrome-devtools new_page/evaluate_script/list_network_requests
+test_artifacts: docs/verificacoes/T01.md
+review_artifacts: docs/verificacoes/T01.md, revisão própria
+code_artifacts: src/main.tsx, src/app/App.tsx, package.json, package-lock.json, tsconfig.json, vite.config.ts, eslint.config.js, index.html, public/favicon.svg
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
 agent_contracts: contratos compartilhados acima e docs/qualidade.md
 required_approvals: G0 e G1; QA do fluxo quando aplicável
@@ -190,7 +190,7 @@ module: M1
 priority: P1
 status: draft
 owner_role: planner
-dependencies: T01
+dependencies: T06
 blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
 RESUME_FROM: concluir G0 e dependências antes de iniciar
 scope_in: src/app/, src/shared/ui/, src/index.css
@@ -314,7 +314,7 @@ module: M2
 priority: P0
 status: draft
 owner_role: planner
-dependencies: T02,T04
+dependencies: T01,T04
 blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
 RESUME_FROM: concluir G0 e dependências antes de iniciar
 scope_in: src/shared/lib/supabase.ts, src/features/auth/, src/app/providers*
@@ -345,7 +345,7 @@ module: M2
 priority: P1
 status: draft
 owner_role: planner
-dependencies: T05,T06
+dependencies: T02,T05,T06
 blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
 RESUME_FROM: concluir G0 e dependências antes de iniciar
 scope_in: src/features/alcateia/
