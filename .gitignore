@@ -11,3 +11,4 @@ test-results/
 supabase/.temp/
 prompt.md
 *.log
+.qa/

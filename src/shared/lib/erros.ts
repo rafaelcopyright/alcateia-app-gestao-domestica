@@ -1,0 +1,31 @@
+const mensagens: Record<string, string> = {
+  conflito: 'Outra pessoa alterou este registro. Recarregue os dados antes de tentar novamente.',
+  sem_permissao: 'Você não tem permissão para realizar esta ação.',
+  nao_autenticado: 'Entre novamente para continuar.',
+  ultimo_admin: 'A Alcateia precisa de pelo menos um administrador. Promova outra pessoa primeiro.',
+  convite_indisponivel: 'Este convite não está disponível. Peça um novo código ao administrador.',
+  limite_de_tentativas: 'Muitas tentativas. Aguarde 15 minutos antes de tentar novamente.',
+  ja_possui_alcateia: 'Sua conta já pertence a uma Alcateia.',
+  alcateia_lotada: 'Sua Alcateia já tem cinco membros.',
+  chave_reutilizada: 'Os dados desta tentativa mudaram. Inicie uma nova tentativa.',
+  vinculo_encerrado: 'Seu vínculo com esta Alcateia foi encerrado.',
+  apelido_invalido: 'Use um apelido entre 2 e 60 caracteres.',
+  nome_invalido: 'Use um nome entre 2 e 80 caracteres.',
+  offline: 'Você está sem conexão. Conecte-se para salvar alterações.',
+}
+
+export function mensagemDeErro(erro: unknown): string {
+  const descricao = erro instanceof Error ? erro.message :
+    typeof erro === 'object' && erro !== null && 'message' in erro ? String(erro.message) : ''
+  if (mensagens[descricao]) return mensagens[descricao]
+  if (/Invalid login credentials/i.test(descricao)) return 'E-mail ou senha incorretos.'
+  if (/Email not confirmed/i.test(descricao)) return 'Confirme seu e-mail antes de entrar.'
+  if (/rate limit|too many requests/i.test(descricao)) return 'Muitas tentativas. Aguarde alguns minutos e tente novamente.'
+  if (/password/i.test(descricao)) return 'Confira a senha. Ela deve ter pelo menos 8 caracteres.'
+  if (/fetch|network/i.test(descricao)) return 'Não foi possível conectar. Confira sua conexão e tente novamente.'
+  return 'Não foi possível concluir. Tente novamente em alguns instantes.'
+}
+
+export function exigirConexao() {
+  if (!navigator.onLine) throw new Error('offline')
+}

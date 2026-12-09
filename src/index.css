@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #285b48;
+  --color-brand-dark: #1d4437;
+  --color-canvas: #f7f8f5;
+  --color-surface: #ffffff;
+  --color-ink: #23362f;
+  --color-muted: #63716a;
+  --color-line: #dce2db;
+  --color-danger: #a83132;
+  --color-accent: #e4eebf;
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { @apply m-0 bg-canvas text-ink font-sans antialiased; }
+  button, input, select, textarea { font: inherit; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  button:disabled { cursor: wait; opacity: .65; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #75933c; outline-offset: 4px; }
+  label { display: grid; gap: .5rem; font-size: .9rem; font-weight: 600; }
+  input, select, textarea { @apply w-full rounded-xl border border-line bg-surface text-ink; min-height: 48px; padding: .75rem 1rem; font-size: 1rem; }
+  small { @apply text-muted; font-weight: 400; }
+}
+
+@layer components {
+  .button { @apply inline-flex items-center justify-center gap-3 rounded-xl font-semibold; min-height: 48px; padding: .75rem 1.25rem; text-decoration: none; }
+  .primary { @apply bg-brand text-white; }
+  .primary:hover:not(:disabled) { @apply bg-brand-dark; }
+  .secondary { @apply bg-surface border border-line text-brand; }
+  .muted { @apply text-muted; line-height: 1.7; }
+  .eyebrow { @apply text-brand; font-size: .7rem; font-weight: 700; letter-spacing: .15em; }
+  .brand { @apply inline-flex items-center gap-2 font-bold; font-size: 1.8rem; letter-spacing: -.06em; text-decoration: none; }
+  .brand-dot { @apply text-brand; margin-left: -.5rem; }
+  .auth-layout { min-height: 100dvh; display: grid; }
+  .auth-brand { background: #edf0e7; padding: 2rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  .auth-brand .brand-title { color: var(--color-ink); font-size: 2rem; font-weight: 600; letter-spacing: -.045em; line-height: 1.18; margin: 1rem 0; }
+  .brand-story { display: none; }
+  .auth-brand p { @apply text-muted; line-height: 1.7; }
+  .brand-foot { display: none; }
+  .auth-form-wrap { display: flex; align-items: center; justify-content: center; padding: 2.5rem 1.5rem; }
+  .auth-form { width: 100%; max-width: 400px; }
+  .auth-form h1 { font-size: 1.65rem; font-weight: 650; letter-spacing: -.035em; margin: .7rem 0; }
+  .auth-form form { display: grid; gap: 1.25rem; margin-top: 2rem; }
+  .forgot { @apply text-brand; justify-self: end; font-size: .875rem; text-underline-offset: 4px; min-height: 32px; }
+  .auth-switch { @apply text-muted; margin-top: 1.8rem; font-size: .9rem; text-align: center; }
+  .auth-switch a { @apply text-brand font-semibold underline; text-underline-offset: 4px; }
+  .error-message { @apply text-danger rounded-xl; background: #fff1ef; padding: .9rem; font-size: .9rem; line-height: 1.5; }
+  .success-message { @apply text-brand rounded-xl; background: #edf4e8; padding: .9rem; font-size: .9rem; line-height: 1.5; }
+  .simple-state { max-width: 560px; margin: 15vh auto; padding: 1.5rem; display: grid; gap: 1rem; }
+  .simple-state h1 { font-size: 1.5rem; font-weight: 600; }
+  @media (min-width: 900px) {
+    .auth-layout { grid-template-columns: 1fr 1fr; }
+    .auth-brand { padding: 3rem 4rem; min-height: 100dvh; }
+    .auth-brand .brand-title { font-size: 3.2rem; max-width: 540px; }
+    .brand-story { display: block; }
+    .brand-foot { display: block; font-size: .85rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+}

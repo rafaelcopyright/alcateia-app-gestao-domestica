@@ -126,7 +126,8 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T03 | M2 | Ambiente Supabase dedicado | P0 | done | T01 |
 | T04 | M2 | Identidade familiar e autorização | P0 | done | T03 |
 | T05 | M2 | Convites e invariantes administrativas | P0 | done | T04 |
-| T06 | M2 | Cliente e autenticação | P0 | draft | T01,T04 |
+| T06 | M2 | Cliente e sessão autenticada | P0 | done | T01,T04 |
+| T06E | M2 | Entrega de e-mail e redirects Auth | P0 | blocked | T06,EXT-02 |
 | T07 | M2 | Onboarding familiar | P1 | draft | T02,T05,T06 |
 | T08 | M2 | Administração familiar | P1 | draft | T07 |
 | T09 | M3 | Persistência de compras | P0 | draft | T05 |
@@ -142,7 +143,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T19 | M5 | Fluxos financeiros | P1 | draft | T18,T10 |
 | T20 | M6 | PWA e cache privado | P0 | draft | T15,T19 |
 | T21 | M6 | Exportação e exclusão | P0 | draft | T08,T16,T19 |
-| T22 | M6 | Operação e piloto | P0 | draft | T20,T21 |
+| T22 | M6 | Operação e piloto | P0 | draft | T20,T21,T06E |
 | T23 | M7 | QA funcional e regressão | P0 | draft | T22 |
 | T24 | M7 | CAOS e triagem QA | P0 | draft | T23 |
 | T25 | M7 | Regressão final e entrega | P0 | draft | T24 |
@@ -312,18 +313,18 @@ task_id: T06
 title: Cliente e autenticação
 module: M2
 priority: P0
-status: draft
+status: done
 owner_role: planner
 dependencies: T01,T04
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: nenhum no núcleo; e-mail desmembrado em T06E
+RESUME_FROM: núcleo Auth validado; T06E obrigatório antes do piloto
 scope_in: src/shared/lib/supabase.ts, src/features/auth/, src/app/providers*
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
-acceptance_criteria: Um singleton; cadastro/login/confirmar/recuperar/logout reais; limpar sessão e cache entre contas
+acceptance_criteria: Um singleton e formulários Auth reais; login/logout/persistência e limpeza testados; entrega de e-mail validada em T06E
 verification_strategy: typecheck, lint, build; integração Auth e E2E
-commands_run: []
-test_artifacts: []
+commands_run: tipos Supabase; typecheck/lint/build; Chrome login/erro/persistência/logout duas abas e 375px
+test_artifacts: docs/verificacoes/T06.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
@@ -337,6 +338,25 @@ commit_planned: feat(auth): implementar autenticação e sessão
 active_alarm_ids: []
 external_dependencies: herdadas das dependências
 
+### T06E
+
+task_id: T06E
+title: Entrega de e-mail e redirects Auth
+status: blocked
+owner_role: planner
+dependencies: T06, EXT-02
+blocked_by: SMTP e URLs de retorno ainda não configurados
+RESUME_FROM: configurar por meio autorizado; não desabilitar confirmação
+scope_in: configuração Auth/SMTP, confirmação/recuperação, política de senha
+acceptance_criteria: confirmação pelo link real; recuperação redefine senha; redirects permitidos
+verification_strategy: E2E com caixa de e-mail controlada; não inferir entrega de HTTP 200
+commands_run: []
+test_artifacts: []
+agent_sequence: planner → implementer → reviewer → qa
+required_approvals: configuração real e QA de e-mail
+max_review_loops: 3
+rollback_plan: restaurar configuração Auth anterior sem remover contas
+active_alarm_ids: []
 ### T07
 
 task_id: T07
@@ -810,7 +830,7 @@ module: M6
 priority: P0
 status: draft
 owner_role: planner
-dependencies: T20,T21
+dependencies: T20,T21,T06E
 blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
 RESUME_FROM: concluir G0 e dependências antes de iniciar
 scope_in: docs/operacao.md, .github/workflows/, configurações de hospedagem
