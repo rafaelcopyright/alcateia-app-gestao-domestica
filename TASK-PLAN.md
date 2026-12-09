@@ -143,7 +143,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T17 | M5 | Regras financeiras | P0 | done | T12 |
 | T18 | M5 | Persistência financeira | P0 | done | T17 |
 | T19 | M5 | Fluxos financeiros | P1 | done | T18,T10 |
-| T20 | M6 | PWA e cache privado | P0 | draft | T15,T19 |
+| T20 | M6 | PWA e cache privado | P0 | done | T15,T19 |
 | T21 | M6 | Exportação e exclusão | P0 | draft | T08,T16,T19 |
 | T22 | M6 | Operação e piloto | P0 | draft | T20,T21,T06E |
 | T23 | M7 | QA funcional e regressão | P0 | draft | T22 |
@@ -738,7 +738,7 @@ title: Fluxos financeiros
 module: M5
 priority: P1
 status: done
-owner_role: planner
+owner_role: docs_sync
 dependencies: T18,T10
 blocked_by: nenhum para implementação; validação independente integra T23
 RESUME_FROM: interface mensal implementada e verificada; seguir T20 PWA
@@ -749,8 +749,8 @@ acceptance_criteria: Mês, lançamento, edição, exclusão lógica, pago/penden
 verification_strategy: typecheck, lint, build; unit e E2E dois clientes
 commands_run: npm run typecheck; npm run lint; npm run build; npm test; Playwright financas.spec.ts; smoke e cobertura de estados; MCP Chrome navegação
 test_artifacts: docs/verificacoes/T19.md, financas-desktop.png, financas-mobile.png
-review_artifacts: []
-code_artifacts: []
+review_artifacts: docs/verificacoes/T19.md
+code_artifacts: src/features/financas/, src/app/App.tsx, src/shared/ui/AppShell.tsx, src/index.css
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
 agent_contracts: contratos compartilhados acima e docs/qualidade.md
 required_approvals: G0 e G1; QA do fluxo quando aplicável
@@ -768,20 +768,20 @@ task_id: T20
 title: PWA e cache privado
 module: M6
 priority: P0
-status: draft
-owner_role: planner
+status: done
+owner_role: docs_sync
 dependencies: T15,T19
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: nenhum técnico local; HTTPS e dispositivos físicos permanecem gates do piloto
+RESUME_FROM: PWA validado; seguir privacidade e operação sem antecipar aprovação QA
 scope_in: src/pwa/, vite.config.ts, public/
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Manifest/ícones, CacheFirst assets, NetworkFirst GET privado sem persistência, fallback e atualização segura
 verification_strategy: build + Chrome SW/cache/offline/login A-B
-commands_run: []
-test_artifacts: []
-review_artifacts: []
-code_artifacts: []
+commands_run: npm run typecheck; npm run lint; npm run build; npm test; npm audit; Playwright PWA e regressão por lotes; inspeção MCP Chrome
+test_artifacts: docs/verificacoes/T20.md, docs/verificacoes/pwa-offline.png
+review_artifacts: docs/verificacoes/T20.md
+code_artifacts: src/pwa/, public/offline.html, public/icons/, vite.config.ts, src/shared/ui/EstadoPagina.tsx
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
 agent_contracts: contratos compartilhados acima e docs/qualidade.md
 required_approvals: G0 e G1; QA do fluxo quando aplicável

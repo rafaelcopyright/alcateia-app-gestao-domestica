@@ -39,4 +39,8 @@ npm run build
 
 O servidor de desenvolvimento usa apenas localhost. Migrações versionadas em supabase/migrations/; configuração em [ambiente](docs/ambiente.md). E2E exige contas sintéticas reais em .qa/credentials.json (ignorado) e preview em 127.0.0.1:4173. Não executar scripts de reset de fixtures em produção.
 
+Para verificar o PWA, rode build e preview; o service worker não é registrado em modo dev. Uma versão nova pede atualização na interface. O navegador deve ter conexão ao abrir os dados; reload offline mostra uma tela segura sem conteúdo familiar. Ícones podem ser regenerados com `node scripts/gerar-icones.mjs` (Chrome instalado).
+
+A suíte real ampliada deve rodar em lotes com reset restrito entre eles para não consumir a quota de cinco entradas por usuário em 15 minutos. Não enfraquecer o limite de produção para acomodar testes. Os testes PWA alteram temporariamente apenas dist/sw.js e restauram no finally; executar com um worker, sem build concorrente.
+
 Resultados por micro-etapa em docs/verificacoes/. Antes de repetir a suíte E2E, aplicar supabase/tests/reiniciar-compartilhamento-qa.sql e supabase/tests/reiniciar-onboarding-qa.sql somente no projeto dedicado. Confirmação/recuperação por e-mail, SMTP, HTTPS, informações legais e backup bloqueiam piloto externo. [QA interrompido](docs/verificacoes/qa-interrompido.md): não há liberação de CAOS.

@@ -5,8 +5,10 @@ import { AuthProvider } from '../features/auth/AuthProvider'
 import { useAutenticacao } from '../features/auth/auth-context'
 import { queryClient } from '../shared/lib/query-client'
 import { ambienteConfigurado } from '../shared/lib/supabase'
-import { AlcateiaPage } from '../features/alcateia/AlcateiaPage'
-import { OnboardingPage } from '../features/alcateia/OnboardingPage'
+import { PwaStatus } from '../pwa/PwaStatus'
+
+const AlcateiaPage = lazy(() => import('../features/alcateia/AlcateiaPage').then((modulo) => ({ default: modulo.AlcateiaPage })))
+const OnboardingPage = lazy(() => import('../features/alcateia/OnboardingPage').then((modulo) => ({ default: modulo.OnboardingPage })))
 
 const AuthPage = lazy(() => import('../features/auth/AuthPage').then((modulo) => ({ default: modulo.AuthPage })))
 const ComprasPage = lazy(() => import('../features/compras/ComprasPage').then((modulo) => ({ default: modulo.ComprasPage })))
@@ -35,5 +37,5 @@ function RotasAutenticacao() {
 
 export function App() {
   if (!ambienteConfigurado) return <main className="simple-state" role="alert"><h1>Alcateia</h1><p>O serviço ainda não está disponível neste endereço. Tente novamente mais tarde.</p></main>
-  return <QueryClientProvider client={queryClient}><BrowserRouter><AuthProvider><Suspense fallback={<main className="simple-state" role="status">Carregando…</main>}><RotasAutenticacao /></Suspense></AuthProvider></BrowserRouter></QueryClientProvider>
+  return <QueryClientProvider client={queryClient}><PwaStatus /><BrowserRouter><AuthProvider><Suspense fallback={<main className="simple-state" role="status">Carregando…</main>}><RotasAutenticacao /></Suspense></AuthProvider></BrowserRouter></QueryClientProvider>
 }

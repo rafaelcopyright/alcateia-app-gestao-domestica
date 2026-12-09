@@ -21,6 +21,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (usuarioAnterior.current !== novaSessao?.user.id) {
         void queryClient.cancelQueries()
         queryClient.clear()
+        navigator.serviceWorker?.controller?.postMessage({ tipo: 'LIMPAR_CACHE_PRIVADO' })
         // Remove só os canais desta sessão; uma conexão nova pode nascer durante o cleanup.
         for (const canal of cliente.getChannels()) void cliente.removeChannel(canal)
       }

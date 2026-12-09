@@ -110,6 +110,8 @@ Meta de latência: p95 <1s de confirmação no servidor até renderização no s
 
 ## PWA, cache e atualização
 
+Implementado em T20 com injectManifest: precache CacheFirst de arquivos estáticos e offline.html; HTML de navegação NetworkFirst sem persistência, com fallback offline sem React/dados familiares. Worker só ativa versão pendente por solicitação e sem outras janelas do app; frontend bloqueia atualização com formulário aberto/preenchido ou mutação em curso. Navegador verifica nova versão ao retomar aba e a cada hora. Limpeza de caches legados preserva apenas arquivos públicos conhecidos. Estado inicial de consulta sem rede mostra orientação em vez de carregamento indefinido.
+
 Vite + `vite-plugin-pwa`/Workbox, manifest, ícones 192/512/maskable, standalone, português, HTTPS em produção. Assets versionados CacheFirst; HTML/app shell com fallback offline e atualização controlada. Preferir fonte de sistema para evitar download e rastreamento.
 
 Chamadas GET de dados usam NetworkFirst conforme pedido, mas respostas autenticadas NÃO são gravadas nem recuperadas de Cache Storage: plugins de Workbox negam escrita/leitura para API privada. O fallback de dados é o cache React Query apenas em memória dentro da sessão atual. Auth/tokens/RPC de escrita são NetworkOnly e nunca entram em cache. Não colocar Authorization em nome/chave de cache. Sem persistQueryClient/IndexedDB para dados familiares no MVP.
