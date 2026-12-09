@@ -124,7 +124,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T01 | M1 | Base React e validação | P0 | done | G0 |
 | T02 | M1 | Tokens e navegação acessível | P1 | draft | T06 |
 | T03 | M2 | Ambiente Supabase dedicado | P0 | done | T01 |
-| T04 | M2 | Identidade familiar e autorização | P0 | draft | T03 |
+| T04 | M2 | Identidade familiar e autorização | P0 | done | T03 |
 | T05 | M2 | Convites e invariantes administrativas | P0 | draft | T04 |
 | T06 | M2 | Cliente e autenticação | P0 | draft | T01,T04 |
 | T07 | M2 | Onboarding familiar | P1 | draft | T02,T05,T06 |
@@ -250,18 +250,18 @@ task_id: T04
 title: Identidade familiar e autorização
 module: M2
 priority: P0
-status: draft
+status: done
 owner_role: planner
 dependencies: T03
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: nenhum
+RESUME_FROM: identidade isolada validada no banco; seguir T05
 scope_in: supabase/migrations/, supabase/tests/identidade*
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Perfis, família, vínculos, helpers e policies explícitas; negar acesso A/B e autoelevação
 verification_strategy: integração SQL/RLS, schema e advisors
-commands_run: []
-test_artifacts: []
+commands_run: migration; supabase/tests/identidade.sql; security advisors; typecheck, lint, build
+test_artifacts: docs/verificacoes/T04.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
