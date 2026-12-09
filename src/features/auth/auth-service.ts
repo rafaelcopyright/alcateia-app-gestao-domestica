@@ -7,11 +7,11 @@ export async function entrar(email: string, senha: string) {
   if (error) throw error
 }
 
-export async function cadastrar(email: string, senha: string, apelido: string) {
+export async function cadastrar(email: string, senha: string, apelido: string, comConvite = false) {
   exigirConexao()
   const { data, error } = await obterSupabase().auth.signUp({
     email: email.trim(), password: senha,
-    options: { data: { apelido: apelido.trim() }, emailRedirectTo: `${location.origin}/entrar` },
+    options: { data: { apelido: apelido.trim() }, emailRedirectTo: `${location.origin}/${comConvite ? 'convite' : 'entrar'}` },
   })
   if (error) throw error
   return data.session

@@ -1,23 +1,14 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider } from '../features/auth/AuthProvider'
 import { useAutenticacao } from '../features/auth/auth-context'
-import { sair } from '../features/auth/auth-service'
 import { queryClient } from '../shared/lib/query-client'
 import { ambienteConfigurado } from '../shared/lib/supabase'
-import { mensagemDeErro } from '../shared/lib/erros'
-import { useAlcateia } from '../features/alcateia/use-alcateia'
 import { AlcateiaPage } from '../features/alcateia/AlcateiaPage'
+import { OnboardingPage } from '../features/alcateia/OnboardingPage'
 
 const AuthPage = lazy(() => import('../features/auth/AuthPage').then((modulo) => ({ default: modulo.AuthPage })))
-
-function ContaAutenticada() {
-  const [erro, definirErro] = useState('')
-  const consulta = useAlcateia()
-  if (consulta.data) return <Navigate to="/alcateia" replace />
-  return <main className="simple-state"><h1>Você entrou na Alcateia.</h1><p>Seu acesso está conectado com segurança.</p>{erro && <p role="alert">{erro}</p>}<button className="button secondary" onClick={() => { void sair().catch((falha: unknown) => definirErro(mensagemDeErro(falha))) }}>Sair da conta</button></main>
-}
 
 function RotasAutenticacao() {
   const { sessao, carregando, recuperacao, erro } = useAutenticacao()
@@ -29,7 +20,8 @@ function RotasAutenticacao() {
     <Route path="/cadastro" element={sessao ? <Navigate to="/comecar" replace /> : <AuthPage key="cadastro" modo="cadastro" />} />
     <Route path="/recuperar" element={<AuthPage key="recuperar" modo="recuperar" />} />
     <Route path="/redefinir-senha" element={sessao ? <AuthPage key="redefinir" modo="redefinir" /> : <Navigate to="/recuperar" replace />} />
-    <Route path="/comecar" element={sessao ? <ContaAutenticada /> : <Navigate to="/entrar" replace />} />
+    <Route path="/comecar" element={sessao ? <OnboardingPage /> : <Navigate to="/entrar" replace />} />
+    <Route path="/convite" element={sessao ? <OnboardingPage conviteInicial /> : <AuthPage key="entrar-convite" modo="entrar" conviteInicial />} />
     <Route path="/alcateia" element={sessao ? <AlcateiaPage /> : <Navigate to="/entrar" replace />} />
     <Route path="*" element={<Navigate to={sessao ? '/comecar' : '/entrar'} replace />} />
   </Routes>

@@ -28,6 +28,24 @@
 }
 
 @layer components {
+  .onboarding-layout { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+  .onboarding-layout>header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .onboarding-content { max-width: 640px; margin: 3rem auto; }
+  .onboarding-content>h1 { font-size: 2rem; font-weight: 650; letter-spacing: -.045em; margin: .8rem 0; }
+  .onboarding-content>.button { margin-top: 1.5rem; }
+  .choice-grid { display: grid; gap: 1rem; margin: 2rem 0; }
+  .choice { @apply bg-surface border border-line rounded-2xl; display: grid; gap: .6rem; text-align: left; padding: 1.2rem; }
+  .choice.selected { border-color: var(--color-brand); box-shadow: 0 0 0 1px var(--color-brand); background: #f0f5eb; }
+  .choice>svg { color: var(--color-brand); }
+  .choice>span { color: var(--color-muted); font-size: .85rem; }
+  .onboarding-form { display: grid; gap: 1.25rem; }
+  .form-note { color: var(--color-muted); font-size: .8rem; line-height: 1.6; }
+  .text-button { color: var(--color-brand); min-height: 44px; text-decoration: underline; text-underline-offset: 4px; font-size: .85rem; }
+  .invite-card { margin-top: 1.5rem; padding: 1.5rem; background: #eef3e8; border: 1px solid #d4dfc9; border-radius: 1rem; }
+  .invite-code { color: var(--color-brand); font-size: clamp(1.1rem, 5vw, 1.7rem); font-family: ui-monospace, monospace; font-weight: 700; margin: 1rem 0; user-select: all; overflow-wrap: anywhere; }
+  .invite-card .muted { font-size: .85rem; }
+  .actions-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+  @media (min-width: 540px) { .choice-grid { grid-template-columns: 1fr 1fr; } }
   .app-layout { min-height: 100dvh; }
   .sidebar { @apply bg-surface border-line; display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom-width: 1px; }
   .sidebar .brand { font-size: 1.5rem; }

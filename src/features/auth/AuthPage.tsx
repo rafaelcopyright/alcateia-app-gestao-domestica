@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowRight, House } from 'lucide-react'
 import { cadastrar, entrar, recuperarSenha, redefinirSenha } from './auth-service'
 import { mensagemDeErro } from '../../shared/lib/erros'
@@ -9,7 +9,9 @@ import { useAutenticacao } from './auth-context'
 type Modo = 'entrar' | 'cadastro' | 'recuperar' | 'redefinir'
 const titulos: Record<Modo, string> = { entrar: 'Bom ter você por aqui.', cadastro: 'A casa é de vocês.', recuperar: 'Vamos recuperar seu acesso.', redefinir: 'Escolha uma nova senha.' }
 
-export function AuthPage({ modo }: { modo: Modo }) {
+export function AuthPage({ modo, conviteInicial = false }: { modo: Modo; conviteInicial?: boolean }) {
+  const [parametros] = useSearchParams()
+  const comConvite = conviteInicial || parametros.get('convite') === '1'
   const [email, definirEmail] = useState('')
   const [senha, definirSenha] = useState('')
   const [apelido, definirApelido] = useState('')
@@ -26,10 +28,10 @@ export function AuthPage({ modo }: { modo: Modo }) {
     emAndamento.current = true
     definirEnviando(true); definirErro(''); definirAviso('')
     try {
-      if (modo === 'entrar') { await entrar(email, senha); navegar('/comecar', { replace: true }) }
+      if (modo === 'entrar') { await entrar(email, senha); navegar(comConvite ? '/convite' : '/comecar', { replace: true }) }
       if (modo === 'cadastro') {
-        const sessao = await cadastrar(email, senha, apelido)
-        if (sessao) navegar('/comecar', { replace: true })
+        const sessao = await cadastrar(email, senha, apelido, comConvite)
+        if (sessao) navegar(comConvite ? '/convite' : '/comecar', { replace: true })
         else definirAviso('Confira seu e-mail para confirmar a conta. Se você já tem uma conta, entre ou recupere sua senha.')
       }
       if (modo === 'recuperar') { await recuperarSenha(email); definirAviso('Se houver uma conta com este e-mail, você receberá um link para redefinir a senha.') }
@@ -57,7 +59,7 @@ export function AuthPage({ modo }: { modo: Modo }) {
           {aviso && <p role="status" className="success-message">{aviso}</p>}
           <button className="button primary" disabled={enviando} type="submit">{enviando ? 'Aguarde…' : modo === 'entrar' ? 'Entrar na minha Alcateia' : modo === 'cadastro' ? 'Criar minha conta' : modo === 'recuperar' ? 'Enviar link de recuperação' : 'Salvar nova senha'}<ArrowRight aria-hidden="true" size={18} /></button>
         </form>
-        <p className="auth-switch">{modo === 'entrar' ? <>Ainda não tem uma conta? <Link to="/cadastro">Comece aqui</Link></> : <Link to="/entrar">Voltar para entrar</Link>}</p>
+        <p className="auth-switch">{modo === 'entrar' ? <>Ainda não tem uma conta? <Link to={comConvite ? '/cadastro?convite=1' : '/cadastro'}>Comece aqui</Link></> : <Link to={comConvite ? '/convite' : '/entrar'}>Voltar para entrar</Link>}</p>
       </div>
     </section>
   </main>
