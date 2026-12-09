@@ -1,0 +1,927 @@
+# TASK-PLAN v2 — Alcateia
+
+project: Alcateia
+plan_id: ALC-MVP
+plan_version: 2
+canonical_source: TASK-PLAN.md
+status: draft
+owner_role: planner
+created_at: 2026-12-08 America/Sao_Paulo
+updated_at: 2026-12-08 America/Sao_Paulo
+
+## Feature Layer
+
+feature_id: ALC-MVP
+feature_title: PWA de coordenação doméstica
+rationale: Reduzir compras duplicadas, compromissos esquecidos e incerteza financeira familiar.
+priority: P0
+goal: Entregar compras, agenda e finanças reais e isoladas, para até cinco membros.
+scope_in: FEATURE-PREPARATION.md, escopo confirmado
+scope_out: FEATURE-PREPARATION.md, exclusões
+constraints: stack obrigatória; strict; RLS; commits atômicos; QA antes de CAOS
+non_functional_requirements: docs/qualidade.md AC-09, AC-18 a AC-26
+risks: FEATURE-PREPARATION.md seção 3
+assumptions: regras propostas documentadas, sem backend falso
+open_questions: ambiente Supabase; hospedagem/SMTP; informações legais antes do piloto
+milestones: M0 planejamento; M1 base; M2 identidade; M3 compras; M4 agenda; M5 finanças; M6 operação; M7 qualidade
+timebox: sem prazo fechado; medir primeira fatia antes de estimar calendário
+
+## Pre-Implementation Gate
+
+feature_preparation_path: FEATURE-PREPARATION.md
+preimplementation_status: approved
+entry_rule: apresentar plano, fechar revisão pré-código e dependências críticas antes de marcar tarefa ready.
+
+## Execution Governance
+
+mode: CODE-FIRST, NO-FICTION, ONE-TASK-ONLY
+orchestration_mode: sequential_multi_agent
+no_fiction_policy: nenhum teste, hash, URL ou aprovação inventados.
+mock_policy: sem backend falso; dados sintéticos apenas em testes reais isolados.
+placeholder_policy: pendências explícitas impedem etapa dependente; não produzir integração fictícia.
+prompt_policy: antes de in_progress, registrar RESUME_FROM, arquivos, critério de pronto e verification_strategy no bloco da tarefa e anunciar micro-etapa no chat.
+code_first_policy: tarefa de implementação não fecha só com documentos.
+done_policy: dependências, implementação, revisão, verificações executadas, evidências, commit e sincronização documental completos.
+commit_policy: primeiro Hello World já enviado; demais Conventional Commits pt-BR por etapa; não avançar sem commit validado.
+sync_audit_policy: registro e blocos devem concordar; docs/ é wiki local canônica sanitizada.
+rollback_policy: revert do commit frontend; banco forward-fix/restore ensaiado, nunca apagar dados para esconder falhas.
+max_review_loops: 3
+escalation_rule: após três ciclos, principal replaneja e explica causa/depêndencia; não aprova com testes vermelhos.
+
+## Dependências externas
+
+- EXT-01: projeto Supabase dedicado ainda não escolhido/criado; organização solicitada ao usuário; bloqueia T03 e dependentes de backend. Não há substituto simulado.
+- EXT-02: hospedagem HTTPS e SMTP ainda não definidos; bloqueia T22/piloto, não regras puras.
+- EXT-03: identidade do controlador, contato e retenção real dos backups pendentes; bloqueia piloto externo e aviso final.
+- EXT-04: disponibilidade Safari/iOS físico ainda não verificada; bloqueia alegação de compatibilidade correspondente, registrar Manual pendente.
+
+active_alarm_ids: []
+alarm_note: não há mocks ou placeholders implementados. Dependências acima são fatos ausentes, não valores fictícios; cada handoff deve carregá-las quando relevante.
+
+## Contratos sequenciais compartilhados
+
+### Principal / planner
+
+entry_criteria: requisitos disponíveis
+output_artifacts: escopo, arquivos candidatos, critérios, riscos e testes no bloco
+handoff_to: implementer
+stop_conditions: escopo crítico indefinido
+
+### Desenvolvimento / implementer
+
+entry_criteria: G0 aprovado e dependências prontas
+output_artifacts: código focado, verificação, revisão própria e commit atômico
+handoff_to: reviewer, depois qa quando fluxo testável
+stop_conditions: falha de build/teste, credencial/ambiente ausente ou alteração fora do escopo
+
+### Reviewer / revisão técnica
+
+entry_criteria: desenho ou diff concreto e verificável
+output_artifacts: achados, severidade, verificação do contrato e gate
+handoff_to: desenvolvimento se falha; qa se aprovado
+stop_conditions: falta de evidência ou requisito contraditório
+
+### QA
+
+entry_criteria: URL real e versão validada; revisão do plano pode ocorrer antes, identificada como pré-código
+output_artifacts: docs/qa/tasks.md mantido pelo QA, reprodução e regressão
+handoff_to: desenvolvimento; CAOS só após G2
+stop_conditions: indisponibilidade, vazamento ou cobertura crítica não executável
+
+### CAOS
+
+entry_criteria: G2 aprovado, zero tasks QA abertas, URL/hash e dados de teste
+output_artifacts: sequências caóticas, impacto e severidade
+handoff_to: qa para triagem, depois desenvolvimento e qa final
+stop_conditions: serviço fora do teste afetado, corrupção ou ferramenta sem gesto necessário
+
+### Docs sync
+
+entry_criteria: resultado verificado
+output_artifacts: planos/decisões/evidências sincronizados
+handoff_to: principal para próxima micro-etapa
+stop_conditions: evidência inexistente
+
+## Verification Strategy
+
+tests_required: yes para comportamento e segurança; documentação usa revisão e integridade de links
+oracle: critérios AC-01 a AC-26 em docs/qualidade.md
+test_levels: unit, integration, e2e, manual-check-needed
+test_data_origin: contas/famílias sintéticas; nenhuma base de produção
+negative_tests: RLS A/B, convites, concorrência, offline, sessão removida, precisão monetária
+stop_on_failure: true
+commands_planned: definidos por tarefa; scripts concretos serão criados no bootstrap
+commands_run: nenhum comando de teste do app executado até esta revisão
+wiki_pages_to_read_before: produto.md, FEATURE-PREPARATION.md, docs/arquitetura.md, docs/qualidade.md
+wiki_pages_to_update_after: TASK-PLAN.md, docs/arquitetura.md, docs/qa/tasks.md e README.md
+wiki_facts_to_capture: decisões, contratos, evidências reais, limitações, próximo owner
+wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
+
+## Task Register
+
+| ID | Módulo | Micro-etapa | Prioridade | Estado | Dependências |
+| --- | --- | --- | --- | --- | --- |
+| T01 | M1 | Base React e validação | P0 | draft | G0 |
+| T02 | M1 | Tokens e navegação acessível | P1 | draft | T01 |
+| T03 | M2 | Ambiente Supabase dedicado | P0 | draft | T01 |
+| T04 | M2 | Identidade familiar e autorização | P0 | draft | T03 |
+| T05 | M2 | Convites e invariantes administrativas | P0 | draft | T04 |
+| T06 | M2 | Cliente e autenticação | P0 | draft | T02,T04 |
+| T07 | M2 | Onboarding familiar | P1 | draft | T05,T06 |
+| T08 | M2 | Administração familiar | P1 | draft | T07 |
+| T09 | M3 | Persistência de compras | P0 | draft | T05 |
+| T10 | M3 | Sincronização e reconexão | P0 | draft | T06,T09 |
+| T11 | M3 | Listas e entrada rápida | P1 | draft | T07,T09,T10 |
+| T12 | M3 | Modo Compras e limpeza | P1 | draft | T11 |
+| T13 | M4 | Regras de agenda | P1 | draft | T12 |
+| T14 | M4 | Persistência de agenda | P0 | draft | T13 |
+| T15 | M4 | Agenda e avisos visuais | P1 | draft | T14,T10 |
+| T16 | M4 | Exportação de calendário | P2 | draft | T15 |
+| T17 | M5 | Regras financeiras | P0 | draft | T12 |
+| T18 | M5 | Persistência financeira | P0 | draft | T17 |
+| T19 | M5 | Fluxos financeiros | P1 | draft | T18,T10 |
+| T20 | M6 | PWA e cache privado | P0 | draft | T15,T19 |
+| T21 | M6 | Exportação e exclusão | P0 | draft | T08,T16,T19 |
+| T22 | M6 | Operação e piloto | P0 | draft | T20,T21 |
+| T23 | M7 | QA funcional e regressão | P0 | draft | T22 |
+| T24 | M7 | CAOS e triagem QA | P0 | draft | T23 |
+| T25 | M7 | Regressão final e entrega | P0 | draft | T24 |
+
+## Task Blocks
+
+Os campos compartilhados de governança/contratos se aplicam a cada bloco; diferenças locais estão explícitas. Arquivos são candidatos planejados, não alegação de existência.
+
+### T01
+
+task_id: T01
+title: Base React e validação
+module: M1
+priority: P0
+status: draft
+owner_role: planner
+dependencies: G0
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: package.json, package-lock.json, tsconfig*, vite.config.ts, eslint.config.js, src/main.tsx
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: React 19 com strict, lint e build reproduzíveis; nenhum teste de negócio artificial
+verification_strategy: typecheck, lint, build
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: chore(base): configurar React e validações do projeto
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T02
+
+task_id: T02
+title: Tokens e navegação acessível
+module: M1
+priority: P1
+status: draft
+owner_role: planner
+dependencies: T01
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/app/, src/shared/ui/, src/index.css
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Rotas principais, foco/teclado, estados vazios e responsividade de 320 a 1440px
+verification_strategy: typecheck, lint, build; inspeção Chrome
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(ui): criar navegação e tokens semânticos
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T03
+
+task_id: T03
+title: Ambiente Supabase dedicado
+module: M2
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T01
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: supabase/config.toml, .env.example, docs/ambiente.md
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Projeto escolhido, custos resolvidos, conexão de teste real e CLI fixada; nenhuma credencial privada versionada
+verification_strategy: conectividade e leitura de metadados do projeto correto
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: migração corretiva testada; restaurar apenas backup ensaiado se necessário
+commit_planned: chore(supabase): configurar ambiente de desenvolvimento
+active_alarm_ids: []
+external_dependencies: EXT-01
+
+### T04
+
+task_id: T04
+title: Identidade familiar e autorização
+module: M2
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T03
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: supabase/migrations/, supabase/tests/identidade*
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Perfis, família, vínculos, helpers e policies explícitas; negar acesso A/B e autoelevação
+verification_strategy: integração SQL/RLS, schema e advisors
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: migração corretiva testada; restaurar apenas backup ensaiado se necessário
+commit_planned: feat(banco): criar identidade familiar com isolamento
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T05
+
+task_id: T05
+title: Convites e invariantes administrativas
+module: M2
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T04
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: supabase/migrations/, supabase/tests/convites*
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Criar/entrar/convites/papéis com locks, rate limit, idempotência e proteção do último admin
+verification_strategy: integração de corrida quinta vaga, convites e dois rebaixamentos
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: migração corretiva testada; restaurar apenas backup ensaiado se necessário
+commit_planned: feat(alcateia): proteger convites e administração
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T06
+
+task_id: T06
+title: Cliente e autenticação
+module: M2
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T02,T04
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/shared/lib/supabase.ts, src/features/auth/, src/app/providers*
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Um singleton; cadastro/login/confirmar/recuperar/logout reais; limpar sessão e cache entre contas
+verification_strategy: typecheck, lint, build; integração Auth e E2E
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: migração corretiva testada; restaurar apenas backup ensaiado se necessário
+commit_planned: feat(auth): implementar autenticação e sessão
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T07
+
+task_id: T07
+title: Onboarding familiar
+module: M2
+priority: P1
+status: draft
+owner_role: planner
+dependencies: T05,T06
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/features/alcateia/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Criar família e aceitar convite com estados de erro e nenhum dado antes do vínculo
+verification_strategy: typecheck, lint, build; E2E criação/entrada/retry
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: migração corretiva testada; restaurar apenas backup ensaiado se necessário
+commit_planned: feat(alcateia): implementar criação e entrada por convite
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T08
+
+task_id: T08
+title: Administração familiar
+module: M2
+priority: P1
+status: draft
+owner_role: planner
+dependencies: T07
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/features/alcateia/, supabase/tests/admin*
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Configurar, convidar, promover, rebaixar, remover e sair com permissões reais
+verification_strategy: typecheck, lint, build; E2E admin/membro/último admin
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: migração corretiva testada; restaurar apenas backup ensaiado se necessário
+commit_planned: feat(alcateia): implementar gestão de membros
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T09
+
+task_id: T09
+title: Persistência de compras
+module: M3
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T05
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: supabase/migrations/, supabase/tests/compras*
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Listas/itens/CAS/tombstones, FK composta, principal única e limpeza condicionada à versão
+verification_strategy: integração RLS, concorrência e constraints
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: migração corretiva testada; restaurar apenas backup ensaiado se necessário
+commit_planned: feat(compras): persistir listas e itens com versão
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T10
+
+task_id: T10
+title: Sincronização e reconexão
+module: M3
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T06,T09
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/shared/lib/, src/features/alcateia/hooks/, supabase/migrations/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Publicação só INSERT/UPDATE no projeto dedicado, filtros, cleanup, Query keys por sessão, revogação/reconexão
+verification_strategy: integração dois clientes, hostil A/B, StrictMode e retorno à aba
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(realtime): sincronizar dados por alcateia
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T11
+
+task_id: T11
+title: Listas e entrada rápida
+module: M3
+priority: P1
+status: draft
+owner_role: planner
+dependencies: T07,T09,T10
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/features/compras/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Criar/fixar listas, adicionar/editar itens/quantidade/categoria, erro e envio idempotente
+verification_strategy: typecheck, lint, build; unit validação e QA navegação
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(compras): implementar listas e adição rápida
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T12
+
+task_id: T12
+title: Modo Compras e limpeza
+module: M3
+priority: P1
+status: draft
+owner_role: planner
+dependencies: T11
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/features/compras/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Marcar com autor, progresso, animação reduzível, ordenação estável e limpar sem apagar edição concorrente
+verification_strategy: typecheck, lint, build; dois clientes, conflitos e foco
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(compras): adicionar modo compras e conclusão compartilhada
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T13
+
+task_id: T13
+title: Regras de agenda
+module: M4
+priority: P1
+status: draft
+owner_role: planner
+dependencies: T12
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/features/agenda/domain/, src/features/agenda/domain/*.test.ts
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Recorrência ancorada, mês curto/bissexto, encerramento, fuso e agrupamentos definidos
+verification_strategy: testes puros de calendário + typecheck/lint/build
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(agenda): definir recorrência e agrupamento por data
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T14
+
+task_id: T14
+title: Persistência de agenda
+module: M4
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T13
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: supabase/migrations/, supabase/tests/agenda*
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Lembretes/conclusões com RLS, FK e conclusão idempotente; eventos filtrados
+verification_strategy: SQL, recorrência concorrente, remoção de responsável
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: migração corretiva testada; restaurar apenas backup ensaiado se necessário
+commit_planned: feat(agenda): persistir lembretes e ocorrências
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T15
+
+task_id: T15
+title: Agenda e avisos visuais
+module: M4
+priority: P1
+status: draft
+owner_role: planner
+dependencies: T14,T10
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/features/agenda/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Criar/editar/concluir/desfazer/encerrar série; agrupamentos e histórico recente
+verification_strategy: typecheck, lint, build; unit e E2E agenda
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(agenda): implementar agenda doméstica e avisos
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T16
+
+task_id: T16
+title: Exportação de calendário
+module: M4
+priority: P2
+status: draft
+owner_role: planner
+dependencies: T15
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/features/agenda/domain/exportar-calendario.ts, src/features/agenda/components/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: .ics com UID, escapes e fuso válido; importação verificada sem prometer sincronização
+verification_strategy: parser e importação manual + typecheck/lint/build
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(agenda): exportar eventos para calendário
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T17
+
+task_id: T17
+title: Regras financeiras
+module: M5
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T12
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/features/financas/domain/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Centavos exatos, parse pt-BR, totais independentes do filtro, orçamento sem divisão por zero
+verification_strategy: unit limites/0,10+0,20/mês/status + typecheck/lint/build
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(financas): calcular saldo e orçamento em centavos
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T18
+
+task_id: T18
+title: Persistência financeira
+module: M5
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T17
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: supabase/migrations/, supabase/tests/financas*
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Transações/orçamentos com RLS, autoria imutável, limites e CAS
+verification_strategy: SQL, REST negativo e concorrência
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: migração corretiva testada; restaurar apenas backup ensaiado se necessário
+commit_planned: feat(financas): persistir lançamentos e orçamento
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T19
+
+task_id: T19
+title: Fluxos financeiros
+module: M5
+priority: P1
+status: draft
+owner_role: planner
+dependencies: T18,T10
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/features/financas/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Mês, lançamento, edição, exclusão lógica, pago/pendente, categorias e cards corretos
+verification_strategy: typecheck, lint, build; unit e E2E dois clientes
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(financas): implementar planejamento mensal
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T20
+
+task_id: T20
+title: PWA e cache privado
+module: M6
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T15,T19
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/pwa/, vite.config.ts, public/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Manifest/ícones, CacheFirst assets, NetworkFirst GET privado sem persistência, fallback e atualização segura
+verification_strategy: build + Chrome SW/cache/offline/login A-B
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(pwa): adicionar instalação e fallback offline seguro
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T21
+
+task_id: T21
+title: Exportação e exclusão
+module: M6
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T08,T16,T19
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: src/features/privacidade/, supabase/functions/, supabase/migrations/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Exportação autorizada e exclusão idempotente com reautenticação e purga; sem segredo no cliente
+verification_strategy: integração falha parcial/último admin/RLS + E2E
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: feat(privacidade): implementar exportação e exclusão de dados
+active_alarm_ids: []
+external_dependencies: herdadas das dependências
+
+### T22
+
+task_id: T22
+title: Operação e piloto
+module: M6
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T20,T21
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: docs/operacao.md, .github/workflows/, configurações de hospedagem
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: HTTPS/SMTP e controlador reais, backup/restore testado, CI e URL de teste pronta
+verification_strategy: CI, smoke remoto e restauração sintética
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: chore(entrega): preparar operação e ambiente de validação
+active_alarm_ids: []
+external_dependencies: EXT-02, EXT-03
+
+### T23
+
+task_id: T23
+title: QA funcional e regressão
+module: M7
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T22
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: docs/qa/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Todos AC aplicáveis testados, evidência real, zero tasks abertas, dispositivos não disponíveis explicitamente bloqueados
+verification_strategy: MCP chrome-devtools + integração + regressão
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: qa → implementer → qa → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: test(qa): registrar validação funcional do MVP
+active_alarm_ids: []
+external_dependencies: EXT-04; ambiente completo
+
+### T24
+
+task_id: T24
+title: CAOS e triagem QA
+module: M7
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T23
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: docs/qa/
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: CAOS executado só após QA; toda falha reproduzida/triada pelo QA
+verification_strategy: MCP chrome-devtools; gestos físicos só se suportados
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: caos → qa → implementer → qa → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G2 QA funcional, zero tasks abertas
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: test(caos): registrar testes de robustez
+active_alarm_ids: []
+external_dependencies: EXT-04; ambiente completo
+
+### T25
+
+task_id: T25
+title: Regressão final e entrega
+module: M7
+priority: P0
+status: draft
+owner_role: planner
+dependencies: T24
+blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
+RESUME_FROM: concluir G0 e dependências antes de iniciar
+scope_in: docs/qa/, README.md, TASK-PLAN.md
+scope_out: outras features fora desta micro-etapa
+forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
+acceptance_criteria: Correções em commits próprios, QA final, gates passando e limitações reais informadas
+verification_strategy: typecheck, lint, build, testes, QA final e smoke da URL
+commands_run: []
+test_artifacts: []
+review_artifacts: []
+code_artifacts: []
+agent_sequence: planner → implementer → reviewer → tester → docs_sync
+agent_contracts: contratos compartilhados acima e docs/qualidade.md
+required_approvals: G0 e G1; QA do fluxo quando aplicável
+max_review_loops: 3
+escalation_rule: principal revisa causa e escopo; sem aprovação fictícia
+exit_criteria: critério de aceite e verificações satisfeitos, commit isolado e docs sincronizados
+rollback_plan: reverter commit da etapa e validar regressão
+commit_planned: docs(entrega): registrar versão validada do Alcateia
+active_alarm_ids: []
+external_dependencies: EXT-04; ambiente completo
