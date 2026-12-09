@@ -48,6 +48,71 @@ export type Database = {
         }
         Relationships: []
       }
+      conclusoes_lembrete: {
+        Row: {
+          alcateia_id: string
+          concluido_em: string
+          concluido_por: string | null
+          created_at: string
+          data_ocorrencia: string
+          deleted_at: string | null
+          id: string
+          lembrete_id: string
+          snapshot: NonNullable<Json>
+          updated_at: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          alcateia_id: string
+          concluido_em?: string
+          concluido_por?: string | null
+          created_at?: string
+          data_ocorrencia: string
+          deleted_at?: string | null
+          id?: string
+          lembrete_id: string
+          snapshot: NonNullable<Json>
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          alcateia_id?: string
+          concluido_em?: string
+          concluido_por?: string | null
+          created_at?: string
+          data_ocorrencia?: string
+          deleted_at?: string | null
+          id?: string
+          lembrete_id?: string
+          snapshot?: NonNullable<Json>
+          updated_at?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conclusoes_lembrete_alcateia_id_fkey"
+            columns: ["alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "alcateias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conclusoes_lembrete_concluido_por_alcateia_id_fkey"
+            columns: ["concluido_por", "alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "membros_alcateia"
+            referencedColumns: ["id", "alcateia_id"]
+          },
+          {
+            foreignKeyName: "conclusoes_lembrete_lembrete_id_alcateia_id_fkey"
+            columns: ["lembrete_id", "alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "lembretes"
+            referencedColumns: ["id", "alcateia_id"]
+          },
+        ]
+      }
       itens_compra: {
         Row: {
           alcateia_id: string
@@ -128,6 +193,58 @@ export type Database = {
             columns: ["lista_id", "alcateia_id"]
             isOneToOne: false
             referencedRelation: "listas_compras"
+            referencedColumns: ["id", "alcateia_id"]
+          },
+        ]
+      }
+      lembretes: {
+        Row: {
+          alcateia_id: string
+          created_at: string
+          criacao_hash: string
+          criado_por: string | null
+          deleted_at: string | null
+          encerrado_em: string | null
+          id: string
+          updated_at: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          alcateia_id: string
+          created_at?: string
+          criacao_hash: string
+          criado_por?: string | null
+          deleted_at?: string | null
+          encerrado_em?: string | null
+          id: string
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          alcateia_id?: string
+          created_at?: string
+          criacao_hash?: string
+          criado_por?: string | null
+          deleted_at?: string | null
+          encerrado_em?: string | null
+          id?: string
+          updated_at?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lembretes_alcateia_id_fkey"
+            columns: ["alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "alcateias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lembretes_criado_por_alcateia_id_fkey"
+            columns: ["criado_por", "alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "membros_alcateia"
             referencedColumns: ["id", "alcateia_id"]
           },
         ]
@@ -260,6 +377,83 @@ export type Database = {
         }
         Relationships: []
       }
+      versoes_lembrete: {
+        Row: {
+          alcateia_id: string
+          created_at: string
+          data_ancora: string
+          fuso: string
+          hora: string | null
+          id: string
+          lembrete_id: string
+          recorrencia: string
+          responsavel_id: string | null
+          substituida_em: string | null
+          titulo: string
+          updated_at: string
+          version: number
+          vigencia_fim: string | null
+          vigencia_inicio: string
+        }
+        ComputedFields: never
+        Insert: {
+          alcateia_id: string
+          created_at?: string
+          data_ancora: string
+          fuso: string
+          hora?: string | null
+          id?: string
+          lembrete_id: string
+          recorrencia: string
+          responsavel_id?: string | null
+          substituida_em?: string | null
+          titulo: string
+          updated_at?: string
+          version?: number
+          vigencia_fim?: string | null
+          vigencia_inicio: string
+        }
+        Update: {
+          alcateia_id?: string
+          created_at?: string
+          data_ancora?: string
+          fuso?: string
+          hora?: string | null
+          id?: string
+          lembrete_id?: string
+          recorrencia?: string
+          responsavel_id?: string | null
+          substituida_em?: string | null
+          titulo?: string
+          updated_at?: string
+          version?: number
+          vigencia_fim?: string | null
+          vigencia_inicio?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "versoes_lembrete_alcateia_id_fkey"
+            columns: ["alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "alcateias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "versoes_lembrete_lembrete_id_alcateia_id_fkey"
+            columns: ["lembrete_id", "alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "lembretes"
+            referencedColumns: ["id", "alcateia_id"]
+          },
+          {
+            foreignKeyName: "versoes_lembrete_responsavel_id_alcateia_id_fkey"
+            columns: ["responsavel_id", "alcateia_id"]
+            isOneToOne: false
+            referencedRelation: "membros_alcateia"
+            referencedColumns: ["id", "alcateia_id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -307,6 +501,33 @@ export type Database = {
         }
         Returns: undefined
       }
+      concluir_ocorrencia: {
+        Args: {
+          data_informada: string
+          familia: string
+          lembrete: string
+          versao_serie: number
+        }
+        Returns: {
+          alcateia_id: string
+          concluido_em: string
+          concluido_por: string | null
+          created_at: string
+          data_ocorrencia: string
+          deleted_at: string | null
+          id: string
+          lembrete_id: string
+          snapshot: NonNullable<Json>
+          updated_at: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "conclusoes_lembrete"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       configurar_alcateia: {
         Args: {
           familia: string
@@ -323,6 +544,34 @@ export type Database = {
           nome_informado: string
         }
         Returns: Json
+      }
+      criar_lembrete: {
+        Args: {
+          data_ancora_informada: string
+          familia: string
+          hora_informada?: string
+          lembrete: string
+          recorrencia_informada: string
+          responsavel_informado?: string
+          titulo_informado: string
+        }
+        Returns: {
+          alcateia_id: string
+          created_at: string
+          criacao_hash: string
+          criado_por: string | null
+          deleted_at: string | null
+          encerrado_em: string | null
+          id: string
+          updated_at: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "lembretes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       criar_lista: {
         Args: { familia: string; lista: string; nome_informado: string }
@@ -380,6 +629,45 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      editar_lembrete: {
+        Args: {
+          data_ancora_informada: string
+          data_corte: string
+          familia: string
+          hora_informada?: string
+          lembrete: string
+          recorrencia_informada: string
+          responsavel_informado?: string
+          titulo_informado: string
+          versao_esperada: number
+        }
+        Returns: {
+          alcateia_id: string
+          created_at: string
+          criacao_hash: string
+          criado_por: string | null
+          deleted_at: string | null
+          encerrado_em: string | null
+          id: string
+          updated_at: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "lembretes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      encerrar_lembrete: {
+        Args: {
+          data_final: string
+          familia: string
+          lembrete: string
+          versao_esperada: number
+        }
+        Returns: undefined
+      }
       entrar_com_convite: {
         Args: {
           apelido_informado: string
@@ -395,6 +683,10 @@ export type Database = {
           lista: string
           versao_esperada: number
         }
+        Returns: undefined
+      }
+      excluir_lembrete: {
+        Args: { familia: string; lembrete: string; versao_esperada: number }
         Returns: undefined
       }
       excluir_lista: {
@@ -444,6 +736,15 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      reabrir_ocorrencia: {
+        Args: {
+          data_informada: string
+          familia: string
+          lembrete: string
+          versao_conclusao: number
+        }
+        Returns: undefined
       }
       remover_membro: {
         Args: { familia: string; membro_id: string; versao_esperada: number }

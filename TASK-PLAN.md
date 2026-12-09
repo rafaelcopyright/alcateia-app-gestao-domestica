@@ -135,7 +135,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T11 | M3 | Listas e entrada rápida | P1 | done | T07,T09,T10 |
 | T12 | M3 | Modo Compras e limpeza | P1 | done | T11 |
 | T13 | M4 | Regras de agenda | P1 | done | T12 |
-| T14 | M4 | Persistência de agenda | P0 | draft | T13 |
+| T14 | M4 | Persistência de agenda | P0 | done | T13 |
 | T15 | M4 | Agenda e avisos visuais | P1 | draft | T14,T10 |
 | T16 | M4 | Exportação de calendário | P2 | draft | T15 |
 | T17 | M5 | Regras financeiras | P0 | draft | T12 |
@@ -580,18 +580,18 @@ task_id: T14
 title: Persistência de agenda
 module: M4
 priority: P0
-status: draft
+status: done
 owner_role: planner
 dependencies: T13
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: nenhum
+RESUME_FROM: persistência validada; alinhar histórico de migrations e seguir T15
 scope_in: supabase/migrations/, supabase/tests/agenda*
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Lembretes/conclusões com RLS, FK e conclusão idempotente; eventos filtrados
 verification_strategy: SQL, recorrência concorrente, remoção de responsável
-commands_run: []
-test_artifacts: []
+commands_run: SQL agenda/identidade/convites; corrida de duas transações; typecheck; lint; 54 testes; build; 2 E2E administrativos
+test_artifacts: docs/verificacoes/T14.md
 review_artifacts: []
 code_artifacts: []
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
