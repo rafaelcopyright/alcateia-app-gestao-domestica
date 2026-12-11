@@ -3,7 +3,7 @@
 owner_role: qa
 status: qa_local_parcial_achados_retestados
 
-Revisão pré-código aprovada. Rodada funcional local curta executada em 11/12/2026 com MCP chrome-devtools, Chrome 158/Windows e backend real sintético. Relatório: [rodada local](rodada-local-2026-12-11.md). QA-01/QA-02 corrigidos e retestados no build 277180f; zero defeitos abertos nesta amostra. Cobertura global e dependências externas continuam pendentes. CAOS não liberado.
+Revisão pré-código aprovada. Rodada funcional local curta executada em 11/12/2026 com MCP chrome-devtools, Chrome 158/Windows e backend real sintético. Relatório: [rodada local](rodada-local-2026-12-11.md). QA-01/QA-02 corrigidos e retestados no build 277180f. QA-03 retestado no build 32c06cd por Chrome isolado, com fallback autorizado: [reteste HTTP](reteste-http-rede-local-2026-12-11.md). Zero defeitos abertos nestas amostras; requisito MCP não satisfeito na rodada HTTP, cobertura global e dependências externas pendentes. CAOS não liberado.
 
 O QA mantém esta lista por severidade, seguindo [contrato de qualidade](../qualidade.md). Achados da revisão pré-código serão separados de defeitos observados em execução.
 
@@ -11,12 +11,32 @@ O QA mantém esta lista por severidade, seguindo [contrato de qualidade](../qual
 
 | ID | Severidade | Título | Estado | Responsável pela correção |
 | --- | --- | --- | --- | --- |
+| QA-03 | P1 | Criação de Alcateia falha no IP HTTP sem crypto.randomUUID | resolvido_retestado_fallback | desenvolvimento |
 | QA-01 | P2 | Seletor de mês financeiro corta o ano em 320px | resolvido_retestado | desenvolvimento |
 | QA-02 | P3 | Limpeza de um item usa plural nas mensagens | resolvido_retestado | desenvolvimento |
 | PRE-01 | P1 | Definir enforcement do CAS no banco sem caminho de UPDATE direto | resolvido_documental | principal |
 | PRE-02 | P1 | Garantir persistência do rate limit nas rejeições de convite | resolvido_documental | principal |
 | PRE-03 | P1 | Representar revisões de recorrência sem alterar o histórico | resolvido_documental | principal |
 | PRE-04 | P1 | Completar contrato de retry do onboarding e recuperação do convite | resolvido_documental | principal |
+
+### QA-03 — criação pelo IP HTTP
+
+tipo: relato do usuário com causa confirmada pelo desenvolvimento; QA executou somente o build corrigido
+severidade: P1
+status: resolvido_retestado_fallback
+fix_commit: 32c06cda98e666c01433aaad926d39f8a7851390
+ambiente: Windows, Chrome 159.0.8154.58 headless isolado, Playwright; viewport 390×844; backend real dedicado com fixture sintética índice 3
+url: http://192.168.1.7:4173
+passos:
+1. Em contexto novo, abrir /entrar pelo IP HTTP e autenticar a fixture de onboarding sem família.
+2. Preencher Casa Onboarding QA e clicar Criar Alcateia.
+3. Abrir Compras, adicionar QA HTTP Café e recarregar.
+esperado: criar família e item sem depender de crypto.randomUUID; item persiste no backend.
+obtido_original: segundo relato e diagnóstico do desenvolvimento, criação falhava antes da RPC porque crypto.randomUUID não existe no contexto HTTP não seguro. QA não executou a versão anterior nesta rodada.
+reteste: aprovado no escopo curto em 11/12/2026; isSecureContext=false, randomUUID=undefined, getRandomValues=function. RPCs criar_alcateia e adicionar_item retornaram 200; tela de sucesso apareceu; item reapareceu após reload; zero pageerror.
+evidencia: [JSON sanitizado](http-rede-local-32c06cd.json), [relatório](reteste-http-rede-local-2026-12-11.md), [captura](http-rede-local-32c06cd.png).
+limitacao: MCP chrome-devtools bloqueado por perfil já em uso; requisito de executar via MCP não satisfeito nesta rodada. Fallback autorizado pelo principal. Não encerrou processos/sessões existentes.
+residuo: fixture estável índice 3 agora pertence a Casa Onboarding QA, com item QA HTTP Café; mantidos para reset restrito posterior. Nenhuma conta excluída ou e-mail enviado.
 
 ### QA-01 — ano truncado no seletor financeiro
 
@@ -149,4 +169,4 @@ regressao: matriz privada, diário, criação, entrada, limiter e critérios AC-
 ## Gate para CAOS
 
 status: nao_liberado
-motivo: QA-01 e QA-02 resolvidos/retestados, mas rodada local parcial não encerra G2. SMTP/HTTPS, aviso/backup, importação ICS, Safari físico e demais cenários não executados continuam pendentes. Não há aprovação global.
+motivo: QA-01/QA-02 resolvidos/retestados e QA-03 aprovado por fallback autorizado, mas cobertura parcial não encerra G2. Requisito MCP pendente na rodada HTTP por bloqueio do perfil. SMTP/HTTPS e redirect hospedado, aviso/backup, importação ICS, Safari físico e demais cenários não executados continuam pendentes. Não há aprovação global.
