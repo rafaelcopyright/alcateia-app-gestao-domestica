@@ -1,3 +1,4 @@
+import { criarIdentificador } from '../../shared/lib/identificadores'
 import { useRef, useState, type FormEvent } from 'react'
 import { Plus } from 'lucide-react'
 import type { ListaCompra } from './compras-repository'
@@ -17,7 +18,7 @@ export function AdicionarItem({ usuario, lista }: { usuario: string; lista: List
   const acao = useAcaoCompras(usuario, lista.alcateia_id, async () => {
     const entrada = validarEntradaItem(nome, quantidade, categoria)
     const payload = JSON.stringify(entrada)
-    if (operacao.current.payload !== payload) operacao.current = { payload, id: crypto.randomUUID() }
+    if (operacao.current.payload !== payload) operacao.current = { payload, id: criarIdentificador() }
     return adicionarItem(lista, operacao.current.id, entrada)
   }, () => {
     definirMensagem(`${nome.trim()} adicionado.`)

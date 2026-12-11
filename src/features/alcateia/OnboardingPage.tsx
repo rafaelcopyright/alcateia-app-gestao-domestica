@@ -1,3 +1,4 @@
+import { criarIdentificador } from '../../shared/lib/identificadores'
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, Navigate } from 'react-router-dom'
@@ -28,7 +29,7 @@ export function OnboardingPage({ conviteInicial = false }: { conviteInicial?: bo
   const mutacao = useMutation({
     mutationFn: async () => {
       const payload = JSON.stringify([modo, nome.trim(), apelido.trim(), codigo.trim().toUpperCase()])
-      if (operacao.current.payload !== payload) operacao.current = { payload, chave: crypto.randomUUID() }
+      if (operacao.current.payload !== payload) operacao.current = { payload, chave: criarIdentificador() }
       if (modo === 'criar') {
         const resultado = await criarAlcateia(nome, apelido, operacao.current.chave)
         definirConvite(resultado.convite)

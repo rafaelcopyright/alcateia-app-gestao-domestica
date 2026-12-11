@@ -1,3 +1,4 @@
+import { criarIdentificador } from '../../shared/lib/identificadores'
 import { useRef, useState } from 'react'
 import type { ContextoAlcateia } from '../alcateia/alcateia-repository'
 import { Confirmacao } from '../../shared/ui/Confirmacao'
@@ -15,11 +16,11 @@ export function FormularioLembrete({ contexto, fechar, lembrete, versao }: Propr
   const [entrada, definirEntrada] = useState<EntradaLembrete>({ titulo: versao?.titulo ?? '', data: versao?.data_ancora ?? hoje, hora: versao?.hora?.slice(0, 5) ?? '', responsavel: versao?.responsavel_id ?? '', recorrencia: versao?.recorrencia ?? 'unico' })
   const [corte, definirCorte] = useState(hoje)
   const formulario = useRef<HTMLFormElement>(null)
-  const tentativa = useRef({ id: crypto.randomUUID(), payload: '' })
+  const tentativa = useRef({ id: criarIdentificador(), payload: '' })
   const acao = useAcaoAgenda(contexto.vinculo.usuario_id ?? '', contexto.alcateia.id, async () => {
     if (base) return editarLembrete(base, entrada, corte)
     const conteudo = JSON.stringify(entrada)
-    if (tentativa.current.payload !== conteudo) tentativa.current = { id: crypto.randomUUID(), payload: conteudo }
+    if (tentativa.current.payload !== conteudo) tentativa.current = { id: criarIdentificador(), payload: conteudo }
     return criarLembrete(contexto.alcateia.id, tentativa.current.id, entrada)
   }, fechar)
   function alterar(campo: keyof EntradaLembrete, valor: string) { definirEntrada((anterior) => ({ ...anterior, [campo]: valor })) }

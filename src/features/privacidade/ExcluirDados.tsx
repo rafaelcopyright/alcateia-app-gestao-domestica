@@ -1,3 +1,4 @@
+import { criarIdentificador } from '../../shared/lib/identificadores'
 import { useRef, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { Confirmacao } from '../../shared/ui/Confirmacao'
@@ -9,7 +10,7 @@ export function ExcluirDados({ usuarioId, tipo, familia, fechar, concluido }: Pr
   const [confirmacao, definirConfirmacao] = useState('')
   const [senha, definirSenha] = useState('')
   const [erroValidacao, definirErroValidacao] = useState('')
-  const [chave] = useState(() => crypto.randomUUID())
+  const [chave] = useState(() => criarIdentificador())
   const formulario = useRef<HTMLFormElement>(null)
   const enviando = useRef(false)
   const textoEsperado = tipo === 'conta' ? 'EXCLUIR MINHA CONTA' : familia?.nome ?? ''

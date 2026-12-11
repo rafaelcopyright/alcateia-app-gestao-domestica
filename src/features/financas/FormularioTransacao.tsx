@@ -1,3 +1,4 @@
+import { criarIdentificador } from '../../shared/lib/identificadores'
 import { useRef, useState } from 'react'
 import type { ContextoAlcateia } from '../alcateia/alcateia-repository'
 import { Confirmacao } from '../../shared/ui/Confirmacao'
@@ -15,10 +16,10 @@ export function FormularioTransacao({ contexto, mes, transacao, alterada, fechar
   const hoje = hojeNoFuso(contexto.alcateia.fuso)
   const [entrada, definirEntrada] = useState<FormularioFinanceiro>({ tipo: base?.tipo ?? 'despesa', valor: base ? valorParaEdicao(base.valorCentavos) : '', descricao: base?.descricao ?? '', categoria: base?.categoria ?? 'outros', data: base?.data ?? (hoje.startsWith(mes) ? hoje : mes + '-01'), status: base?.status ?? 'pendente' })
   const formulario = useRef<HTMLFormElement>(null)
-  const tentativa = useRef({ id: crypto.randomUUID(), payload: '' })
+  const tentativa = useRef({ id: criarIdentificador(), payload: '' })
   const acao = useAcaoFinanceira(contexto.vinculo.usuario_id ?? '', contexto.alcateia.id, () => {
     const conteudo = JSON.stringify(entrada)
-    if (tentativa.current.payload !== conteudo) tentativa.current = { id: crypto.randomUUID(), payload: conteudo }
+    if (tentativa.current.payload !== conteudo) tentativa.current = { id: criarIdentificador(), payload: conteudo }
     return salvarTransacao(contexto.alcateia.id, base?.id ?? tentativa.current.id, entrada, base)
   }, fechar)
   function alterar(campo: keyof FormularioFinanceiro, valor: string) { definirEntrada((anterior) => ({ ...anterior, [campo]: valor })) }

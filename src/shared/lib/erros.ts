@@ -1,4 +1,5 @@
 const mensagens: Record<string, string> = {
+  navegador_incompativel: 'Este navegador não oferece os recursos necessários. Atualize-o ou use outro navegador.',
   senha_incorreta: 'A senha não confere. Verifique sua senha atual.',
   confirmacao_invalida: 'A confirmação não confere com os dados atuais. Feche e abra novamente para conferir.',
   falha_exclusao: 'Não foi possível confirmar a exclusão. Tente novamente; a mesma solicitação não será duplicada.',

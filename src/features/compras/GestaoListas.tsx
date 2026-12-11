@@ -1,3 +1,4 @@
+import { criarIdentificador } from '../../shared/lib/identificadores'
 import { useRef, useState, type FormEvent } from 'react'
 import { Plus, Pin } from 'lucide-react'
 import type { ListaCompra } from './compras-repository'
@@ -16,7 +17,7 @@ function DialogoLista({ usuario, alvo, fechar, selecionar }: { usuario: string; 
     if (alvo.tipo === 'excluir') return excluirLista(alvo.lista)
     if (!nome.trim() || nome.trim().length > 80) throw new Error('nome_lista_invalido')
     if (alvo.tipo === 'renomear') return renomearLista(alvo.lista, nome)
-    if (operacao.current.nome !== nome.trim()) operacao.current = { nome: nome.trim(), id: crypto.randomUUID() }
+    if (operacao.current.nome !== nome.trim()) operacao.current = { nome: nome.trim(), id: criarIdentificador() }
     await criarLista(alvo.lista.alcateia_id, operacao.current.id, nome)
     return operacao.current.id
   }, (id) => { if (id) selecionar(id); fechar() })

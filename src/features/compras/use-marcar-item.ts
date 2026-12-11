@@ -1,3 +1,4 @@
+import { criarIdentificador } from '../../shared/lib/identificadores'
 import { useRef } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { queryClient } from '../../shared/lib/query-client'
@@ -31,7 +32,7 @@ export function useMarcarItem(usuario: string, membro: string, item: ItemCompra)
   function marcar(comprado: boolean) {
     if (enviando.current) return
     enviando.current = true
-    mutacao.mutate({ anterior: item, comprado, operacao: crypto.randomUUID() }, { onSettled: () => { enviando.current = false } })
+    mutacao.mutate({ anterior: item, comprado, operacao: criarIdentificador() }, { onSettled: () => { enviando.current = false } })
   }
   return { marcar, pendente: mutacao.isPending, erro: mutacao.error }
 }
