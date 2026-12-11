@@ -1043,3 +1043,7 @@ rollback_plan: reverter commit da etapa e validar regressão
 commit_planned: docs(entrega): registrar versão validada do Alcateia
 active_alarm_ids: []
 external_dependencies: EXT-04; ambiente completo
+
+## Retomada de 11/12/2026
+
+CI entregue e aprovada remotamente (ffe85c2 e 277180f). Purga agendada verificada. QA local executado com dois achados corrigidos em commits separados (aad1e0e e 277180f) e retestados pelo QA; evidências em docs/qa/rodada-local-2026-12-11.md. T23 continua sem aprovação global e T24 não iniciado. Próximos passos: completar cobertura QA/compatibilidade e resolver hospedagem/SMTP, dados legais e backup/restauração de T22. Nenhuma pendência externa foi considerada resolvida pela CI.

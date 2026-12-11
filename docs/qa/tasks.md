@@ -1,9 +1,9 @@
 # Fila QA — Alcateia
 
 owner_role: qa
-status: revisao_pre_codigo_aprovada
+status: qa_local_parcial_achados_retestados
 
-Nenhum teste funcional executado: ainda não há aplicação/URL. Os achados abaixo são lacunas de desenho identificadas por inspeção documental, não defeitos reproduzidos em código. Não liberam CAOS.
+Revisão pré-código aprovada. Rodada funcional local curta executada em 11/12/2026 com MCP chrome-devtools, Chrome 158/Windows e backend real sintético. Relatório: [rodada local](rodada-local-2026-12-11.md). QA-01/QA-02 corrigidos e retestados no build 277180f; zero defeitos abertos nesta amostra. Cobertura global e dependências externas continuam pendentes. CAOS não liberado.
 
 O QA mantém esta lista por severidade, seguindo [contrato de qualidade](../qualidade.md). Achados da revisão pré-código serão separados de defeitos observados em execução.
 
@@ -11,10 +11,58 @@ O QA mantém esta lista por severidade, seguindo [contrato de qualidade](../qual
 
 | ID | Severidade | Título | Estado | Responsável pela correção |
 | --- | --- | --- | --- | --- |
+| QA-01 | P2 | Seletor de mês financeiro corta o ano em 320px | resolvido_retestado | desenvolvimento |
+| QA-02 | P3 | Limpeza de um item usa plural nas mensagens | resolvido_retestado | desenvolvimento |
 | PRE-01 | P1 | Definir enforcement do CAS no banco sem caminho de UPDATE direto | resolvido_documental | principal |
 | PRE-02 | P1 | Garantir persistência do rate limit nas rejeições de convite | resolvido_documental | principal |
 | PRE-03 | P1 | Representar revisões de recorrência sem alterar o histórico | resolvido_documental | principal |
 | PRE-04 | P1 | Completar contrato de retry do onboarding e recuperação do convite | resolvido_documental | principal |
+
+### QA-01 — ano truncado no seletor financeiro
+
+tipo: defeito visual reproduzido
+severidade: P2
+status: resolvido_retestado
+owner_role: desenvolvimento
+versao: frontend de ffe85c247dc88b0a02d0404b18e4d57e660aee19; a738005 posterior alterou somente documentos, conforme informado pelo principal
+url: http://127.0.0.1:4173/financas
+ambiente: Chrome 158.0.0.0, Windows 10 x64; MCP chrome-devtools; viewport 320×740, DPR 1, mobile/touch; idioma pt-BR
+pre_condicoes: conta sintética autenticada com família; mês dezembro/2026
+passos:
+1. Abrir Finanças autenticado.
+2. Emular viewport 320×740.
+3. Inspecionar o mês entre as duas setas.
+esperado: mês e ano completos legíveis; ambos são necessários para identificar o período financeiro.
+obtido: campo nativo de mês tem 176px e mostra “dezembro de 20”, cortando o restante do ano sob o ícone. O valor DOM é 2026-12. Não existe overflow da página, por isso uma checagem apenas de scrollWidth não detecta o defeito.
+impacto: pessoa não consegue confirmar visualmente o ano selecionado em tela estreita.
+evidencia: [financas-320-1112.png](financas-320-1112.png), screenshot MCP salvo sem alteração via Node; comparação em 375px exibiu ano completo, campo 231px.
+criterio_reteste: ano completo em 320px/375px, setas e calendário acessíveis, navegação anterior/próximo mantém estado e foco, nenhuma rolagem horizontal.
+fix_commit: aad1e0e, incluído no build 277180f98bfb2b0b0d1b6dc5a00254ed7faba252
+reteste: aprovado em 11/12/2026 via MCP, contexto limpo; dezembro de 2026 completo em 320 e 375px, campo com 280 e 335px; screenshots de reteste no relatório.
+regressao: setas mudaram dezembro→novembro→dezembro, foco permaneceu na seta acionada; sem overflow horizontal nas duas larguras. Sem ampliação para outros cenários.
+
+### QA-02 — pluralização da limpeza
+
+tipo: defeito de texto reproduzido
+severidade: P3
+status: resolvido_retestado
+owner_role: desenvolvimento
+versao: mesmo frontend de QA-01
+url: http://127.0.0.1:4173/compras
+ambiente: Chrome 158/Windows; desktop 1446×665, MCP chrome-devtools; backend sintético real
+pre_condicoes: lista contém exatamente um item comprado
+passos:
+1. Criar um item e marcá-lo comprado.
+2. Acionar Limpar itens comprados.
+3. Ler confirmação, confirmar e ler sucesso.
+esperado: “1 item sairá da lista” e “1 item removido”, com plural somente para duas ou mais unidades.
+obtido: confirmação mostra “1 itens sairão da lista” e sucesso “1 itens removidos.”
+impacto: erro de linguagem em ação frequente; não impede operação nem corrompe dados.
+evidencia: snapshot MCP do diálogo Limpar itens comprados e status após confirmação na rodada de 11/12; relatório local registra sequência e item sintético QA 1112 Arroz.
+criterio_reteste: validar mensagens com 1 e 2 itens; resultado da limpeza e desfazer preservados.
+fix_commit: 277180f98bfb2b0b0d1b6dc5a00254ed7faba252
+reteste: aprovado em 11/12/2026 via MCP; confirmação/sucesso/desfazer exibiram “1 item sairá”, “1 item removido.” e “1 item restaurado.”; com dois itens, plural correto nas três mensagens.
+regressao: criação/marcação/limpeza/desfazer com 1 e 2 itens reais de teste; registros reapareceram e progresso voltou a 1/1 e 2/2. Os dois itens do reteste foram limpos ao final e sessão encerrada.
 
 ### PRE-01 — enforcement do CAS
 
@@ -101,4 +149,4 @@ regressao: matriz privada, diário, criação, entrada, limiter e critérios AC-
 ## Gate para CAOS
 
 status: nao_liberado
-motivo: zero achados documentais abertos, mas implementação, URL e aprovação funcional QA ainda inexistentes. Aprovação pré-código não equivale a G2.
+motivo: QA-01 e QA-02 resolvidos/retestados, mas rodada local parcial não encerra G2. SMTP/HTTPS, aviso/backup, importação ICS, Safari físico e demais cenários não executados continuam pendentes. Não há aprovação global.

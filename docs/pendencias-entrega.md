@@ -6,9 +6,9 @@ Base implementada e enviada: `6cc30b0`. Compras, agenda/.ics, finanças, PWA, ex
 
 1. **CI concluída em 11/12/2026:** workflow criado e execução remota aprovada no commit ffe85c2; evidência em docs/verificacoes/T22-ci.md.
 2. **Hospedagem e Auth (T06E/T22):** definir provedor/domínio HTTPS, publicar ambiente de validação, configurar redirects e SMTP, testar cadastro/confirmar e-mail/recuperar senha de ponta a ponta. Pergunta enviada ao usuário sobre Vercel/Resend ou serviços existentes; sem resposta até este registro. Proteção contra senhas vazadas segue desativada no Supabase, conforme advisor.
-3. **Operação e privacidade (T22):** obter responsável legal e contato, finalizar aviso/base legal/retenção, confirmar política real de backups e ensaiar restauração isolada. Monitorar execução e atraso da purga horária. Cron configurado e função testada; execução agendada ainda não observada.
+3. **Operação e privacidade (T22):** obter responsável legal e contato, finalizar aviso/base legal/retenção, confirmar política real de backups e ensaiar restauração isolada. Monitorar execução e atraso da purga horária. Cron configurado, função testada e três execuções agendadas observadas com sucesso em 11/12; ver docs/verificacoes/purga-agendada.md.
 4. **Compatibilidade (T16/T23):** importar .ics em calendário externo real; validar instalação/navegação/offline em HTTPS e Safari/iOS físico. Emulação Chrome não substitui dispositivo real.
-5. **QA independente (T23):** retomar com URL e hash atuais, concluir cobertura funcional, acessibilidade, desempenho, segurança e regressão; QA mantém sua própria fila. Nova tentativa em 09/12 confirmou ferramentas e começou inspeção, mas terminou novamente por limite da plataforma antes de relatório/alterações. Não há aprovação funcional global.
+5. **QA independente (T23):** retomar com URL e hash atuais, concluir cobertura funcional, acessibilidade, desempenho, segurança e regressão; QA mantém sua própria fila. Rodada local e reteste concluídos em 11/12: QA-01/QA-02 corrigidos e aprovados no commit 277180f; ver docs/qa/rodada-local-2026-12-11.md. Cobertura global ainda parcial, sem liberação CAOS.
 6. **CAOS e fechamento (T24/T25):** somente após todos os achados QA resolvidos e retestados; executar esforço, triagem QA, correções atômicas, regressão final e entrega da URL validada.
 
 ## Ambiente preservado
