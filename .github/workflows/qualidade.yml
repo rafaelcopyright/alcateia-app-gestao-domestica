@@ -1,0 +1,42 @@
+name: Qualidade
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qualidade-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Frontend e Edge
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Instalar dependências pelo lockfile
+        run: npm ci
+      - name: Verificar tipagem
+        run: npm run typecheck
+      - name: Verificar lint
+        run: npm run lint
+      - name: Executar testes unitários
+        run: npm test
+      - name: Compilar PWA
+        run: npm run build
+      - name: Verificar tipagem da Edge Function
+        run: npm exec --yes --package=deno@2.9.6 -- deno check --frozen --config supabase/functions/excluir-dados/deno.json supabase/functions/excluir-dados/index.ts
+      - name: Verificar lint da Edge Function
+        run: npm exec --yes --package=deno@2.9.6 -- deno lint --config supabase/functions/excluir-dados/deno.json supabase/functions/excluir-dados

@@ -148,7 +148,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T21A | M6 | Exportação autorizada | P0 | done | T08,T19,T20 |
 | T21B | M6 | Exclusão e purga protegidas | P0 | done | T21A |
 | T21C | M6 | Interface de privacidade e exclusão | P0 | done | T21B |
-| T22 | M6 | Operação e piloto | P0 | draft | T20,T21,T06E |
+| T22 | M6 | Operação e piloto | P0 | in_progress | T20,T21,T06E |
 | T23 | M7 | QA funcional e regressão | P0 | draft | T22 |
 | T24 | M7 | CAOS e triagem QA | P0 | draft | T23 |
 | T25 | M7 | Regressão final e entrega | P0 | draft | T24 |
@@ -926,11 +926,11 @@ task_id: T22
 title: Operação e piloto
 module: M6
 priority: P0
-status: draft
+status: in_progress
 owner_role: planner
 dependencies: T20,T21,T06E
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: hospedagem/SMTP e dados legais para piloto; CI independente em execução
+RESUME_FROM: 11/12 implementar CI em .github/workflows/qualidade.yml e validar local/remoto; depois resolver dependências externas
 scope_in: docs/operacao.md, .github/workflows/, configurações de hospedagem
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
@@ -938,8 +938,8 @@ acceptance_criteria: HTTPS/SMTP e controlador reais, backup/restore testado, CI 
 verification_strategy: CI, smoke remoto e restauração sintética
 commands_run: []
 test_artifacts: []
-review_artifacts: []
-code_artifacts: []
+review_artifacts: docs/operacao.md; CI sem segredos, somente leitura, sem deploy ou migrations
+code_artifacts: .github/workflows/qualidade.yml
 agent_sequence: planner → implementer → reviewer → tester → docs_sync
 agent_contracts: contratos compartilhados acima e docs/qualidade.md
 required_approvals: G0 e G1; QA do fluxo quando aplicável
