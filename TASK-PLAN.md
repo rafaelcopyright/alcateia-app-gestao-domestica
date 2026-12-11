@@ -930,7 +930,7 @@ status: in_progress
 owner_role: planner
 dependencies: T20,T21,T06E
 blocked_by: hospedagem/SMTP e dados legais para piloto; CI independente em execução
-RESUME_FROM: 11/12 implementar CI em .github/workflows/qualidade.yml e validar local/remoto; depois resolver dependências externas
+RESUME_FROM: CI concluída local/remota em ffe85c2; resolver hospedagem/SMTP, dados legais e restauração; ver docs/verificacoes/T22-ci.md
 scope_in: docs/operacao.md, .github/workflows/, configurações de hospedagem
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório

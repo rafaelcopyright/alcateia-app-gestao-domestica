@@ -4,7 +4,7 @@ Base implementada e enviada: `6cc30b0`. Compras, agenda/.ics, finanças, PWA, ex
 
 ## Ordem de retomada
 
-1. **CI no GitHub (T22):** criar workflow para instalação pelo lockfile, typecheck, lint, unitários, build e Deno check/lint da Edge; verificar execução remota. Pesquisa feita, nenhum workflow criado. Actions verificadas: checkout v7.0.1 SHA `3d3c42e5aac5ba805825da76410c181273ba90b1`; setup-node v7.0.0 SHA `820762786026740c76f36085b0efc47a31fe5020`. Reconfirmar versões ao retomar.
+1. **CI concluída em 11/12/2026:** workflow criado e execução remota aprovada no commit ffe85c2; evidência em docs/verificacoes/T22-ci.md.
 2. **Hospedagem e Auth (T06E/T22):** definir provedor/domínio HTTPS, publicar ambiente de validação, configurar redirects e SMTP, testar cadastro/confirmar e-mail/recuperar senha de ponta a ponta. Pergunta enviada ao usuário sobre Vercel/Resend ou serviços existentes; sem resposta até este registro. Proteção contra senhas vazadas segue desativada no Supabase, conforme advisor.
 3. **Operação e privacidade (T22):** obter responsável legal e contato, finalizar aviso/base legal/retenção, confirmar política real de backups e ensaiar restauração isolada. Monitorar execução e atraso da purga horária. Cron configurado e função testada; execução agendada ainda não observada.
 4. **Compatibilidade (T16/T23):** importar .ics em calendário externo real; validar instalação/navegação/offline em HTTPS e Safari/iOS físico. Emulação Chrome não substitui dispositivo real.
