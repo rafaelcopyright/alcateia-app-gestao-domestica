@@ -1,0 +1,357 @@
+{
+  "commit": "d243601",
+  "url": "http://192.168.1.7:4173",
+  "browser": "159.0.8154.58",
+  "ferramenta": "Playwright Chrome isolado; MCP bloqueado por perfil em uso",
+  "erros": [],
+  "inclusoes": [],
+  "offline": [
+    {
+      "repeticao": 0,
+      "antes": {
+        "online": false,
+        "alertas": [
+          "Informe uma quantidade maior que zero, até 9.999,999, com no máximo três casas decimais."
+        ],
+        "nome": "QA CAOS OFFLINE",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      },
+      "depoisEnter": {
+        "online": false,
+        "alertas": [
+          "Você está sem conexão. Conecte-se para salvar alterações."
+        ],
+        "nome": "QA CAOS OFFLINE",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      },
+      "depoisClique": {
+        "online": false,
+        "alertas": [
+          "Você está sem conexão. Conecte-se para salvar alterações."
+        ],
+        "nome": "QA CAOS OFFLINE",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      },
+      "reconectado": {
+        "online": true,
+        "alertas": [],
+        "nome": "",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [
+          {
+            "id": "novo-item",
+            "validacao": "Preencha este campo."
+          }
+        ],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      }
+    },
+    {
+      "repeticao": 1,
+      "antes": {
+        "online": false,
+        "alertas": [
+          "Informe uma quantidade maior que zero, até 9.999,999, com no máximo três casas decimais."
+        ],
+        "nome": "QA CAOS OFFLINE",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      },
+      "depoisEnter": {
+        "online": false,
+        "alertas": [
+          "Você está sem conexão. Conecte-se para salvar alterações."
+        ],
+        "nome": "QA CAOS OFFLINE",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      },
+      "depoisClique": {
+        "online": false,
+        "alertas": [
+          "Você está sem conexão. Conecte-se para salvar alterações."
+        ],
+        "nome": "QA CAOS OFFLINE",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      },
+      "reconectado": {
+        "online": true,
+        "alertas": [],
+        "nome": "",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [
+          {
+            "id": "novo-item",
+            "validacao": "Preencha este campo."
+          }
+        ],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      }
+    },
+    {
+      "repeticao": 2,
+      "antes": {
+        "online": false,
+        "alertas": [
+          "Informe uma quantidade maior que zero, até 9.999,999, com no máximo três casas decimais."
+        ],
+        "nome": "QA CAOS OFFLINE",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      },
+      "depoisEnter": {
+        "online": false,
+        "alertas": [
+          "Você está sem conexão. Conecte-se para salvar alterações."
+        ],
+        "nome": "QA CAOS OFFLINE",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      },
+      "depoisClique": {
+        "online": false,
+        "alertas": [
+          "Você está sem conexão. Conecte-se para salvar alterações."
+        ],
+        "nome": "QA CAOS OFFLINE",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      },
+      "reconectado": {
+        "online": true,
+        "alertas": [],
+        "nome": "",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [
+          {
+            "id": "novo-item",
+            "validacao": "Preencha este campo."
+          }
+        ],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      }
+    },
+    {
+      "repeticao": 3,
+      "antes": {
+        "online": false,
+        "alertas": [
+          "Informe uma quantidade maior que zero, até 9.999,999, com no máximo três casas decimais."
+        ],
+        "nome": "QA CAOS OFFLINE",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      },
+      "depoisEnter": {
+        "online": false,
+        "alertas": [
+          "Você está sem conexão. Conecte-se para salvar alterações."
+        ],
+        "nome": "QA CAOS OFFLINE",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      },
+      "depoisClique": {
+        "online": false,
+        "alertas": [
+          "Você está sem conexão. Conecte-se para salvar alterações."
+        ],
+        "nome": "QA CAOS OFFLINE",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      },
+      "reconectado": {
+        "online": true,
+        "alertas": [],
+        "nome": "",
+        "readonly": false,
+        "disabled": false,
+        "invalidos": [
+          {
+            "id": "novo-item",
+            "validacao": "Preencha este campo."
+          }
+        ],
+        "itens": [
+          "CAOS Arroz"
+        ]
+      }
+    }
+  ],
+  "toques": [
+    {
+      "ponto": "canto",
+      "caixa": {
+        "x": 41,
+        "y": 587.25,
+        "width": 48,
+        "height": 48
+      },
+      "atingido": {
+        "tag": "DIV",
+        "classe": "shopping-item-row",
+        "checkbox": false
+      },
+      "antes": "true",
+      "depois": "true"
+    },
+    {
+      "ponto": "centro",
+      "caixa": {
+        "x": 41,
+        "y": 587.25,
+        "width": 48,
+        "height": 48
+      },
+      "atingido": {
+        "tag": "svg",
+        "classe": {},
+        "checkbox": true
+      },
+      "antes": "true",
+      "depois": "false"
+    },
+    {
+      "ponto": "bordaEsquerda",
+      "caixa": {
+        "x": 41,
+        "y": 630.671875,
+        "width": 48,
+        "height": 48
+      },
+      "atingido": {
+        "tag": "BUTTON",
+        "classe": "purchase-check",
+        "checkbox": true
+      },
+      "antes": "false",
+      "depois": "true"
+    },
+    {
+      "ponto": "bordaDireita",
+      "caixa": {
+        "x": 41,
+        "y": 587.25,
+        "width": 48,
+        "height": 48
+      },
+      "atingido": {
+        "tag": "BUTTON",
+        "classe": "purchase-check",
+        "checkbox": true
+      },
+      "antes": "true",
+      "depois": "false"
+    },
+    {
+      "ponto": "bordaSuperior",
+      "caixa": {
+        "x": 41,
+        "y": 630.671875,
+        "width": 48,
+        "height": 48
+      },
+      "atingido": {
+        "tag": "BUTTON",
+        "classe": "purchase-check",
+        "checkbox": true
+      },
+      "antes": "false",
+      "depois": "true"
+    },
+    {
+      "ponto": "bordaInferior",
+      "caixa": {
+        "x": 41,
+        "y": 587.25,
+        "width": 48,
+        "height": 48
+      },
+      "atingido": {
+        "tag": "BUTTON",
+        "classe": "purchase-check",
+        "checkbox": true
+      },
+      "antes": "true",
+      "depois": "false"
+    }
+  ],
+  "final": {
+    "online": true,
+    "alertas": [],
+    "nome": "",
+    "readonly": false,
+    "disabled": false,
+    "invalidos": [
+      {
+        "id": "novo-item",
+        "validacao": "Preencha este campo."
+      }
+    ],
+    "itens": [
+      "CAOS Arroz"
+    ]
+  },
+  "finalComprado": "false"
+}

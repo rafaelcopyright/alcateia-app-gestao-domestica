@@ -150,7 +150,7 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T21C | M6 | Interface de privacidade e exclusão | P0 | done | T21B |
 | T22 | M6 | Operação e piloto | P0 | in_progress | T20,T21,T06E |
 | T23 | M7 | QA funcional e regressão | P0 | draft | T22 |
-| T24 | M7 | CAOS e triagem QA | P0 | draft | T23 |
+| T24 | M7 | CAOS e triagem QA | P0 | blocked | T23 (rodada dirigida antecipada concluída) |
 | T25 | M7 | Regressão final e entrega | P0 | draft | T24 |
 
 ## Task Blocks
@@ -988,20 +988,21 @@ task_id: T24
 title: CAOS e triagem QA
 module: M7
 priority: P0
-status: draft
+status: blocked
 owner_role: planner
 dependencies: T23
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: aprovação global depende de T23 e compatibilidade física; não bloqueia a rodada dirigida antecipada autorizada
+RESUME_FROM: rodada dirigida e triagem concluídas sem novo defeito confirmado; completar T23 e cobertura CAOS restante antes da aprovação global
+user_override: em 11/12/2026, usuário solicitou explicitamente "Executa o Caos" após informação de QA parcial; autorização específica para antecipar esta rodada, preservando triagem e regressão
 scope_in: docs/qa/
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
-acceptance_criteria: CAOS executado só após QA; toda falha reproduzida/triada pelo QA
+acceptance_criteria: rodada dirigida antecipada conforme autorização específica; toda falha reproduzida/triada pelo QA; aprovação global mantém dependência de T23
 verification_strategy: MCP chrome-devtools; gestos físicos só se suportados
-commands_run: []
-test_artifacts: []
-review_artifacts: []
-code_artifacts: []
+commands_run: Chrome isolado/Playwright após bloqueio MCP; roteiro exploratório CAOS; node docs/qa/triagem-caos.mjs; ESLint do roteiro QA
+test_artifacts: docs/qa/caos-2026-12-11.md; docs/qa/caos-2026-12-11.json; docs/qa/caos-offline-2026-12-11.json; docs/qa/caos-navegacao-2026-12-11.json
+review_artifacts: docs/qa/triagem-caos-2026-12-11.md; docs/qa/triagem-caos-2026-12-11.json; docs/qa/tasks.md
+code_artifacts: docs/qa/triagem-caos.mjs (roteiro de teste; sem alteração do produto)
 agent_sequence: caos → qa → implementer → qa → docs_sync
 agent_contracts: contratos compartilhados acima e docs/qualidade.md
 required_approvals: G2 QA funcional, zero tasks abertas
@@ -1046,4 +1047,4 @@ external_dependencies: EXT-04; ambiente completo
 
 ## Retomada de 11/12/2026
 
-CI entregue e aprovada remotamente (ffe85c2 e 277180f). Purga agendada verificada. QA local executado com dois achados corrigidos em commits separados (aad1e0e e 277180f) e retestados pelo QA; evidências em docs/qa/rodada-local-2026-12-11.md. T23 continua sem aprovação global e T24 não iniciado. Próximos passos: completar cobertura QA/compatibilidade e resolver hospedagem/SMTP, dados legais e backup/restauração de T22. Nenhuma pendência externa foi considerada resolvida pela CI.
+CI entregue e aprovada remotamente (ffe85c2 e 277180f). Purga agendada verificada. QA-01/02/03 corrigidos e retestados, incluindo criação pelo IP HTTP (32c06cd). A pedido explícito do usuário, CAOS dirigido antecipado e triagem QA foram concluídos sobre d243601 sem novo defeito confirmado; evidências em docs/qa/caos-2026-12-11.md e docs/qa/triagem-caos-2026-12-11.md. T23 e T24 continuam sem aprovação global: faltam cobertura restante, MCP disponível e dispositivos físicos. Próximos passos: completar cobertura QA/CAOS/compatibilidade e resolver redirects/hospedagem/SMTP, dados legais e backup/restauração de T22. Nenhuma pendência externa foi considerada resolvida pela CI ou pela rodada dirigida.

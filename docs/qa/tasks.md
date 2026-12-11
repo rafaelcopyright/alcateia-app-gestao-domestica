@@ -7,6 +7,19 @@ Revisão pré-código aprovada. Rodada funcional local curta executada em 11/12/
 
 O QA mantém esta lista por severidade, seguindo [contrato de qualidade](../qualidade.md). Achados da revisão pré-código serão separados de defeitos observados em execução.
 
+## Autorização específica — rodada CAOS antecipada
+
+O usuário pediu explicitamente “Executa o Caos”. Essa instrução autorizou uma rodada dirigida antecipada sobre o HEAD d243601 em http://192.168.1.7:4173, somente com a fixture sintética índice 3 (Casa Onboarding QA). Não significa aprovação global do QA nem conclusão de G2. CAOS encerrou a rodada e só então QA iniciou triagem/reprodução. Duas investigações foram triadas, sem novo defeito confirmado ou correção necessária nesta amostra. [Relatório CAOS](caos-2026-12-11.md) e [triagem QA](triagem-caos-2026-12-11.md). O gate global permanece pendente.
+
+### Investigações recebidas do CAOS
+
+| ID | Severidade proposta se confirmada | Estado da triagem QA | Resultado |
+| --- | --- | --- | --- |
+| CAOS-I01 | P2 | nao_reproduzido_amostra_encerrada | Quatro repetições com erro de quantidade, limpeza de campos e envio offline por Enter/clique exibiram alerta correto; uma incluiu limpeza/desfazer anteriores. Zero RPC de inclusão, sem item após reconectar. Causa da observação inicial permanece indeterminada; reabrir com estado completo se repetir. |
+| CAOS-I02 | P2 | descartado_com_evidencia | Canto x+2/y+2 atinge DIV externa ao botão arredondado; centro e quatro bordas dentro do alvo alternam corretamente. Nenhum defeito de clique confirmado. |
+
+Ambiente comum: Chrome 159.0.8154.58 headless/Windows, Playwright isolado, IP HTTP, HEAD d243601, fixture índice 3; 390×844 para offline e 768×844 para toque. MCP foi novamente tentado e bloqueado por perfil em uso; fallback autorizado, requisito MCP não satisfeito. Passos, esperado/obtido, regressão e evidência por investigação no [relatório QA](triagem-caos-2026-12-11.md). Nenhuma implementação ou commit pelo QA.
+
 ## Tasks
 
 | ID | Severidade | Título | Estado | Responsável pela correção |

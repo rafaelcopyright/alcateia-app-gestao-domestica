@@ -1,0 +1,29 @@
+{
+  "errors": [],
+  "responses": [],
+  "list": "CAOS 1797028070353",
+  "online": false,
+  "state": {
+    "alerts": [
+      "Você está sem conexão. Conecte-se para salvar alterações."
+    ],
+    "status": [
+      "Sem conexão. Os dados podem estar desatualizados. Conecte-se para salvar.",
+      "Tudo no carrinho. Boa volta para casa!"
+    ],
+    "input": "CAOS OFFLINE ISOLADO",
+    "readonly": false,
+    "buttons": [
+      {
+        "text": "Adicionar",
+        "disabled": false
+      }
+    ],
+    "items": [
+      "CAOS Arroz"
+    ]
+  },
+  "afterReconnect": [
+    "CAOS Arroz"
+  ]
+}

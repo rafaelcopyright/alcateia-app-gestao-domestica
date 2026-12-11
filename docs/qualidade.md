@@ -10,6 +10,8 @@ Status: estratégia aprovada, implementação e testes de desenvolvimento em and
 4. G3: somente após G2, CAOS na mesma versão; achados passam ao QA para reprodução/triagem, desenvolvimento corrige, QA executa regressão.
 5. G4: fila QA e CAOS encerrada, build final, PWA/HTTPS, privacidade/operação e evidências disponíveis. Não publicar com P0/P1; pedido do usuário também exige fechar todas as tasks QA antes do CAOS, inclusive P2/P3.
 
+Exceção de execução em 11/12/2026: após ser informado de que o QA global continuava parcial, o usuário pediu explicitamente “Executa o Caos”. A rodada dirigida foi antecipada no build d243601, somente com fixtures sintéticas. Essa autorização altera a ordem desta rodada, não aprova G2/G3/G4 nem dispensa triagem QA, correções e regressão. MCP Chrome bloqueado por perfil em uso: fallback Chrome isolado/Playwright autorizado e identificado nas evidências.
+
 Comandos planejados após bootstrap: `npm run typecheck`, `npm run lint`, `npm run build`, `npm test`, `npm run test:e2e`. SQL/RLS com CLI Supabase fixada ou conexão de teste disponível; descobrir comandos pela ajuda da versão instalada. Não registrar comando planejado em commands_run. CI executa os mesmos gates apropriados, sem chaves de produção.
 
 Dados: somente contas e famílias sintéticas em backend real isolado. Criar famílias A/B, dois admins A, membros A e B e conta sem família; completar até cinco para testes de corrida. Não substituir respostas do backend por mocks no teste de isolamento/sincronização. Relógio controlado é permitido em testes puros de recorrência.

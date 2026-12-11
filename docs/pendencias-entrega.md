@@ -9,7 +9,7 @@ Base implementada e enviada: `6cc30b0`. Compras, agenda/.ics, finanças, PWA, ex
 3. **Operação e privacidade (T22):** obter responsável legal e contato, finalizar aviso/base legal/retenção, confirmar política real de backups e ensaiar restauração isolada. Monitorar execução e atraso da purga horária. Cron configurado, função testada e três execuções agendadas observadas com sucesso em 11/12; ver docs/verificacoes/purga-agendada.md.
 4. **Compatibilidade (T16/T23):** importar .ics em calendário externo real; validar instalação/navegação/offline em HTTPS e Safari/iOS físico. Emulação Chrome não substitui dispositivo real.
 5. **QA independente (T23):** retomar com URL e hash atuais, concluir cobertura funcional, acessibilidade, desempenho, segurança e regressão; QA mantém sua própria fila. Rodada local e reteste concluídos em 11/12: QA-01/QA-02 corrigidos e aprovados no commit 277180f; ver docs/qa/rodada-local-2026-12-11.md. Cobertura global ainda parcial, sem liberação CAOS.
-6. **CAOS e fechamento (T24/T25):** somente após todos os achados QA resolvidos e retestados; executar esforço, triagem QA, correções atômicas, regressão final e entrega da URL validada.
+6. **CAOS e fechamento (T24/T25):** rodada dirigida antecipada por solicitação explícita do usuário executada em 11/12 sobre d243601, seguida de triagem QA sem novo defeito confirmado. Evidências em [CAOS](qa/caos-2026-12-11.md) e [triagem QA](qa/triagem-caos-2026-12-11.md). Cobriu rajadas, concorrência em Compras, offline, navegação e dimensões. Faltam CAOS dos demais módulos, dispositivos físicos e cobertura global; MCP estava bloqueado e foi usado Chrome isolado. Completar T23 antes da aprovação global, então regressão final e entrega da URL validada.
 
 ## Ambiente preservado
 

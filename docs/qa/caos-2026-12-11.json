@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-11",
+  "commit": "d243601",
+  "url": "http://192.168.1.7:4173",
+  "browser": "159.0.8154.58",
+  "tool": "Chrome isolado via Playwright; MCP bloqueado por perfil em uso",
+  "cases": [
+    {
+      "name": "50 cliques DOM rápidos no envio de um item",
+      "status": "pass",
+      "details": {
+        "attempted": 50,
+        "persisted": 1
+      }
+    },
+    {
+      "name": "100 cliques em rajadas alternadas entre duas abas",
+      "status": "pass",
+      "details": {
+        "attempted": 100,
+        "rows": [
+          {
+            "nome": "CAOS Arroz",
+            "comprado": false,
+            "version": 11,
+            "deleted_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Limpeza concorrente preserva item desmarcado e desfazer não duplica",
+      "status": "pass",
+      "details": {
+        "attemptedConfirm": 40,
+        "attemptedUndo": 20,
+        "rows": [
+          {
+            "nome": "CAOS Arroz",
+            "comprado": true,
+            "version": 16,
+            "deleted_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Entrada longa e quantidade inválida",
+      "status": "pass",
+      "details": {
+        "pasted": 10005,
+        "acceptedLength": 120,
+        "rejectedQuantity": -1
+      }
+    },
+    {
+      "name": "Escrita offline rejeitada, reconexão não reenvia",
+      "status": "investigate",
+      "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('alert').filter({ hasText: 'sem conexão' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('alert').filter({ hasText: 'sem conexão' }) with timeout 5000ms\n  - waiting for getByRole('alert').filter({ hasText: 'sem conexão' })\n"
+    }
+  ],
+  "pageErrors": [],
+  "rpc": [
+    {
+      "path": "/rest/v1/rpc/criar_lista",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/adicionar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/limpar_comprados",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/limpar_comprados",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/restaurar_comprados",
+      "status": 200
+    }
+  ],
+  "websockets": {
+    "opened": 3,
+    "closed": 0
+  },
+  "residue": [
+    "CAOS 1797028070353"
+  ],
+  "secureContext": {
+    "secure": false,
+    "randomUUID": "undefined"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "errors": [],
+  "navigation": 30,
+  "back": 10,
+  "forward": 10,
+  "sizes": [
+    {
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "width": 768,
+      "scroll": 768
+    }
+  ],
+  "sockets": {
+    "opened": 1,
+    "closed": 0
+  },
+  "touchTarget": {
+    "width": 48,
+    "height": 48
+  },
+  "error": "expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('checkbox', { name: 'CAOS Arroz', exact: true })\nExpected: \"false\"\nReceived: \"true\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('checkbox', { name: 'CAOS Arroz', exact: true }) with timeout 5000ms\n  - waiting for getByRole('checkbox', { name: 'CAOS Arroz', exact: true })\n    14 × locator resolved to <button type=\"button\" role=\"checkbox\" aria-checked=\"true\" aria-disabled=\"false\" class=\"purchase-check\" aria-label=\"CAOS Arroz\">…</button>\n       - unexpected value \"true\"\n"
+}
