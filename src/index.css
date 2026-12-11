@@ -36,6 +36,12 @@
   .month-selector { display: flex; align-items: end; gap: .5rem; margin-bottom: 1.5rem; }
   .month-selector label { flex: 1; max-width: 270px; min-width: 0; }
   .month-selector input { min-width: 0; }
+  @media (max-width: 400px) {
+    .month-selector { display: grid; grid-template-columns: 1fr 1fr; }
+    .month-selector label { grid-column: 1 / -1; grid-row: 1; max-width: none; }
+    .month-selector button { justify-self: start; }
+    .month-selector button:last-child { justify-self: end; }
+  }
   .finance-summary { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
   .finance-summary>div { @apply border border-line bg-surface rounded-2xl; min-width: 0; padding: 1rem; }
   .finance-summary dt { font-size: .8rem; color: var(--color-muted); }
