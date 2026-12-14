@@ -18,8 +18,8 @@ const PrivacidadePage = lazy(() => import('../features/privacidade/PrivacidadePa
 
 function RotasAutenticacao() {
   const { sessao, carregando, recuperacao, erro } = useAutenticacao()
-  if (carregando) return <main className="simple-state" role="status">Conectando sua Alcateia…</main>
-  if (erro) return <main className="simple-state" role="alert">{erro}<button className="button secondary" onClick={() => location.reload()}>Tentar novamente</button></main>
+  if (carregando) return <main className="simple-state"><p role="status">Conectando sua Alcateia…</p></main>
+  if (erro) return <main className="simple-state"><p role="alert">{erro}</p><button className="button secondary" onClick={() => location.reload()}>Tentar novamente</button></main>
   if (recuperacao) return <AuthPage key="redefinir" modo="redefinir" />
   return <Routes>
     <Route path="/privacidade" element={<PrivacidadePage />} />
@@ -38,6 +38,6 @@ function RotasAutenticacao() {
 }
 
 export function App() {
-  if (!ambienteConfigurado) return <main className="simple-state" role="alert"><h1>Alcateia</h1><p>O serviço ainda não está disponível neste endereço. Tente novamente mais tarde.</p></main>
-  return <QueryClientProvider client={queryClient}><PwaStatus /><BrowserRouter><AuthProvider><Suspense fallback={<main className="simple-state" role="status">Carregando…</main>}><RotasAutenticacao /></Suspense></AuthProvider></BrowserRouter></QueryClientProvider>
+  if (!ambienteConfigurado) return <main className="simple-state"><h1>Alcateia</h1><p role="alert">O serviço ainda não está disponível neste endereço. Tente novamente mais tarde.</p></main>
+  return <QueryClientProvider client={queryClient}><PwaStatus /><BrowserRouter><AuthProvider><Suspense fallback={<main className="simple-state"><p role="status">Carregando…</p></main>}><RotasAutenticacao /></Suspense></AuthProvider></BrowserRouter></QueryClientProvider>
 }
