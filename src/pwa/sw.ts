@@ -40,7 +40,9 @@ self.addEventListener('message', (evento) => {
   if (evento.data?.tipo !== 'ATUALIZAR_ALCATEIA') return
   evento.waitUntil((async () => {
     const janelas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
-    if (janelas.length > 1) { evento.ports[0]?.postMessage('outras_abas'); return }
+    // O selo do Netlify também aparece como cliente, mas não é uma aba do app.
+    const abas = janelas.filter((janela) => janela.frameType !== 'nested')
+    if (abas.length > 1) { evento.ports[0]?.postMessage('outras_abas'); return }
     evento.ports[0]?.postMessage('atualizando')
     await self.skipWaiting()
   })())
