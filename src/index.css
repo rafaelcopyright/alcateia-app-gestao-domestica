@@ -176,6 +176,16 @@
   .icon-button { @apply text-muted rounded-xl; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; }
   .icon-button:hover { background: #edf1e9; }
   .app-main { max-width: 1160px; margin: 0 auto; padding: 2rem 1.25rem 7rem; outline: none; }
+  /* O selo flutuante do plano gratuito ocupa os últimos 64px da janela. */
+  body:has(iframe#nl-badge-frame) {
+    --espaco-selo: 64px;
+    padding-bottom: var(--espaco-selo);
+  }
+  @media (width < 900px) {
+    body:has(iframe#nl-badge-frame) .sidebar nav {
+      padding-bottom: calc(.45rem + max(var(--espaco-selo), env(safe-area-inset-bottom)));
+    }
+  }
   .page-header { display: flex; gap: 1rem; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
   .page-header h1 { font-size: 1.8rem; letter-spacing: -.04em; font-weight: 650; margin: .6rem 0 .3rem; }
   .page-header .muted { font-size: .9rem; }
