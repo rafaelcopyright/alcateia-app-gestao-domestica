@@ -52,7 +52,7 @@ test('duas pessoas compram, limpeza preserva alteração e 50 eventos chegam à 
     await expect(page.locator('.purchase-check[aria-label="Café"]')).toHaveAttribute('aria-checked', 'false')
     await page.getByRole('button', { name: 'Limpar comprados', exact: true }).click()
     await expect(page.locator('.shopping-item')).toHaveCount(2)
-    await expect(page.getByRole('status').filter({ hasText: 'itens removidos' })).toContainText('1 foram preservados')
+    await expect(page.getByRole('status').filter({ hasText: '1 item removido.' })).toContainText('1 foi preservado porque mudou.')
     await page.getByRole('button', { name: 'Desfazer limpeza' }).click()
     await expect(page.locator('.shopping-item')).toHaveCount(3)
     for (const nome of ['Café', 'Banana']) {
