@@ -1,0 +1,57 @@
+{
+  "url": "https://nossaalcateia-app.netlify.app",
+  "browser": "159.0.8154.58",
+  "mcp": "list_pages bloqueado por perfil em uso; Chrome isolado complementar autorizado",
+  "erros": [],
+  "bundle": "https://nossaalcateia-app.netlify.app/assets/index-yb-e3we2.js",
+  "familia": [
+    {
+      "tag": "STRONG",
+      "classe": "",
+      "visivel": false
+    },
+    {
+      "tag": "SPAN",
+      "classe": "eyebrow",
+      "visivel": true
+    }
+  ],
+  "bordas": [
+    {
+      "lado": "esquerda",
+      "caixa": {
+        "x": 41,
+        "y": 397.671875,
+        "width": 48,
+        "height": 48
+      },
+      "atingiuCheckbox": true,
+      "anterior": "false",
+      "atual": "true"
+    },
+    {
+      "lado": "direita",
+      "caixa": {
+        "x": 41,
+        "y": 610.765625,
+        "width": 48,
+        "height": 48
+      },
+      "atingiuCheckbox": true,
+      "anterior": "true",
+      "atual": "false"
+    }
+  ],
+  "respostaPerdida": {
+    "statusOriginal": 200,
+    "alerta": [
+      "Não foi possível conectar. Confira sua conexão e tente novamente."
+    ],
+    "outraSessaoViuAntesDoRetry": true,
+    "tentativas": 2,
+    "mesmaChave": true,
+    "quantidadeFinal": 1,
+    "duasSessoes": true
+  },
+  "aprovado": true
+}

@@ -150,8 +150,8 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T21C | M6 | Interface de privacidade e exclusão | P0 | done | T21B |
 | T22 | M6 | Operação e piloto | P0 | in_progress | T20,T21,T06E |
 | T23 | M7 | QA funcional e regressão | P0 | in_progress | T22 (G2 aprovado no escopo executável) |
-| T24 | M7 | CAOS e triagem QA | P0 | in_progress | T23 (liberação expressa do QA) |
-| T25 | M7 | Regressão final e entrega | P0 | draft | T24 |
+| T24 | M7 | CAOS e triagem QA | P0 | blocked | Rodada publicada concluída, gestos físicos pendentes |
+| T25 | M7 | Regressão final e entrega | P0 | blocked | T24 e dependências externas de G4 |
 
 ## Task Blocks
 
@@ -988,11 +988,11 @@ task_id: T24
 title: CAOS e triagem QA
 module: M7
 priority: P0
-status: in_progress
-owner_role: caos
+status: blocked
+owner_role: planner
 dependencies: T23
 blocked_by: compatibilidade física ainda pendente para aprovação global
-RESUME_FROM: executar CAOS na publicação 2b624c2 após liberação expressa do QA. Encaminhar resultados ao QA para triagem e regressão.
+RESUME_FROM: CAOS e triagem de 15/12 concluídos na publicação 2b624c2. Sem defeitos confirmados. Validar gestos em aparelhos físicos quando disponíveis.
 user_override: em 11/12/2026, usuário solicitou explicitamente "Executa o Caos" após informação de QA parcial; autorização específica para antecipar esta rodada, preservando triagem e regressão
 scope_in: docs/qa/
 scope_out: outras features fora desta micro-etapa
@@ -1000,8 +1000,8 @@ forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no rep
 acceptance_criteria: rodada dirigida antecipada conforme autorização específica; toda falha reproduzida/triada pelo QA; aprovação global mantém dependência de T23
 verification_strategy: MCP chrome-devtools; gestos físicos só se suportados
 commands_run: Chrome isolado/Playwright após bloqueio MCP; roteiro exploratório CAOS; node docs/qa/triagem-caos.mjs; ESLint do roteiro QA
-test_artifacts: docs/qa/caos-2026-12-11.md; docs/qa/caos-2026-12-11.json; docs/qa/caos-offline-2026-12-11.json; docs/qa/caos-navegacao-2026-12-11.json
-review_artifacts: docs/qa/triagem-caos-2026-12-11.md; docs/qa/triagem-caos-2026-12-11.json; docs/qa/tasks.md
+test_artifacts: docs/qa/caos-producao-2026-12-15.md, docs/qa/caos-producao-2026-12-15.json, docs/qa/caos-2026-12-11.md
+review_artifacts: docs/qa/triagem-caos-producao-2026-12-15.json, docs/qa/triagem-caos-2026-12-11.md, docs/qa/tasks.md
 code_artifacts: docs/qa/triagem-caos.mjs (roteiro de teste; sem alteração do produto)
 agent_sequence: caos → qa → implementer → qa → docs_sync
 agent_contracts: contratos compartilhados acima e docs/qualidade.md
@@ -1020,11 +1020,11 @@ task_id: T25
 title: Regressão final e entrega
 module: M7
 priority: P0
-status: draft
+status: blocked
 owner_role: planner
 dependencies: T24
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: aparelhos físicos, entrega de e-mail, importação de calendário e pendências operacionais de T22
+RESUME_FROM: completar os cenários externos antes de aprovar G4. Ver docs/pendencias-entrega.md.
 scope_in: docs/qa/, README.md, TASK-PLAN.md
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório

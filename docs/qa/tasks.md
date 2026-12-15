@@ -1,7 +1,19 @@
 # Fila QA — Alcateia
 
 owner_role: qa
-status: qa_producao_aprovado_escopo_executavel
+status: qa_caos_producao_encerrados_escopo_executavel
+
+## Fechamento após CAOS — 15/12/2026
+
+CAOS em produção executado após liberação de14/12, seguido de triagem/reprodução independente QA. **Nenhuma nova task de defeito; zero tasks abertas. G3 encerrado na cobertura executável registrada, com regressão final aprovada.** Relatórios: [CAOS](caos-producao-2026-12-15.md) e [triagem final QA](triagem-caos-producao-2026-12-15.md). Versão app2b624c2, index-yb-e3we2.js; landing9629c49.
+
+| Investigação | Classificação final | Evidência independente |
+| --- | --- | --- |
+| CAOS15-I01 casa aparentemente oculta | descartado: seletor da cópia desktop | Em390px STRONG da sidebar oculto; SPAN eyebrow no main visível com CAOS15 Casa. |
+| CAOS15-I02 borda após reordenação | descartado: coordenada antiga no roteiro | Checkbox passou de y397,67 para y610,77; duas caixas recalculadas/hit testing corretos alternaram false→true→false. |
+| CAOS15-I03 resposta perdida | aprovado: sem defeito | HTTP200 descartado antes do app; segunda sessão confirmou um item antes do retry; duas tentativas com mesma chave; um item após reload nas duas sessões. |
+
+Somente descartáveis0/1 do lote CAOS15; nenhum usuário estável/real. MCP tentou list_pages e ficou bloqueado por perfil em uso; Chrome159 isolado autorizado executou triagem, com limitação explícita. Nenhuma implementação ou commit QA, nenhuma exclusão de conta/família. Lote liberado ao principal para limpeza restrita após encerramento. Limites físicos/externos de G4 permanecem; sem aprovação de piloto público.
 
 ## Parecer final em produção — 14/12/2026
 

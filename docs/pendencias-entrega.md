@@ -9,7 +9,7 @@ O [PWA](https://nossaalcateia-app.netlify.app) e a [página de apresentação](h
 3. **Operação e privacidade (T22):** obter responsável legal e contato, finalizar aviso/base legal/retenção, confirmar política real de backups e ensaiar restauração isolada. Monitorar execução e atraso da purga horária. Cron configurado, função testada e três execuções agendadas observadas com sucesso em 11/12; ver docs/verificacoes/purga-agendada.md.
 4. **Compatibilidade** — Restam importação de .ics em calendário externo, uso instalado em aparelhos físicos, Safari/iOS, VoiceOver, teclado móvel, gestos físicos e zoom nativo de 200%. No WebKit 27.2 em Windows, login, layout de 320 a 1440 px, [navegação por toque emulado em 390 px](qa/webkit-2026-12-15.json) e logout passaram.
 5. **QA independente** — QA-04 a QA-07 corrigidos e aprovados. O [parecer](qa/tasks.md) liberou CAOS no escopo executável em 14/12. A [integração](qa/integracao-producao-2026-12-14.md) inclui testes com cinco usuários, alterações simultâneas e exclusão com contas descartáveis.
-6. **CAOS e fechamento** — A rodada local de 11/12 foi seguida pela rodada em produção iniciada em 15/12. Acompanhar a triagem na [fila do QA](qa/tasks.md).
+6. **CAOS e fechamento** — [CAOS em produção](qa/caos-producao-2026-12-15.md) e [triagem independente](qa/triagem-caos-producao-2026-12-15.json) concluídos em 15/12. Nenhum novo defeito confirmado. As duas suspeitas eram problemas do roteiro. A família CAOS15 e as cinco contas descartáveis foram removidas após conferência de ausência de vínculos externos. A consulta posterior confirmou zero contas e famílias do lote. Restam as validações externas acima antes de aprovar o piloto.
 
 ## Ambiente preservado
 
