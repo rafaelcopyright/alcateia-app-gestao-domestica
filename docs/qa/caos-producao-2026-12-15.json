@@ -1,0 +1,174 @@
+{
+  "url": "https://nossaalcateia-app.netlify.app",
+  "browser": "159.0.8154.58",
+  "mcp": "LP → /entrar, HTTPS, index-yb-e3we2.js",
+  "criacao": {
+    "envios": 25,
+    "rpc": 1
+  },
+  "compras": {
+    "url": "https://nossaalcateia-app.netlify.app",
+    "browser": "159.0.8154.58",
+    "mcp": "LP → /entrar, HTTPS, index-yb-e3we2.js",
+    "casos": [
+      {
+        "nome": "Criação e convite em rajadas",
+        "ok": false,
+        "erro": "expect(locator).toBeVisible() failed\n\nLocator:  getByText('CAOS15 Casa', { exact: true }).first()\nExpected: visible\nReceived: hidden\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeVisible\" getByText('CAOS15 Casa', { exact: true }).first() with timeout 5000ms\n  - "
+      },
+      {
+        "nome": "Compras 50 envios e 100 tentativas de marcação",
+        "ok": true,
+        "detalhes": {
+          "envios": 50,
+          "marcacoes": 100,
+          "linhas": 1
+        }
+      },
+      {
+        "nome": "Limpeza concorrente e desfazer",
+        "ok": true,
+        "detalhes": {
+          "confirmacoes": 40,
+          "desfazer": 20
+        }
+      }
+    ],
+    "erros": [],
+    "rpc": {
+      "gerar_convite": 1,
+      "entrar_com_convite": 1,
+      "adicionar_item": 1,
+      "marcar_item": 14,
+      "limpar_comprados": 2,
+      "restaurar_comprados": 1
+    },
+    "sockets": 6
+  },
+  "modulos": {
+    "url": "https://nossaalcateia-app.netlify.app",
+    "browser": "159.0.8154.58",
+    "mcp": "LP → /entrar, HTTPS, index-yb-e3we2.js",
+    "casos": [
+      {
+        "nome": "Agenda",
+        "ok": true,
+        "detalhes": {
+          "persistidos": 1
+        }
+      },
+      {
+        "nome": "Finanças",
+        "ok": true,
+        "detalhes": {
+          "resumo": [
+            "R$ 0,00",
+            "R$ 0,25",
+            "-R$ 0,25"
+          ]
+        }
+      },
+      {
+        "nome": "Privacidade",
+        "ok": true,
+        "detalhes": {
+          "membros": 2,
+          "familia": "CAOS15 Casa",
+          "itens": 2
+        }
+      },
+      {
+        "nome": "Navegação rápida",
+        "ok": true,
+        "detalhes": {
+          "navegacoes": 30,
+          "voltas": 10,
+          "avancos": 10
+        }
+      }
+    ],
+    "erros": [],
+    "rpc": {
+      "criar_lembrete": 1,
+      "concluir_ocorrencia": 1,
+      "reabrir_ocorrencia": 1,
+      "criar_transacao": 1,
+      "marcar_transacao": 1,
+      "exportar_dados": 1
+    },
+    "sockets": 5
+  },
+  "interrupcao": {
+    "url": "https://nossaalcateia-app.netlify.app",
+    "browser": "159.0.8154.58",
+    "mcp": "LP → /entrar, HTTPS, index-yb-e3we2.js",
+    "casos": [
+      {
+        "nome": "Bordas e multitoque emulado",
+        "ok": false,
+        "erro": "expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('checkbox', { name: 'CAOS15 Feijão', exact: true })\nExpected: \"true\"\nReceived: \"false\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('checkbox', { name: 'CAOS15 Feijão',"
+      },
+      {
+        "nome": "Resposta perdida e reconexão",
+        "ok": true,
+        "detalhes": {
+          "status": 200,
+          "alertas": [
+            "Não foi possível conectar. Confira sua conexão e tente novamente."
+          ],
+          "antes": 1,
+          "reenvio": true,
+          "depois": 1
+        }
+      }
+    ],
+    "erros": [],
+    "rpc": {
+      "marcar_item": 2,
+      "adicionar_item": 2
+    },
+    "sockets": 3
+  },
+  "retesteToques": {
+    "url": "https://nossaalcateia-app.netlify.app",
+    "browser": "159.0.8154.58",
+    "mcp": "LP → /entrar, HTTPS, index-yb-e3we2.js",
+    "casos": [
+      {
+        "nome": "Bordas e multitoque emulado",
+        "ok": true,
+        "detalhes": {
+          "medidas": [
+            {
+              "width": 320,
+              "height": 740,
+              "overflow": 0
+            },
+            {
+              "width": 390,
+              "height": 844,
+              "overflow": 0
+            },
+            {
+              "width": 844,
+              "height": 390,
+              "overflow": 0
+            },
+            {
+              "width": 768,
+              "height": 844,
+              "overflow": 0
+            }
+          ],
+          "taps": 2,
+          "cdp": "touchStart/Move/End com dois ponteiros"
+        }
+      }
+    ],
+    "erros": [],
+    "rpc": {
+      "marcar_item": 2
+    },
+    "sockets": 2
+  }
+}
