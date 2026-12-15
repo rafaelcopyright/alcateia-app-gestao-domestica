@@ -7,7 +7,7 @@ canonical_source: TASK-PLAN.md
 status: in_progress
 owner_role: planner
 created_at: 2026-12-08 America/Sao_Paulo
-updated_at: 2026-12-09 America/Sao_Paulo
+updated_at: 2026-12-15 America/Sao_Paulo
 
 ## Feature Layer
 
@@ -149,8 +149,8 @@ wiki_do_not_store: segredos, sessões, dados pessoais reais, conteúdo de .env
 | T21B | M6 | Exclusão e purga protegidas | P0 | done | T21A |
 | T21C | M6 | Interface de privacidade e exclusão | P0 | done | T21B |
 | T22 | M6 | Operação e piloto | P0 | in_progress | T20,T21,T06E |
-| T23 | M7 | QA funcional e regressão | P0 | draft | T22 |
-| T24 | M7 | CAOS e triagem QA | P0 | blocked | T23 (rodada dirigida antecipada concluída) |
+| T23 | M7 | QA funcional e regressão | P0 | in_progress | T22 (G2 aprovado no escopo executável) |
+| T24 | M7 | CAOS e triagem QA | P0 | in_progress | T23 (liberação expressa do QA) |
 | T25 | M7 | Regressão final e entrega | P0 | draft | T24 |
 
 ## Task Blocks
@@ -957,20 +957,20 @@ task_id: T23
 title: QA funcional e regressão
 module: M7
 priority: P0
-status: draft
-owner_role: planner
+status: in_progress
+owner_role: qa
 dependencies: T22
-blocked_by: revisão pré-código; dependências do módulo ainda não concluídas
-RESUME_FROM: concluir G0 e dependências antes de iniciar
+blocked_by: dispositivos físicos, e-mail real, calendário externo e validações operacionais de T22 para fechamento global
+RESUME_FROM: G2 aprovado pelo QA em 14/12 para o escopo executável após retestes de QA-04 a QA-07. Retomar pendências externas e regressão de eventuais achados do CAOS.
 scope_in: docs/qa/
 scope_out: outras features fora desta micro-etapa
 forbidden_areas: projetos Supabase não escolhidos, dados reais, segredos no repositório
 acceptance_criteria: Todos AC aplicáveis testados, evidência real, zero tasks abertas, dispositivos não disponíveis explicitamente bloqueados
 verification_strategy: MCP chrome-devtools + integração + regressão
-commands_run: []
-test_artifacts: []
-review_artifacts: []
-code_artifacts: []
+commands_run: MCP chrome-devtools, Playwright com Chrome, Edge e WebKit, axe, testes de integração, npm run lint, npm test e npm run build
+test_artifacts: docs/qa/producao-2026-12-14.md, docs/qa/integracao-producao-2026-12-14.md, docs/qa/webkit-2026-12-15.json
+review_artifacts: docs/qa/tasks.md
+code_artifacts: f8ba2d7, 7d9ee3d, efc7a1a, 2b624c2, 9629c49
 agent_sequence: qa → implementer → qa → docs_sync
 agent_contracts: contratos compartilhados acima e docs/qualidade.md
 required_approvals: G0 e G1; QA do fluxo quando aplicável
@@ -988,11 +988,11 @@ task_id: T24
 title: CAOS e triagem QA
 module: M7
 priority: P0
-status: blocked
-owner_role: planner
+status: in_progress
+owner_role: caos
 dependencies: T23
-blocked_by: aprovação global depende de T23 e compatibilidade física; não bloqueia a rodada dirigida antecipada autorizada
-RESUME_FROM: rodada dirigida e triagem concluídas sem novo defeito confirmado; completar T23 e cobertura CAOS restante antes da aprovação global
+blocked_by: compatibilidade física ainda pendente para aprovação global
+RESUME_FROM: executar CAOS na publicação 2b624c2 após liberação expressa do QA. Encaminhar resultados ao QA para triagem e regressão.
 user_override: em 11/12/2026, usuário solicitou explicitamente "Executa o Caos" após informação de QA parcial; autorização específica para antecipar esta rodada, preservando triagem e regressão
 scope_in: docs/qa/
 scope_out: outras features fora desta micro-etapa

@@ -1,0 +1,24 @@
+{
+  "engine": "27.2",
+  "system": "Windows",
+  "errors": [],
+  "routes": [
+    [
+      "/compras",
+      true
+    ],
+    [
+      "/agenda",
+      true
+    ],
+    [
+      "/financas",
+      true
+    ],
+    [
+      "/alcateia",
+      true
+    ]
+  ],
+  "logout": true
+}
