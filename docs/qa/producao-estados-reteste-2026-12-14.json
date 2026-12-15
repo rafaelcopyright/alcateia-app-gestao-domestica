@@ -1,0 +1,34 @@
+{
+  "browser": "159.0.8154.58",
+  "loading": {
+    "html": "<main class=\"simple-state\"><p role=\"status\">Carregando…</p></main>",
+    "axe": []
+  },
+  "bundle": "https://nossaalcateia-app.netlify.app/assets/index-yb-e3we2.js",
+  "erro": {
+    "html": "<main class=\"simple-state\"><p role=\"alert\">Não foi possível concluir. Tente novamente em alguns instantes.</p><button class=\"button secondary\">Tentar novamente</button></main>",
+    "axe": []
+  },
+  "landing": [
+    {
+      "width": 320,
+      "linhasIntersecao": []
+    },
+    {
+      "width": 375,
+      "linhasIntersecao": []
+    },
+    {
+      "width": 390,
+      "linhasIntersecao": []
+    },
+    {
+      "width": 768,
+      "linhasIntersecao": []
+    },
+    {
+      "width": 1440,
+      "linhasIntersecao": []
+    }
+  ]
+}

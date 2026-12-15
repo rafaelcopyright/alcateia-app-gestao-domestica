@@ -1,0 +1,829 @@
+{
+  "versao": "09787b0",
+  "browser": "159.0.8154.58",
+  "axe": "4.11.0",
+  "url": "https://nossaalcateia-app.netlify.app",
+  "erros": [],
+  "rotas": [
+    {
+      "nome": "landing",
+      "url": "https://nossaalcateia.netlify.app/",
+      "dimensoes": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "alvosPequenos": []
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "alvosPequenos": []
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "alvosPequenos": []
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "alvosPequenos": []
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "alvosPequenos": []
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "count": 1
+          },
+          {
+            "id": "frame-tested",
+            "count": 1
+          }
+        ]
+      },
+      "zoomCss200": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    },
+    {
+      "nome": "login",
+      "url": "https://nossaalcateia-app.netlify.app/entrar",
+      "dimensoes": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 272,
+              "h": 43
+            },
+            {
+              "label": "Esqueci minha senha",
+              "w": 129,
+              "h": 32
+            },
+            {
+              "label": "Comece aqui",
+              "w": 85,
+              "h": 20
+            },
+            {
+              "label": "Privacidade e dados",
+              "w": 120,
+              "h": 18
+            }
+          ]
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 327,
+              "h": 43
+            },
+            {
+              "label": "Esqueci minha senha",
+              "w": 129,
+              "h": 32
+            },
+            {
+              "label": "Comece aqui",
+              "w": 85,
+              "h": 20
+            },
+            {
+              "label": "Privacidade e dados",
+              "w": 120,
+              "h": 18
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 342,
+              "h": 43
+            },
+            {
+              "label": "Esqueci minha senha",
+              "w": 129,
+              "h": 32
+            },
+            {
+              "label": "Comece aqui",
+              "w": 85,
+              "h": 20
+            },
+            {
+              "label": "Privacidade e dados",
+              "w": 120,
+              "h": 18
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 720,
+              "h": 43
+            },
+            {
+              "label": "Esqueci minha senha",
+              "w": 129,
+              "h": 32
+            },
+            {
+              "label": "Comece aqui",
+              "w": 85,
+              "h": 20
+            },
+            {
+              "label": "Privacidade e dados",
+              "w": 120,
+              "h": 18
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 592,
+              "h": 43
+            },
+            {
+              "label": "Esqueci minha senha",
+              "w": 129,
+              "h": 32
+            },
+            {
+              "label": "Comece aqui",
+              "w": 85,
+              "h": 20
+            },
+            {
+              "label": "Privacidade e dados",
+              "w": 120,
+              "h": 18
+            }
+          ]
+        }
+      ],
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "nodes": [
+              {
+                "target": [
+                  ".brand-story > p:nth-child(3)"
+                ],
+                "html": "<p>Compras, compromissos e finanças.<br>Um lugar para cuidar do que é de vocês.</p>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.44 (foreground color: #63716a, background color: #edf0e7, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".brand-foot"
+                ],
+                "html": "<p class=\"brand-foot\">Uma casa. Um time.</p>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.44 (foreground color: #63716a, background color: #edf0e7, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "frame-tested",
+            "count": 1
+          }
+        ]
+      },
+      "zoomCss200": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    },
+    {
+      "nome": "compras",
+      "url": "https://nossaalcateia-app.netlify.app/compras",
+      "dimensoes": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 203,
+              "h": 36
+            }
+          ]
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "frame-tested",
+            "count": 1
+          },
+          {
+            "id": "heading-order",
+            "count": 1
+          }
+        ]
+      },
+      "zoomCss200": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    },
+    {
+      "nome": "agenda",
+      "url": "https://nossaalcateia-app.netlify.app/agenda",
+      "dimensoes": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 203,
+              "h": 36
+            }
+          ]
+        }
+      ],
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "nodes": [
+              {
+                "target": [
+                  ".agenda-tabs > button:nth-child(2)"
+                ],
+                "html": "<button aria-pressed=\"false\">Histórico</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.41 (foreground color: #63716a, background color: #eaf0e5, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".agenda-tabs > button:nth-child(3)"
+                ],
+                "html": "<button aria-pressed=\"false\">Lembretes</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.41 (foreground color: #63716a, background color: #eaf0e5, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "frame-tested",
+            "count": 1
+          }
+        ]
+      },
+      "zoomCss200": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    },
+    {
+      "nome": "financas",
+      "url": "https://nossaalcateia-app.netlify.app/financas",
+      "dimensoes": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 203,
+              "h": 36
+            }
+          ]
+        }
+      ],
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "nodes": [
+              {
+                "target": [
+                  ".agenda-tabs > button:nth-child(2)"
+                ],
+                "html": "<button aria-pressed=\"false\">Pendentes</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.41 (foreground color: #63716a, background color: #eaf0e5, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "target": [
+                  ".agenda-tabs > button:nth-child(3)"
+                ],
+                "html": "<button aria-pressed=\"false\">Pagos</button>",
+                "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.41 (foreground color: #63716a, background color: #eaf0e5, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "frame-tested",
+            "count": 1
+          }
+        ]
+      },
+      "zoomCss200": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    },
+    {
+      "nome": "alcateia",
+      "url": "https://nossaalcateia-app.netlify.app/alcateia",
+      "dimensoes": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 112,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 203,
+              "h": 36
+            }
+          ]
+        }
+      ],
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "frame-tested",
+            "count": 1
+          }
+        ]
+      },
+      "zoomCss200": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    },
+    {
+      "nome": "privacidade",
+      "url": "https://nossaalcateia-app.netlify.app/privacidade",
+      "dimensoes": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 128,
+              "h": 43
+            },
+            {
+              "label": "Gerenciar meus dados",
+              "w": 134,
+              "h": 18
+            },
+            {
+              "label": "Nossa Alcateia",
+              "w": 103,
+              "h": 21
+            }
+          ]
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 128,
+              "h": 43
+            },
+            {
+              "label": "Gerenciar meus dados",
+              "w": 134,
+              "h": 18
+            },
+            {
+              "label": "Nossa Alcateia",
+              "w": 103,
+              "h": 21
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 128,
+              "h": 43
+            },
+            {
+              "label": "Gerenciar meus dados",
+              "w": 134,
+              "h": 18
+            },
+            {
+              "label": "Nossa Alcateia",
+              "w": 103,
+              "h": 21
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 128,
+              "h": 43
+            },
+            {
+              "label": "Gerenciar meus dados",
+              "w": 134,
+              "h": 18
+            },
+            {
+              "label": "Nossa Alcateia",
+              "w": 103,
+              "h": 21
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "alvosPequenos": [
+            {
+              "label": "alcateia.",
+              "w": 128,
+              "h": 43
+            },
+            {
+              "label": "Gerenciar meus dados",
+              "w": 134,
+              "h": 18
+            },
+            {
+              "label": "Nossa Alcateia",
+              "w": 103,
+              "h": 21
+            }
+          ]
+        }
+      ],
+      "axe": {
+        "violations": [
+          {
+            "id": "aria-allowed-role",
+            "impact": "minor",
+            "description": "Ensure role attribute has an appropriate value for the element",
+            "nodes": [
+              {
+                "target": [
+                  ":root"
+                ],
+                "html": "<main class=\"simple-state\" role=\"status\">Carregando…</main>",
+                "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+              }
+            ]
+          },
+          {
+            "id": "landmark-one-main",
+            "impact": "moderate",
+            "description": "Ensure the document has a main landmark",
+            "nodes": [
+              {
+                "target": [
+                  "html"
+                ],
+                "html": "<html lang=\"pt-BR\">",
+                "summary": "Fix all of the following:\n  Document does not have a main landmark"
+              }
+            ]
+          },
+          {
+            "id": "page-has-heading-one",
+            "impact": "moderate",
+            "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+            "nodes": [
+              {
+                "target": [
+                  "html"
+                ],
+                "html": "<html lang=\"pt-BR\">",
+                "summary": "Fix all of the following:\n  Page must have a level-one heading"
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "aria-allowed-role",
+            "count": 1
+          },
+          {
+            "id": "frame-tested",
+            "count": 1
+          }
+        ]
+      },
+      "zoomCss200": {
+        "width": 1440,
+        "scroll": 1440
+      }
+    }
+  ],
+  "metricas": {
+    "login": {
+      "lcp": 668,
+      "cls": 0.09388034979423868,
+      "navigation": [
+        {
+          "ttfb": 7.299999982118607,
+          "dom": 207.7000000178814,
+          "load": 274.10000002384186
+        }
+      ]
+    }
+  },
+  "pwa": {
+    "secure": true,
+    "controlled": true,
+    "manifest": {
+      "name": "Alcateia — Gestão Doméstica",
+      "short_name": "Alcateia",
+      "description": "Compras, agenda e finanças para cuidar da casa juntos.",
+      "start_url": "/compras",
+      "display": "standalone",
+      "background_color": "#f7f8f5",
+      "theme_color": "#285b48",
+      "lang": "pt-BR",
+      "scope": "/",
+      "id": "/",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any maskable"
+        },
+        {
+          "src": "/icons/icon-512.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "any maskable"
+        }
+      ]
+    },
+    "cache": [
+      {
+        "nome": "alcateia-precache-v2-v1",
+        "urls": [
+          "https://nossaalcateia-app.netlify.app/favicon.svg?__WB_REVISION__=a685e8a4b64565b892b52700b3f81b4e",
+          "https://nossaalcateia-app.netlify.app/manifest.webmanifest?__WB_REVISION__=bcaa79b1e737fcd7f3ec52beafdbe239",
+          "https://nossaalcateia-app.netlify.app/icons/icon-192.png?__WB_REVISION__=ea84cfe19a0d9562eda184b5772349b0",
+          "https://nossaalcateia-app.netlify.app/icons/icon-512.png?__WB_REVISION__=1b720106cd4d30e6eb98bb7cc1efbd72",
+          "https://nossaalcateia-app.netlify.app/assets/AgendaPage-Ihnt6HRT.js",
+          "https://nossaalcateia-app.netlify.app/assets/AlcateiaPage-Dl_-_VhU.js",
+          "https://nossaalcateia-app.netlify.app/assets/AppShell-4hiiB4bL.js",
+          "https://nossaalcateia-app.netlify.app/assets/arrow-right-B8nSZep7.js",
+          "https://nossaalcateia-app.netlify.app/assets/auth-service-8QZAGJiQ.js",
+          "https://nossaalcateia-app.netlify.app/assets/AuthPage-DJ3w4aJ0.js",
+          "https://nossaalcateia-app.netlify.app/assets/check-DLgPPi8P.js",
+          "https://nossaalcateia-app.netlify.app/assets/ComprasPage-CnyPO8hY.js",
+          "https://nossaalcateia-app.netlify.app/assets/Confirmacao-BV17w-DK.js",
+          "https://nossaalcateia-app.netlify.app/assets/ConviteCard-Bt_TReFV.js",
+          "https://nossaalcateia-app.netlify.app/assets/EstadoPagina-y9guQFuo.js",
+          "https://nossaalcateia-app.netlify.app/assets/ExportarDados-B22KBl5M.js",
+          "https://nossaalcateia-app.netlify.app/assets/FinancasPage-Bm5Vxa8w.js",
+          "https://nossaalcateia-app.netlify.app/assets/house-D2VDqswY.js",
+          "https://nossaalcateia-app.netlify.app/assets/index-BYh0oV6x.js",
+          "https://nossaalcateia-app.netlify.app/assets/index-CuG74jxo.css",
+          "https://nossaalcateia-app.netlify.app/assets/OnboardingPage-CdVef0aN.js",
+          "https://nossaalcateia-app.netlify.app/assets/pencil-C7bc64z7.js",
+          "https://nossaalcateia-app.netlify.app/assets/plus-N8w1dQl_.js",
+          "https://nossaalcateia-app.netlify.app/assets/PrivacidadePage-DldhcwjJ.js",
+          "https://nossaalcateia-app.netlify.app/assets/react-DQoMacgq.js",
+          "https://nossaalcateia-app.netlify.app/assets/rolldown-runtime-Dl_DZoUm.js",
+          "https://nossaalcateia-app.netlify.app/assets/supabase-XNA_-84n.js",
+          "https://nossaalcateia-app.netlify.app/offline.html?__WB_REVISION__=0b2ce7e704f2ea7825e31f4e2ac6b809"
+        ]
+      }
+    ],
+    "installability": {
+      "installabilityErrors": [
+        {
+          "errorId": "in-incognito",
+          "errorArguments": []
+        }
+      ]
+    }
+  }
+}

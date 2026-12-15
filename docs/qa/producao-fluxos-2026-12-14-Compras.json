@@ -1,0 +1,104 @@
+{
+  "versao": "7d9ee3d",
+  "browser": "159.0.8154.58",
+  "url": "https://nossaalcateia-app.netlify.app",
+  "casos": [
+    {
+      "nome": "Login inválido e sessão válida",
+      "status": "aprovado",
+      "detalhes": {
+        "mensagem": "E-mail ou senha incorretos.",
+        "sessaoRestaurada": true
+      }
+    },
+    {
+      "nome": "Compras entrada, edição, modo, limpar e desfazer",
+      "status": "aprovado",
+      "detalhes": {
+        "focoPreservado": true,
+        "quantidadeFracionaria": true,
+        "limpezaDesfeita": true
+      }
+    }
+  ],
+  "erros": [],
+  "rpc": [
+    {
+      "path": "/rest/v1/rpc/adicionar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/editar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/limpar_comprados",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/restaurar_comprados",
+      "status": 200
+    }
+  ],
+  "dialogs": [
+    {
+      "nome": "Editar item",
+      "axe": [],
+      "focos": [
+        {
+          "dentro": true,
+          "rotulo": "Salvar item"
+        },
+        {
+          "dentro": false,
+          "rotulo": "\n    Pular para o conteúdoalcateia.CCasa"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "HortifrutiAçougueLimpezaMerceariaOutros"
+        },
+        {
+          "dentro": true,
+          "rotulo": "Excluir este item"
+        },
+        {
+          "dentro": true,
+          "rotulo": "Cancelar"
+        },
+        {
+          "dentro": true,
+          "rotulo": "Salvar item"
+        },
+        {
+          "dentro": false,
+          "rotulo": "\n    Pular para o conteúdoalcateia.CCasa"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "HortifrutiAçougueLimpezaMerceariaOutros"
+        }
+      ]
+    }
+  ],
+  "bundle_confirmado_mcp": "index-BoBdwESs.js"
+}

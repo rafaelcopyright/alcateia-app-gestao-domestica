@@ -1,0 +1,314 @@
+{
+  "versao": "09787b0",
+  "browser": "159.0.8154.58",
+  "url": "https://nossaalcateia-app.netlify.app",
+  "casos": [
+    {
+      "nome": "Login inválido e sessão válida",
+      "status": "aprovado",
+      "detalhes": {
+        "mensagem": "E-mail ou senha incorretos.",
+        "sessaoRestaurada": true
+      }
+    },
+    {
+      "nome": "Compras entrada, edição, modo, limpar e desfazer",
+      "status": "investigar",
+      "erro": "locator.fill: Error: strict mode violation: getByLabel('Quantidade') resolved to 2 elements:\n    1) <input value=\"\" maxlength=\"8\" inputmode=\"decimal\" placeholder=\"Ex.: 2 ou 0,5\"/> aka getByRole('form', { name: 'Adicionar item à lista' }).getByPlaceholder('Ex.: 2 ou')\n    2) <input value=\"\" maxlength=\"8\" inputmode=\"decimal\" placeholder=\"Ex.: 2 ou 0,5\"/> aka getByRole('textbox', { name: 'Quantidade opcional' })\n\nCall log:\n\u001b[2m  - waiting for getByLabel('Quantidade')\u001b[22m\n"
+    },
+    {
+      "nome": "Agenda criação, ICS, concluir/desfazer e edição",
+      "status": "aprovado",
+      "detalhes": {
+        "ics": {
+          "titulo": "QA14 Revisar filtro",
+          "diaInteiro": true,
+          "data": "2026-12-14"
+        },
+        "conclusaoDesfeita": true,
+        "editado": true
+      }
+    },
+    {
+      "nome": "Finanças centavos, filtros, orçamento e validação",
+      "status": "investigar",
+      "erro": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Tipo', { exact: true })\u001b[22m\n"
+    },
+    {
+      "nome": "Admin configuração, último admin, convite e exportação",
+      "status": "aprovado",
+      "detalhes": {
+        "ultimoAdminProtegido": true,
+        "conviteRevogado": true,
+        "exportacaoChaves": [
+          "conta",
+          "formato",
+          "membros",
+          "alcateia",
+          "lembretes",
+          "transacoes",
+          "exportado_em",
+          "itens_compra",
+          "listas_compras",
+          "versoes_lembrete",
+          "orcamentos_mensais",
+          "conclusoes_lembrete"
+        ]
+      }
+    },
+    {
+      "nome": "Privacidade e bloqueio da exclusão do último admin",
+      "status": "aprovado",
+      "detalhes": {
+        "axe": [],
+        "exclusaoBloqueada": true
+      }
+    },
+    {
+      "nome": "PWA offline, reconexão, cache e logout entre abas",
+      "status": "aprovado",
+      "detalhes": {
+        "offlineFallbackSemDados": true,
+        "semReenvio": true,
+        "cacheUrls": [
+          "https://nossaalcateia-app.netlify.app/favicon.svg?__WB_REVISION__=a685e8a4b64565b892b52700b3f81b4e",
+          "https://nossaalcateia-app.netlify.app/manifest.webmanifest?__WB_REVISION__=bcaa79b1e737fcd7f3ec52beafdbe239",
+          "https://nossaalcateia-app.netlify.app/icons/icon-192.png?__WB_REVISION__=ea84cfe19a0d9562eda184b5772349b0",
+          "https://nossaalcateia-app.netlify.app/icons/icon-512.png?__WB_REVISION__=1b720106cd4d30e6eb98bb7cc1efbd72",
+          "https://nossaalcateia-app.netlify.app/assets/AgendaPage-Ihnt6HRT.js",
+          "https://nossaalcateia-app.netlify.app/assets/AlcateiaPage-Dl_-_VhU.js",
+          "https://nossaalcateia-app.netlify.app/assets/AppShell-4hiiB4bL.js",
+          "https://nossaalcateia-app.netlify.app/assets/arrow-right-B8nSZep7.js",
+          "https://nossaalcateia-app.netlify.app/assets/auth-service-8QZAGJiQ.js",
+          "https://nossaalcateia-app.netlify.app/assets/AuthPage-DJ3w4aJ0.js",
+          "https://nossaalcateia-app.netlify.app/assets/check-DLgPPi8P.js",
+          "https://nossaalcateia-app.netlify.app/assets/ComprasPage-CnyPO8hY.js",
+          "https://nossaalcateia-app.netlify.app/assets/Confirmacao-BV17w-DK.js",
+          "https://nossaalcateia-app.netlify.app/assets/ConviteCard-Bt_TReFV.js",
+          "https://nossaalcateia-app.netlify.app/assets/EstadoPagina-y9guQFuo.js",
+          "https://nossaalcateia-app.netlify.app/assets/ExportarDados-B22KBl5M.js",
+          "https://nossaalcateia-app.netlify.app/assets/FinancasPage-Bm5Vxa8w.js",
+          "https://nossaalcateia-app.netlify.app/assets/house-D2VDqswY.js",
+          "https://nossaalcateia-app.netlify.app/assets/index-BYh0oV6x.js",
+          "https://nossaalcateia-app.netlify.app/assets/index-CuG74jxo.css",
+          "https://nossaalcateia-app.netlify.app/assets/OnboardingPage-CdVef0aN.js",
+          "https://nossaalcateia-app.netlify.app/assets/pencil-C7bc64z7.js",
+          "https://nossaalcateia-app.netlify.app/assets/plus-N8w1dQl_.js",
+          "https://nossaalcateia-app.netlify.app/assets/PrivacidadePage-DldhcwjJ.js",
+          "https://nossaalcateia-app.netlify.app/assets/react-DQoMacgq.js",
+          "https://nossaalcateia-app.netlify.app/assets/rolldown-runtime-Dl_DZoUm.js",
+          "https://nossaalcateia-app.netlify.app/assets/supabase-XNA_-84n.js",
+          "https://nossaalcateia-app.netlify.app/offline.html?__WB_REVISION__=0b2ce7e704f2ea7825e31f4e2ac6b809"
+        ],
+        "logoutAbas": true
+      }
+    }
+  ],
+  "erros": [],
+  "rpc": [
+    {
+      "path": "/rest/v1/rpc/adicionar_item",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/criar_lembrete",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/concluir_ocorrencia",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/reabrir_ocorrencia",
+      "status": 204
+    },
+    {
+      "path": "/rest/v1/rpc/editar_lembrete",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/configurar_alcateia",
+      "status": 204
+    },
+    {
+      "path": "/rest/v1/rpc/alterar_papel",
+      "status": 400
+    },
+    {
+      "path": "/rest/v1/rpc/gerar_convite",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/revogar_convite",
+      "status": 204
+    },
+    {
+      "path": "/rest/v1/rpc/exportar_dados",
+      "status": 200
+    }
+  ],
+  "dialogs": [
+    {
+      "nome": "Editar item",
+      "axe": [],
+      "focos": [
+        {
+          "dentro": true,
+          "rotulo": "Salvar item"
+        },
+        {
+          "dentro": false,
+          "rotulo": "\n    Pular para o conteúdoalcateia.CCasa"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "HortifrutiAçougueLimpezaMerceariaOutros"
+        },
+        {
+          "dentro": true,
+          "rotulo": "Excluir este item"
+        },
+        {
+          "dentro": true,
+          "rotulo": "Cancelar"
+        },
+        {
+          "dentro": true,
+          "rotulo": "Salvar item"
+        },
+        {
+          "dentro": false,
+          "rotulo": "\n    Pular para o conteúdoalcateia.CCasa"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "HortifrutiAçougueLimpezaMerceariaOutros"
+        }
+      ]
+    },
+    {
+      "nome": "Novo lembrete",
+      "axe": [],
+      "focos": [
+        {
+          "dentro": true,
+          "rotulo": "Salvar lembrete"
+        },
+        {
+          "dentro": false,
+          "rotulo": "\n    Pular para o conteúdoalcateia.CCasa"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "Não repetirToda semanaTodo mês"
+        },
+        {
+          "dentro": true,
+          "rotulo": "TodosConvidado QA"
+        }
+      ]
+    },
+    {
+      "nome": "Novo lançamento",
+      "axe": [],
+      "focos": [
+        {
+          "dentro": true,
+          "rotulo": "Salvar lançamento"
+        },
+        {
+          "dentro": false,
+          "rotulo": "\n    Pular para o conteúdoalcateia.CCasa"
+        },
+        {
+          "dentro": true,
+          "rotulo": "DespesaReceita"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "MoradiaMercadoContasLazerSaúdeTransporte"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "PendentePago"
+        },
+        {
+          "dentro": true,
+          "rotulo": "Cancelar"
+        }
+      ]
+    }
+  ]
+}

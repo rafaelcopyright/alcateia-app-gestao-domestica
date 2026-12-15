@@ -1,0 +1,8 @@
+{
+  "url": "https://nossaalcateia-app.netlify.app/entrar",
+  "browser": "159.0.8154.58",
+  "bundleAnterior": "https://nossaalcateia-app.netlify.app/assets/index-BoBdwESs.js",
+  "formularioProtegido": true,
+  "duasAbasBloqueadas": true,
+  "erro": "page.evaluate: Execution context was destroyed, most likely because of a navigation"
+}

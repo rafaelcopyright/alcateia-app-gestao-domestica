@@ -1,0 +1,107 @@
+{
+  "versao": "09787b0",
+  "browser": "159.0.8154.58",
+  "url": "https://nossaalcateia-app.netlify.app",
+  "casos": [
+    {
+      "nome": "Login inválido e sessão válida",
+      "status": "aprovado",
+      "detalhes": {
+        "mensagem": "E-mail ou senha incorretos.",
+        "sessaoRestaurada": true
+      }
+    },
+    {
+      "nome": "Finanças centavos, filtros, orçamento e validação",
+      "status": "aprovado",
+      "detalhes": {
+        "resumo": [
+          "1,00",
+          "0,30",
+          "0,70"
+        ],
+        "excedido": "0,05",
+        "precisaoExtraRejeitada": true
+      }
+    }
+  ],
+  "erros": [],
+  "rpc": [
+    {
+      "path": "/rest/v1/rpc/criar_transacao",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/criar_transacao",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/criar_transacao",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/definir_orcamento",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/marcar_transacao",
+      "status": 200
+    }
+  ],
+  "dialogs": [
+    {
+      "nome": "Novo lançamento",
+      "axe": [],
+      "focos": [
+        {
+          "dentro": true,
+          "rotulo": "Salvar lançamento"
+        },
+        {
+          "dentro": false,
+          "rotulo": "\n    Pular para o conteúdoalcateia.CCasa"
+        },
+        {
+          "dentro": true,
+          "rotulo": "DespesaReceita"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "MoradiaMercadoContasLazerSaúdeTransporte"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "INPUT"
+        },
+        {
+          "dentro": true,
+          "rotulo": "PendentePago"
+        },
+        {
+          "dentro": true,
+          "rotulo": "Cancelar"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://nossaalcateia-app.netlify.app/entrar",
+  "browser": "159.0.8154.58",
+  "bundle": "https://nossaalcateia-app.netlify.app/assets/index-BoBdwESs.js",
+  "paginas": 1,
+  "clientes": [
+    {
+      "url": "https://nossaalcateia-app.netlify.app/entrar",
+      "frameType": "top-level",
+      "type": "window"
+    },
+    {
+      "url": "about:srcdoc",
+      "frameType": "nested",
+      "type": "window"
+    }
+  ],
+  "respostaComBadge": "outras_abas",
+  "clientesSemIframe": [
+    {
+      "url": "https://nossaalcateia-app.netlify.app/entrar",
+      "frameType": "top-level",
+      "type": "window"
+    }
+  ],
+  "respostaSemBadge": "atualizando"
+}

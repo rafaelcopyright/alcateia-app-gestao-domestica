@@ -1,0 +1,17 @@
+{
+  "ferramenta": "MCP chrome-devtools performance_start_trace",
+  "url": "https://nossaalcateia-app.netlify.app/compras",
+  "bundle": "index-yb-e3we2.js",
+  "browser": "Chrome 159 Windows",
+  "viewport": "320x844 DPR1 mobile touch",
+  "cpu": "1x",
+  "rede": "sem throttling",
+  "reload": true,
+  "ignoreHttpCache": true,
+  "serviceWorkerAtivo": true,
+  "LCP_ms": 636,
+  "TTFB_ms": 12,
+  "CLS": 0.08,
+  "duracaoTraceAproximadaSegundos": 5.16,
+  "limites": "Resumo do resultado real do tool, sem trace bruto. Assets podem vir do SW; não é cold start absoluto nem INP de campo. CrUX indisponível."
+}

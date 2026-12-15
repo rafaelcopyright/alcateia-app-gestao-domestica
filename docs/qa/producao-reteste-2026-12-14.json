@@ -1,0 +1,757 @@
+{
+  "browser": "159.0.8154.58",
+  "url": "https://nossaalcateia-app.netlify.app",
+  "rotas": [
+    {
+      "nome": "login",
+      "axe": [],
+      "widths": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "links": []
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "links": []
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "links": []
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "links": []
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "links": []
+        }
+      ]
+    },
+    {
+      "nome": "compras",
+      "axe": [],
+      "widths": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 65.78125,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 65.78125,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 65.78125,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 65.78125,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "agenda",
+      "axe": [],
+      "widths": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "financas",
+      "axe": [],
+      "widths": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64.125,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64.125,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64.125,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64.125,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "alcateia",
+      "axe": [],
+      "widths": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 64,
+              "height": 58
+            }
+          ]
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "links": [
+            {
+              "label": "Compras",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            },
+            {
+              "label": "Agenda",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            },
+            {
+              "label": "Finanças",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            },
+            {
+              "label": "Alcateia",
+              "reachable": true,
+              "width": 203,
+              "height": 48.796875
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "privacidade",
+      "axe": [],
+      "widths": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "links": []
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "links": []
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "links": []
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "links": []
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "links": []
+        }
+      ]
+    },
+    {
+      "nome": "landing",
+      "axe": [],
+      "widths": [
+        {
+          "width": 320,
+          "scroll": 320,
+          "links": []
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "links": []
+        },
+        {
+          "width": 390,
+          "scroll": 390,
+          "links": []
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "links": []
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "links": []
+        }
+      ]
+    }
+  ],
+  "erros": [],
+  "bundle": "https://nossaalcateia-app.netlify.app/assets/index-yb-e3we2.js",
+  "mobile": [
+    "Agenda",
+    "Finanças",
+    "Alcateia",
+    "Compras"
+  ],
+  "dialogAxe": [],
+  "footer": {
+    "texto": "FinançasRegistre entradas e gastos e veja quanto ainda cabe no orçamento do mês.",
+    "box": {
+      "x": 19.203125,
+      "y": 687.03125,
+      "width": 281.59375,
+      "height": 109.296875,
+      "top": 687.03125,
+      "right": 300.796875,
+      "bottom": 796.328125,
+      "left": 19.203125
+    },
+    "badge": {
+      "x": 123,
+      "y": 780,
+      "width": 197,
+      "height": 64,
+      "top": 780,
+      "right": 320,
+      "bottom": 844,
+      "left": 123
+    },
+    "overlap": true
+  },
+  "falha": "locator.evaluate: Error: strict mode violation: locator('main') resolved to 2 elements:\n    1) <main class=\"simple-state\">…</main> aka locator('main').filter({ hasText: 'Conectando sua Alcateia…' })\n    2) <main class=\"simple-state\">…</main> aka getByRole('main')\n\nCall log:\n\u001b[2m  - waiting for locator('main')\u001b[22m\n"
+}

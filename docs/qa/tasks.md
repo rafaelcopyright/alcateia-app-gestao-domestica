@@ -1,7 +1,20 @@
 # Fila QA — Alcateia
 
 owner_role: qa
-status: qa_local_parcial_achados_retestados
+status: qa_producao_aprovado_escopo_executavel
+
+## Parecer final em produção — 14/12/2026
+
+**Libero expressamente a rodada CAOS em produção no app 2b624c2, bundle index-yb-e3we2.js, e landing 9629c49.** Zero tasks de defeito abertas: QA-04/05/06/07 corrigidos, retestados e aprovados, com regressão funcional executada. G2 aprovado para a cobertura executável documentada no [relatório](producao-2026-12-14.md), complementada pela [integração do principal](integracao-producao-2026-12-14.md). Usar somente fixtures sintéticas; novos achados CAOS retornam ao QA. Esta liberação não é aprovação de G4/piloto público nem comprovação de dispositivos físicos, e-mail ou operação jurídica/backup.
+
+| Task | Fix | Reteste e regressão em produção |
+| --- | --- | --- |
+| QA-04 | 7d9ee3d | axe4.11 sem violações em login, compras, agenda, finanças, alcateia, privacidade e landing na versão final; cinco larguras sem overflow. |
+| QA-05 | f8ba2d7 | MCP confirmou links livres e navegação Finanças/Alcateia; Chrome isolado final confirmou quatro toques emulados e hit testing em320/375/390/768/1440. Dialog Nova lista e Cancelar acessíveis; foco restaurado. Landing final sem texto interceptado nas cinco larguras. |
+| QA-06 | efc7a1a | Atraso controlado de chunk público mostrou main com p[role=status]; falha controlada de Storage mostrou main com p[role=alert] e Tentar novamente. Axe sem aria-allowed-role/landmark/contraste nos dois estados. |
+| QA-07 | 2b624c2 | Uma aba real+iframe nested responde atualizando. Meu teste de atualização real protegeu formulário e duas abas e observou navegação; o roteiro perdeu contexto durante o reload. A execução complementar do principal completou a troca BoBdwESs→yb-e3we2, login e ausência do aviso após fechar2ªaba. Sem aprovação fictícia do trecho interrompido do roteiro QA. |
+
+Evidências: producao-reteste-2026-12-14.json; producao-estados-reteste-2026-12-14.json; producao-atualizacao-diagnostico-reteste-2026-12-14.json; producao-atualizacao-reteste-2026-12-14.json; integração complementar. O overlap geométrico de16px na seção da landing não interceptava linhas de texto; a margem extra de9629c49 é melhoria preventiva, sem nova task de defeito.
 
 Revisão pré-código aprovada. Rodada funcional local curta executada em 11/12/2026 com MCP chrome-devtools, Chrome 158/Windows e backend real sintético. Relatório: [rodada local](rodada-local-2026-12-11.md). QA-01/QA-02 corrigidos e retestados no build 277180f. QA-03 retestado no build 32c06cd por Chrome isolado, com fallback autorizado: [reteste HTTP](reteste-http-rede-local-2026-12-11.md). Zero defeitos abertos nestas amostras; requisito MCP não satisfeito na rodada HTTP, cobertura global e dependências externas pendentes. CAOS não liberado.
 
@@ -24,6 +37,10 @@ Ambiente comum: Chrome 159.0.8154.58 headless/Windows, Playwright isolado, IP HT
 
 | ID | Severidade | Título | Estado | Responsável pela correção |
 | --- | --- | --- | --- | --- |
+| QA-07 | P1 | Atualização PWA conta iframe Netlify como segunda aba e bloqueia ativação | resolvido_retestado | desenvolvimento |
+| QA-05 | P1 | Badge Netlify intercepta navegação mobile para Finanças e Alcateia | resolvido_retestado | desenvolvimento/operação |
+| QA-04 | P2 | Contraste insuficiente em login e filtros de agenda/finanças | resolvido_retestado | desenvolvimento |
+| QA-06 | P2 | Estados de carregamento/erro substituem landmark main por role incompatível | resolvido_retestado | desenvolvimento |
 | QA-03 | P1 | Criação de Alcateia falha no IP HTTP sem crypto.randomUUID | resolvido_retestado_fallback | desenvolvimento |
 | QA-01 | P2 | Seletor de mês financeiro corta o ano em 320px | resolvido_retestado | desenvolvimento |
 | QA-02 | P3 | Limpeza de um item usa plural nas mensagens | resolvido_retestado | desenvolvimento |
@@ -31,6 +48,62 @@ Ambiente comum: Chrome 159.0.8154.58 headless/Windows, Playwright isolado, IP HT
 | PRE-02 | P1 | Garantir persistência do rate limit nas rejeições de convite | resolvido_documental | principal |
 | PRE-03 | P1 | Representar revisões de recorrência sem alterar o histórico | resolvido_documental | principal |
 | PRE-04 | P1 | Completar contrato de retry do onboarding e recuperação do convite | resolvido_documental | principal |
+
+### QA-07 — atualização PWA bloqueada pelo iframe do selo
+
+status: resolvido_retestado
+severidade: P1
+versao: 7d9ee3d, bundle index-BoBdwESs.js
+url: https://nossaalcateia-app.netlify.app/entrar
+ambiente: Chrome159.0.8154.58 Windows, contexto Playwright novo, uma única página aberta, SW real da produção e selo presente
+passos: abrir login, aguardar SW e iframe#nl-badge-frame; inspecionar clients.matchAll no worker e enviar protocolo ATUALIZAR_ALCATEIA com MessageChannel; comparar removendo somente iframe no DOM do contexto isolado.
+esperado: uma aba com iframe não é segunda aba; bloquear somente outra janela/aba real, ativar quando só resta a atual.
+obtido: clients retorna top-level /entrar e nested about:srcdoc; resposta é outras_abas. Sem iframe, retorna apenas top-level e resposta atualizando. Teste de integração real em .qa/up14 também permaneceu bloqueado após fechar a segunda aba.
+impacto: impede atualizar o PWA na produção com o selo, embora o usuário feche todas as outras abas.
+evidencia: producao-atualizacao-diagnostico-2026-12-14.json; diagnóstico independente QA e inspeção do principal concordam.
+criterio_reteste: manter selo real; uma aba com iframe pode atualizar; duas abas reais bloqueiam; ao fechar segunda, atualização conclui, versão nova carrega e dados/formulários continuam protegidos.
+
+### QA-06 — semântica dos estados de carregamento e erro
+
+status: resolvido_retestado
+severidade: P2
+versao: 09787b0 e 7d9ee3d
+ambiente: Chrome159 Windows, axe4.11, inspeção de src/app/App.tsx
+passos: carregar rota lazy /privacidade e inspecionar fallback antes da chegada do chunk; executar regra aria-allowed-role. Inspecionar os retornos de carregando/erro/ambiente indisponível em App.tsx.
+esperado: elemento main mantém seu landmark; região de anúncio status/alert fica em descendente com semântica permitida.
+obtido: main recebe role=status/alert. Axe confirmou aria-allowed-role em fallback e ausência do landmark main nesse estado; o mesmo padrão é usado nos4 retornos de App.tsx, incluindo erro persistente.
+impacto: semântica incorreta para tecnologia assistiva durante espera ou falha. Ausência de h1 apenas no carregamento não é um defeito adicional nesta task.
+evidencia: producao-auditoria-2026-12-14.json, entrada privacidade capturada durante fallback, e inspeção do código pelo QA/principal.
+criterio_reteste: fallback real com chunk público atrasado mantém main e status; axe sem aria-allowed-role/landmark-one-main; erro controlado mantém main e alert, tentativa novamente acessível.
+
+### QA-05 — navegação mobile coberta pelo badge
+
+status: resolvido_retestado
+severidade: P1
+versao: 09787b0, bundle index-BYh0oV6x.js
+url: https://nossaalcateia-app.netlify.app/compras
+ambiente: Chrome 159/Windows; MCP chrome-devtools, 320×844 DPR1 mobile/touch; screenshot complementar Chrome159 Playwright
+pre_condicoes: fixture índice3 autenticada
+passos: abrir Compras em 320×844; tentar tocar no centro dos links Finanças e Alcateia da barra inferior.
+esperado: controles visíveis e atingíveis pelo toque, permitindo navegar.
+obtido: iframe#nl-badge-frame “Powered by Netlify” ocupa x123/y780/197×64. Centros dos links Finanças (198,807) e Alcateia (274,807) atingem o iframe via elementFromPoint; links não são os alvos do toque.
+impacto: bloqueia navegação de dois módulos principais no mobile.
+evidencia: producao-compras-320.png, producao-financas-320.png; inspeção MCP do hit testing, relatório de produção.
+criterio_reteste: navegação por toque livre em 320/375/390/768; badge não cobre controles em nenhuma tela, inclusive dialogs e zoom.
+
+### QA-04 — contraste abaixo de AA
+
+status: resolvido_retestado
+severidade: P2
+versao: 09787b0, bundle index-BYh0oV6x.js
+url: https://nossaalcateia-app.netlify.app/entrar, /agenda, /financas
+ambiente: Chrome159 Windows, Playwright isolado, axe-core4.11.0, 1440×900, rede normal
+passos: abrir login; autenticar fixture3 e abrir Agenda/Finanças; executar axe WCAG AA e inspecionar estilos calculados dos textos sinalizados.
+esperado: texto normal com contraste mínimo4,5:1.
+obtido: .brand-story p e .brand-foot 4,44:1 (#63716a sobre#edf0e7); botões não selecionados .agenda-tabs 4,41:1 (#63716a sobre#eaf0e5).
+impacto: leitura menos acessível; não atende AC-23.
+evidencia: producao-auditoria-2026-12-14.json, regra color-contrast em login/agenda/finanças.
+criterio_reteste: axe sem violações de contraste nessas telas e demais locais que usam tokens alterados; leitura visual preservada.
 
 ### QA-03 — criação pelo IP HTTP
 
@@ -181,5 +254,6 @@ regressao: matriz privada, diário, criação, entrada, limiter e critérios AC-
 
 ## Gate para CAOS
 
-status: nao_liberado
-motivo: QA-01/QA-02 resolvidos/retestados e QA-03 aprovado por fallback autorizado, mas cobertura parcial não encerra G2. Requisito MCP pendente na rodada HTTP por bloqueio do perfil. SMTP/HTTPS e redirect hospedado, aviso/backup, importação ICS, Safari físico e demais cenários não executados continuam pendentes. Não há aprovação global.
+status: liberado_producao_escopo_executavel_2026_12_14
+versao: app2b624c2 / index-yb-e3we2.js; landing9629c49
+motivo: zero tasks de defeito abertas após correções e retestes, QA independente via MCP+Chrome isolado e integração complementar revisada. Rodada CAOS pode iniciar agora nas fixtures sintéticas; seus achados exigem triagem e regressão QA. Permanecem limites físicos/externos e não há aprovação de piloto público/G4.
