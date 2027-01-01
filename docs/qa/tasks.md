@@ -1,7 +1,15 @@
 # Fila QA — Alcateia
 
 owner_role: qa
-status: qa_local_convites_aprovado_aguardando_caos
+status: qa_caos_convites_encerrados_escopo_local
+
+## Triagem do CAOS e regressão final dos convites — 15/12/2026
+
+**Aprovação local na cobertura executada.** Nenhuma falha reproduzível relatada pelo CAOS, zero tarefas abertas. Mantêm-se os limites de integração da prévia.
+
+- CAOS em Chrome com toque emulado pelo Playwright, 360 × 780. Seis toques no cadastro e seis na borda de reenvio produziram um pedido por ação. Dois toques com intervalo de 100 ms ao validar um código como nome não criaram casa nem efetuaram entrada. Cinco toques para conferir o convite produziram uma consulta. Cancelar a 3 px da borda não enviou exclusão. Após reabrir, seis toques em excluir e entrar produziram um pedido sintético.
+- O perfil do MCP estava ocupado para o CAOS. O QA complementou a rodada no MCP Chrome DevTools em 320 × 640 com 20 cliques alternados a intervalos de 70 ms entre cadastro e retorno ao convite. As duas rotas esperadas responderam, com convite preservado, um único formulário e largura de 320 px.
+- Regressão com os testes de `15abcbc` no Chrome local. Os cinco testes passaram em 8,3 s. O retorno de e-mail simulado em outra aba abriu a criação de casa no fluxo normal e trouxe o código preenchido no fluxo de convite. Sem aparelho físico ou ações reais no servidor.
 
 ## Cadastro, convites e troca de casa — QA local de 15/12/2026
 
