@@ -901,6 +901,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      trocar_casa_individual: {
+        Args: { identidade: string; familia: string; chave_operacao: string; sessao: string; confirmacao: string; codigo: string }
+        Returns: string
+      }
       validar_convite: { Args: { codigo_informado: string }; Returns: Json }
       entrar_com_convite: {
         Args: {

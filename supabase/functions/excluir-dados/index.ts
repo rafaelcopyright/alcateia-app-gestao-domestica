@@ -26,7 +26,7 @@ async function excluir(request: Request): Promise<Response> {
   try { corpo = JSON.parse(texto) } catch { throw new FalhaExclusao('entrada_invalida') }
   const pedido = lerPedido(corpo)
   const servidor = createClient<BancoExclusao>(url, ambiente('SUPABASE_SERVICE_ROLE_KEY'), { auth: opcoesAuth })
-  const argumentos = { identidade: claims.sub, chave_operacao: pedido.chave, tipo_informado: pedido.tipo, familia: pedido.familia }
+  const argumentos = { identidade: claims.sub, chave_operacao: pedido.chave, tipo_informado: pedido.tipo === 'troca' ? 'alcateia' : pedido.tipo, familia: pedido.familia }
   const consultar = async () => {
     const resultado = await servidor.rpc('consultar_exclusao', argumentos)
     if (resultado.error) traduzirFalha(resultado.error)
@@ -45,6 +45,15 @@ async function excluir(request: Request): Promise<Response> {
   if (reautenticacao.error || reautenticacao.data.user?.id !== claims.sub) throw new FalhaExclusao('senha_incorreta', 400)
   const saida = await autenticacao.auth.signOut({ scope: 'local' })
   if (saida.error) throw new FalhaExclusao('falha_exclusao', 503)
+  if (pedido.tipo === 'troca') {
+    if (!pedido.convite || !pedido.familia) throw new FalhaExclusao('entrada_invalida')
+    const troca = await servidor.rpc('trocar_casa_individual', {
+      identidade: claims.sub, familia: pedido.familia, chave_operacao: pedido.chave,
+      sessao: claims.session_id, confirmacao: pedido.confirmacao, codigo: pedido.convite,
+    })
+    if (troca.error) traduzirFalha(troca.error)
+    return responder({ status: 'concluido' })
+  }
   const processar = () => servidor.rpc('processar_exclusao', { ...argumentos, sessao: claims.session_id, confirmacao: pedido.confirmacao })
   const resultado = await processar()
   if (resultado.error) traduzirFalha(resultado.error)
