@@ -143,3 +143,13 @@ Exportação implementada (T21A): RPC STABLE invoker monta snapshot autorizado s
 Exclusão implementada (T21B): Edge autentica JWT, usuário e sessão; revalida senha com quota de tentativas. Trigger BEFORE DELETE de Auth torna limpeza/autoria e identidade atômicas; último admin bloqueado. Família é removida em transação sem apagar contas. RPCs de coordenação só service_role. Purga horária e retenção do histórico detalhadas em docs/exclusao.md.
 
 Interface de privacidade implementada (T21C): rota pública /privacidade, controles autenticados, confirmação textual/senha e idempotência por diálogo. Respostas tardias verificam a identidade corrente antes de limpar sessão/cache. Informações legais ausentes permanecem explícitas e bloqueiam piloto.
+
+## Confirmação e recuperação por convite
+
+O link /convite#codigo=… usa um fragmento removido do histórico ao abrir o app. O navegador mantém o código em sessionStorage e, ao cadastrar, em localStorage vinculado ao ID retornado pelo Auth para a volta por outra aba. A leitura descarta entradas vencidas após 24 horas. A entrada, o cancelamento da troca e a saída da conta limpam a cópia local. O código fica acessível a scripts da origem nesse período. Em outro navegador ou sem armazenamento, reabra o link original. O endereço de retorno de cadastro e reenvio usa /convite ou /entrar sem o código da família.
+
+A RPC validar_convite consulta o hash sem consumir a vaga. A validação e a entrada compartilham cinco tentativas por usuário a cada 15 minutos. O cliente só recebe disponibilidade ou erro genérico.
+
+A operação troca de excluir-dados reautentica e chama trocar_casa_individual com credencial de servidor. A transação exige sessão válida, nome exato, administrador único sem histórico de outros membros e ausência de registros domésticos além da lista padrão intacta. A exclusão e o ingresso são atômicos. Uma falha de ingresso desfaz a exclusão. A chave do pedido evita repetição. A troca não usa o caminho de exclusão da conta.
+
+Publicar primeiro as migrações validar_convite e trocar_casa_individual, depois a função excluir-dados e por último o PWA. Validar os retornos permitidos no Auth e testar com contas sintéticas. A prévia com respostas interceptadas não comprova entrega de e-mail ou implantação remota.

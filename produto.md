@@ -12,13 +12,18 @@ Cada núcleo familiar é um tenant isolado (`alcateia_id`).
 
 1. **Criação da Alcateia (Usuário Fundador):**
    * O primeiro usuário cria sua conta (e-mail/senha ou Magic Link) e informa seu nome/apelido e o nome da Alcateia (ex.: *"Casa Silva"*).
-   * O sistema cria o registro em `alcateias`, vincula o usuário como `admin` em `membros_alcateia` e gera automaticamente um **código de convite único** curto e legível (ex.: `ALC-8492`, sem caracteres ambíguos como `0/O` ou `1/I`).
+   * O sistema cria o registro em `alcateias`, vincula o usuário como `admin` em `membros_alcateia` e gera automaticamente um **código de convite único** curto e legível (ex.: `ALC-ABCDE-23456`, sem caracteres ambíguos como `0/O` ou `1/I`).
 2. **Entrada por Código (Próximos Membros):**
    * Ao acessar a tela de cadastro/entrada, o novo usuário pode selecionar *"Tenho um código de convite"*.
-   * Ao inserir o código válido e criar sua conta, uma *Database Function* (`RPC` com `SECURITY DEFINER` no Supabase) valida o código, verifica o limite de membros (máx. 5 por Alcateia) e insere o usuário diretamente na `alcateia` correspondente com papel `membro`.
+   * Após o cadastro, a tela **Confira seu e-mail** mostra o endereço, orienta a conferir o spam, permite reenviar o e-mail e aceita o código de confirmação recebido. O código de convite é separado da confirmação de e-mail.
+   * Se o nome informado parecer um convite, o app consulta o servidor e oferece a entrada quando válido. Um código indisponível pode ser usado como nome após confirmação.
+   * Ao confirmar a entrada com o código válido, uma *Database Function* (`RPC` com `SECURITY DEFINER` no Supabase) valida o código, verifica o limite de membros (máx. 5 por Alcateia) e insere o usuário diretamente na `alcateia` correspondente com papel `membro`.
    * **Regra de Segurança:** O usuário nunca enxerga dados de outras Alcateias. Toda tabela de negócio possui `alcateia_id` protegido por Row Level Security (RLS).
-3. **Gestão de Convites:**
-   * Dentro das configurações da Alcateia, qualquer membro pode copiar o código ou link direto de convite (`https://app.dominio/convite?codigo=ALC-8492`) com botão de compartilhamento nativo (`navigator.share` para WhatsApp).
+3. **Recuperação de casa criada por engano**
+   * Em Nossa Alcateia, escolha **Entrar em outra alcateia**. Uma casa individual vazia pode ser excluída junto com a entrada na outra família, mediante confirmação do nome e senha. Cancelar mantém tudo como está. O app preserva a conta e recusa a troca se houver registros ou histórico de outros membros.
+   * Em uma casa compartilhada, transfira a administração quando necessário e confirme a saída individual antes de usar o convite.
+4. **Gestão de Convites:**
+   * Dentro das configurações da Alcateia, somente um administrador pode gerar e compartilhar o código ou link direto de convite (`https://app.dominio/convite#codigo=ALC-ABCDE-23456`) com botão de compartilhamento nativo (`navigator.share` para WhatsApp).
 
 ---
 
