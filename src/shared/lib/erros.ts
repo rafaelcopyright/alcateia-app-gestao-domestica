@@ -48,6 +48,7 @@ export function mensagemDeErro(erro: unknown): string {
     typeof erro === 'object' && erro !== null && 'message' in erro ? String(erro.message) : ''
   if (mensagens[descricao]) return mensagens[descricao]
   if (/Invalid login credentials/i.test(descricao)) return 'E-mail ou senha incorretos.'
+  if (/token has expired|otp_expired|invalid otp/i.test(descricao)) return 'Código inválido ou vencido. Solicite outro e-mail.'
   if (/Email not confirmed/i.test(descricao)) return 'Confirme seu e-mail antes de entrar.'
   if (/rate limit|too many requests/i.test(descricao)) return 'Muitas tentativas. Aguarde alguns minutos e tente novamente.'
   if (/password/i.test(descricao)) return 'Confira a senha. Ela deve ter pelo menos 8 caracteres.'

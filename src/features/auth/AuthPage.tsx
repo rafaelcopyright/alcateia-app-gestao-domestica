@@ -6,12 +6,15 @@ import { cadastrar, entrar, recuperarSenha, redefinirSenha } from './auth-servic
 import { mensagemDeErro } from '../../shared/lib/erros'
 import { useAutenticacao } from './auth-context'
 
+import { ConfirmarEmail } from './ConfirmarEmail'
+
 type Modo = 'entrar' | 'cadastro' | 'recuperar' | 'redefinir'
 const titulos: Record<Modo, string> = { entrar: 'Bom ter você por aqui.', cadastro: 'A casa é de vocês.', recuperar: 'Vamos recuperar seu acesso.', redefinir: 'Escolha uma nova senha.' }
 
 export function AuthPage({ modo, conviteInicial = false }: { modo: Modo; conviteInicial?: boolean }) {
   const [parametros] = useSearchParams()
   const comConvite = conviteInicial || parametros.get('convite') === '1'
+  const [confirmacao, definirConfirmacao] = useState('')
   const [email, definirEmail] = useState('')
   const [senha, definirSenha] = useState('')
   const [apelido, definirApelido] = useState('')
@@ -32,7 +35,7 @@ export function AuthPage({ modo, conviteInicial = false }: { modo: Modo; convite
       if (modo === 'cadastro') {
         const sessao = await cadastrar(email, senha, apelido, comConvite)
         if (sessao) navegar(comConvite ? '/convite' : '/comecar', { replace: true })
-        else definirAviso('Confira seu e-mail para confirmar a conta. Se você já tem uma conta, entre ou recupere sua senha.')
+        else definirConfirmacao(email.trim())
       }
       if (modo === 'recuperar') { await recuperarSenha(email); definirAviso('Se houver uma conta com este e-mail, você receberá um link para redefinir a senha.') }
       if (modo === 'redefinir') { await redefinirSenha(senha); encerrarRecuperacao(); navegar('/comecar', { replace: true }) }
@@ -48,7 +51,7 @@ export function AuthPage({ modo, conviteInicial = false }: { modo: Modo; convite
       <p className="brand-foot">Uma casa. Um time.</p>
     </section>
     <section className="auth-form-wrap" aria-labelledby="titulo-formulario">
-      <div className="auth-form"><span className="eyebrow">SUA ALCATEIA</span><h1 id="titulo-formulario">{titulos[modo]}</h1>
+      {confirmacao ? <ConfirmarEmail email={confirmacao} comConvite={comConvite} /> : <div className="auth-form"><span className="eyebrow">SUA ALCATEIA</span><h1 id="titulo-formulario">{titulos[modo]}</h1>
         <p className="muted">{modo === 'entrar' ? 'Entre para organizar o dia a dia da sua casa.' : modo === 'cadastro' ? 'Crie sua conta para começar ou entrar com um convite.' : 'Seu acesso é individual e protegido.'}</p>
         <form onSubmit={(evento) => { void enviar(evento) }}>
           {modo === 'cadastro' && <label>Como podemos chamar você?<input autoComplete="nickname" required minLength={2} maxLength={60} value={apelido} onChange={(evento) => definirApelido(evento.target.value)} /></label>}
@@ -61,7 +64,7 @@ export function AuthPage({ modo, conviteInicial = false }: { modo: Modo; convite
         </form>
         <p className="auth-switch">{modo === 'entrar' ? <>Ainda não tem uma conta? <Link to={comConvite ? '/cadastro?convite=1' : '/cadastro'}>Comece aqui</Link></> : <Link to={comConvite ? '/convite' : '/entrar'}>Voltar para entrar</Link>}</p>
         <Link className="text-button" to="/privacidade">Privacidade e dados</Link>
-      </div>
+      </div>}
     </section>
   </main>
 }

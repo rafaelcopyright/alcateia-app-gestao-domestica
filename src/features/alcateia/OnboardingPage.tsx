@@ -15,13 +15,15 @@ import { mensagemDeErro } from '../../shared/lib/erros'
 import { queryClient } from '../../shared/lib/query-client'
 import { ExportarDados } from '../privacidade/ExportarDados'
 
+import { convitePendente, extrairCodigo, limparConvite } from './convite-pendente'
+
 export function OnboardingPage({ conviteInicial = false }: { conviteInicial?: boolean }) {
   const { sessao } = useAutenticacao()
   const consulta = useAlcateia()
-  const [modo, definirModo] = useState<'criar' | 'entrar'>(conviteInicial ? 'entrar' : 'criar')
+  const [codigo, definirCodigo] = useState(() => convitePendente(sessao?.user.id))
+  const [modo, definirModo] = useState<'criar' | 'entrar'>(conviteInicial || codigo ? 'entrar' : 'criar')
   const [nome, definirNome] = useState('')
   const [apelido, definirApelido] = useState(() => typeof sessao?.user.user_metadata.apelido === 'string' ? sessao.user.user_metadata.apelido : '')
-  const [codigo, definirCodigo] = useState('')
   const [convite, definirConvite] = useState<Convite | null>(null)
   const [erroSaida, definirErroSaida] = useState('')
   const operacao = useRef({ payload: '', chave: '' })
@@ -33,7 +35,8 @@ export function OnboardingPage({ conviteInicial = false }: { conviteInicial?: bo
       if (modo === 'criar') {
         const resultado = await criarAlcateia(nome, apelido, operacao.current.chave)
         definirConvite(resultado.convite)
-      } else await entrarComConvite(codigo, apelido, operacao.current.chave)
+      } else await entrarComConvite(extrairCodigo(codigo), apelido, operacao.current.chave)
+      limparConvite()
       await queryClient.invalidateQueries({ queryKey: ['alcateia', sessao?.user.id] })
     },
   })
@@ -54,7 +57,7 @@ export function OnboardingPage({ conviteInicial = false }: { conviteInicial?: bo
         <div className="choice-grid"><button aria-pressed={modo === 'criar'} disabled={mutacao.isPending} className={`choice ${modo === 'criar' ? 'selected' : ''}`} onClick={() => { definirModo('criar'); mutacao.reset() }}><House aria-hidden="true" /><strong>Criar minha Alcateia</strong><span>Um novo começo para a casa.</span></button><button aria-pressed={modo === 'entrar'} disabled={mutacao.isPending} className={`choice ${modo === 'entrar' ? 'selected' : ''}`} onClick={() => { definirModo('entrar'); mutacao.reset() }}><KeyRound aria-hidden="true" /><strong>Tenho um convite</strong><span>Minha família já está por aqui.</span></button></div>
         <form className="onboarding-form" onSubmit={enviar}>
           <label>Seu nome ou apelido<input required minLength={2} maxLength={60} autoComplete="nickname" value={apelido} disabled={mutacao.isPending} onChange={(evento) => definirApelido(evento.target.value)} /></label>
-          {modo === 'criar' ? <label>Nome da Alcateia<input required minLength={2} maxLength={80} placeholder="Ex.: Casa do Ipê" value={nome} disabled={mutacao.isPending} onChange={(evento) => definirNome(evento.target.value)} /></label> : <label>Código de convite<input required minLength={10} maxLength={30} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="ALC-XXXXX-XXXXX" value={codigo} disabled={mutacao.isPending} onChange={(evento) => definirCodigo(evento.target.value)} /></label>}
+          {modo === 'criar' ? <label>Nome da Alcateia<input required minLength={2} maxLength={80} placeholder="Ex.: Casa do Ipê" value={nome} disabled={mutacao.isPending} onChange={(evento) => definirNome(evento.target.value)} /></label> : <label>Código de convite<input required minLength={10} maxLength={512} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="ALC-XXXXX-XXXXX" value={codigo} disabled={mutacao.isPending} onChange={(evento) => definirCodigo(evento.target.value)} /></label>}
           {mutacao.isError && <p role="alert" className="error-message">{mensagemDeErro(mutacao.error)}</p>}
           <button className="button primary" disabled={mutacao.isPending}>{mutacao.isPending ? 'Conectando sua casa…' : modo === 'criar' ? 'Criar Alcateia' : 'Entrar com convite'}<ArrowRight aria-hidden="true" size={18} /></button>
           <p className="form-note">Até cinco pessoas. Compras, agenda e finanças visíveis para todos os membros.</p>

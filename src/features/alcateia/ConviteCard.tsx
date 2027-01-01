@@ -5,7 +5,7 @@ import type { Convite } from './alcateia-service'
 export function ConviteCard({ convite }: { convite: Convite }) {
   const [mensagem, definirMensagem] = useState('')
   async function compartilhar() {
-    const texto = `Venha para nossa Alcateia! Use o código ${convite.codigo} em ${location.origin}/convite`
+    const texto = `Venha para nossa Alcateia! Use o código ${convite.codigo} em ${location.origin}/convite#codigo=${encodeURIComponent(convite.codigo)}`
     try {
       if (navigator.share) { await navigator.share({ title: 'Convite para nossa Alcateia', text: texto }); return }
       await navigator.clipboard.writeText(texto)

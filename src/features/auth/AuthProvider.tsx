@@ -6,6 +6,8 @@ import { queryClient } from '../../shared/lib/query-client'
 import { mensagemDeErro } from '../../shared/lib/erros'
 import { AuthContext } from './auth-context'
 
+import { limparConvite } from '../alcateia/convite-pendente'
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [sessao, definirSessao] = useState<Session | null>(null)
   const [carregando, definirCarregando] = useState(true)
@@ -32,7 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data } = cliente.auth.onAuthStateChange((evento, novaSessao) => {
       atualizar(novaSessao)
       if (evento === 'PASSWORD_RECOVERY') definirRecuperacao(true)
-      if (evento === 'SIGNED_OUT') definirRecuperacao(false)
+      if (evento === 'SIGNED_OUT') { limparConvite(); definirRecuperacao(false) }
     })
     void cliente.auth.getSession().then(({ data: resultado, error }) => {
       if (!ativo) return
