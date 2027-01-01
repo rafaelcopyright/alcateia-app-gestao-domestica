@@ -8,6 +8,8 @@ import { GestaoConvites } from './GestaoConvites'
 import { ConfiguracoesAlcateia } from './ConfiguracoesAlcateia'
 import { ExportarDados } from '../privacidade/ExportarDados'
 
+import { TrocarAlcateia } from './TrocarAlcateia'
+
 export function AlcateiaPage() {
   const consulta = useAlcateia()
   if (consulta.isPending) return <EstadoPagina titulo="Carregando sua Alcateia…" />
@@ -15,7 +17,9 @@ export function AlcateiaPage() {
   if (!consulta.data) return <Navigate to="/comecar" replace />
   const contexto = consulta.data
   return <AppShell contexto={contexto} titulo="Nossa Alcateia" descricao="Quem divide a casa, divide o cuidado.">
-    <div className="settings-stack"><GestaoMembros contexto={contexto} />
+    <div className="settings-stack">
+      <TrocarAlcateia key={contexto.alcateia.id} contexto={contexto} />
+      <GestaoMembros contexto={contexto} />
       {contexto.vinculo.papel === 'admin' && <GestaoConvites familia={contexto.alcateia.id} lotada={contexto.membros.filter((membro) => !membro.removido_at).length >= 5} />}
       <ConfiguracoesAlcateia alcateia={contexto.alcateia} admin={contexto.vinculo.papel === 'admin'} />
       <ExportarDados usuarioId={contexto.vinculo.usuario_id ?? ''} />

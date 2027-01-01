@@ -24,6 +24,7 @@ const mensagens: Record<string, string> = {
   sem_permissao: 'Você não tem permissão para realizar esta ação.',
   nao_autenticado: 'Entre novamente para continuar.',
   ultimo_admin: 'A Alcateia precisa de pelo menos um administrador. Promova outra pessoa primeiro.',
+  casa_nao_vazia: 'Esta casa tem dados ou histórico de membros. A troca foi cancelada. Revise a casa e exporte seus dados antes de decidir como sair.',
   convite_indisponivel: 'Este convite não está disponível. Peça um novo código ao administrador.',
   limite_de_tentativas: 'Muitas tentativas. Aguarde 15 minutos antes de tentar novamente.',
   ja_possui_alcateia: 'Sua conta já pertence a uma Alcateia.',

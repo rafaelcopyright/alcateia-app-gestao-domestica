@@ -4,7 +4,8 @@ import { exigirConexao } from '../../shared/lib/erros'
 
 export interface PedidoExclusao {
   chave: string
-  tipo: 'conta' | 'alcateia'
+  tipo: 'conta' | 'alcateia' | 'troca'
+  convite?: string
   familia: string | null
   confirmacao: string
   senha: string
