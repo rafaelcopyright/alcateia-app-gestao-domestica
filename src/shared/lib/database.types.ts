@@ -901,6 +901,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      validar_convite: { Args: { codigo_informado: string }; Returns: Json }
       entrar_com_convite: {
         Args: {
           apelido_informado: string

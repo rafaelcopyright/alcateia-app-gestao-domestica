@@ -20,6 +20,20 @@ export function validarResposta(valor: Json): { [chave: string]: Json | undefine
   return valor
 }
 
+export function pareceConvite(nome: string) {
+  const codigo = nome.trim().toUpperCase().replace(/[^A-Z0-9]/g, '')
+  return /^ALC[A-Z0-9]{10}$/.test(codigo) || /^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/.test(codigo)
+}
+
+export async function validarConvite(codigo: string): Promise<boolean> {
+  exigirConexao()
+  const { data, error } = await obterSupabase().rpc('validar_convite', { codigo_informado: codigo })
+  if (error) throw error
+  const { disponivel } = validarResposta(data)
+  if (typeof disponivel !== 'boolean') throw new Error('resposta_invalida')
+  return disponivel
+}
+
 export async function criarAlcateia(nome: string, apelido: string, chave: string): Promise<ResultadoOnboarding> {
   exigirConexao()
   const { data, error } = await obterSupabase().rpc('criar_alcateia', { nome_informado: nome.trim(), apelido_informado: apelido.trim(), chave_operacao: chave })
