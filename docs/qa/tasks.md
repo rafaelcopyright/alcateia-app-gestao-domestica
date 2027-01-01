@@ -1,7 +1,23 @@
 # Fila QA — Alcateia
 
 owner_role: qa
-status: qa_caos_convites_encerrados_escopo_local
+status: qa_caos_convites_producao_aprovados_escopo_executado
+
+## Convites em produção — QA da interface em 15/12/2026
+
+**QA final e CAOS aprovados no escopo executado.** Zero defeitos abertos nesta rodada no [PWA publicado](https://nossaalcateia-app.netlify.app), versão `index-BLCDHZLx.js`.
+
+- MCP Chrome DevTools em 320 × 640 com toque emulado. A URL deixou de exibir o código e a navegação entre entrada e cadastro preservou o convite. Formulários vazios sinalizaram invalidez e a largura permaneceu em 320 px.
+- Chrome via Playwright em 360 e 390 px, dois logins reais de contas sintéticas, com escrita de dados domésticos bloqueada. A entrada normal abriu Compras. A entrada por convite com casa individual abriu a troca com o código preenchido. Na casa compartilhada houve orientação sem formulário de exclusão. Foi possível cancelar ambos os fluxos sem alteração de dados ou rolagem horizontal.
+- Cinco cenários dos arquivos `confirmacao.spec.ts` e `convite-validacao.spec.ts` executados contra a interface publicada com respostas interceptadas. Cinco aprovados. Cobertura de cadastro e reenvio com e sem convite, retorno em outra aba, código disponível e indisponível como nome, cancelamento e confirmação de troca.
+- Erros simulados em 320 px. Após interrupção de rede no cadastro, foi possível tentar novamente. O limite de reenvio e o código de e-mail vencido exibiram orientações e preservaram o convite.
+- Integração real com contas sintéticas, conforme evidência do desenvolvimento. Cadastro por convite retornou HTTP 200. O e-mail chegou ao Gmail e foi aberto em nova página do mesmo navegador. Verificação HTTP 303 e token HTTP 200 retornaram ao formulário com o código preenchido. Código indisponível no campo de nome ofereceu uso como nome e código válido ofereceu entrada.
+- Na mesma integração, o desenvolvimento criou uma casa individual vazia. Cancelar não gerou pedido. Confirmar com nome e senha enviou um único POST HTTP 200 concluído e abriu Compras no destino correto. A consulta SQL confirmou ausência da casa de origem, duas contas confirmadas no destino e um convite consumido.
+- O desenvolvimento confirmou após novo login um único vínculo ativo como membro no destino. Outra conta consultou o convite consumido e recebeu disponibilidade falsa. Manifesto e service worker retornaram HTTP 200.
+- Estresse complementar pelo QA no MCP Chrome DevTools. Foram 30 toques sintéticos alternando cadastro e retorno ao convite a intervalos de 75 ms em 300 × 620 com CPU quatro vezes mais lenta. Outros 10 ocorreram em modo paisagem 620 × 300 sem rede, com telas previamente carregadas. A reconexão em 320 × 640 manteve o convite. Nenhum erro de janela, formulário duplicado ou rolagem horizontal.
+- CAOS após liberação da interface, com Playwright e CDP em Chrome 360 × 780 e operações externas interceptadas. Seis toques no cadastro e seis no reenvio a 3 px da borda produziram um pedido por ação. Toques duplos a 100 ms em criar com código válido ou indisponível consultaram uma vez sem criar nem ingressar. Cinco toques em conferir geraram uma consulta. Cancelar a 3 px da borda gerou zero exclusões. Após reabrir e preencher, seis toques de confirmação enviaram um único pedido simulado.
+- CAOS simulou toques simultâneos em cancelar e excluir com formulário vazio, Escape e rotação para 780 × 360. O diálogo fechou sem exclusão nem rolagem horizontal. O MCP estava ocupado para o CAOS, que usou CDP diretamente. O QA complementou a cobertura pelo MCP, conforme registrado acima.
+- Triagem final sem falha reproduzível. O QA repetiu os cinco cenários interceptados contra a interface publicada após CAOS, todos aprovados. A rodada usou emulação móvel, sem aparelho físico.
 
 ## Triagem do CAOS e regressão final dos convites — 15/12/2026
 
