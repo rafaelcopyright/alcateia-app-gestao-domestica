@@ -29,5 +29,13 @@ for (const convite of [false, true]) {
     const salvo = await outraAba.evaluate(() => localStorage.getItem('alcateia-convite'))
     if (convite) expect(JSON.parse(salvo ?? '{}')).toMatchObject({ codigo: 'ALC-ABCDE-23456', usuario: 'pessoa-teste' })
     else expect(salvo).toBeNull()
+    await context.route('**/rest/v1/membros_alcateia*', rota => rota.fulfill({ body: 'null', contentType: 'application/json' }))
+    await context.route('**/auth/v1/token*', rota => rota.fulfill({ json: {
+      access_token: 'sessao-sintetica', refresh_token: 'renovacao-sintetica', expires_in: 3600,
+      user: { id: 'pessoa-teste', email, user_metadata: { apelido: 'Pessoa' } },
+    } }))
+    await outraAba.goto(destino + '?code=retorno-sintetico')
+    if (convite) await expect(outraAba.getByLabel('Código de convite')).toHaveValue('ALC-ABCDE-23456')
+    else await expect(outraAba.getByLabel('Nome da Alcateia')).toBeVisible()
   })
 }
