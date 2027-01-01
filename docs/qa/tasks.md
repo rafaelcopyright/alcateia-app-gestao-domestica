@@ -1,7 +1,16 @@
 # Fila QA — Alcateia
 
 owner_role: qa
-status: qa_caos_producao_encerrados_escopo_executavel
+status: qa_local_convites_aprovado_aguardando_caos
+
+## Cadastro, convites e troca de casa — QA local de 15/12/2026
+
+**Aprovado para CAOS local.** Nenhuma falha aberta na cobertura executada da prévia `98d4d42` em `http://127.0.0.1:4173`.
+
+- MCP Chrome DevTools, contexto isolado, toque emulado em 320 × 640. O link de convite removeu o fragmento visível e preservou o código temporário. A navegação para cadastro manteve a intenção de convite e não apresentou rolagem horizontal.
+- Chrome com Playwright, `npx playwright test confirmacao.spec.ts convite-validacao.spec.ts --reporter=list`. Cinco testes passaram em 7,5 s. Cadastro e reenvio com e sem convite, disponibilidade do código como nome, confirmação de nome legítimo e troca em 360 × 780. Cancelar não enviou pedido. Confirmar enviou um único pedido de troca.
+- Verificação adicional em 320 × 640 com todas as chamadas externas interceptadas. Após cadastro por convite, o código de confirmação de e-mail simulado abriu o formulário com o convite preenchido.
+- Limites da evidência. Respostas sintéticas para autenticação e operações de negócio. Sem envio de e-mail, exclusão, validação do servidor publicado ou aparelho físico. O fechamento de produção abaixo refere-se à versão anterior.
 
 ## Fechamento após CAOS — 15/12/2026
 
